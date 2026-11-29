@@ -115,10 +115,8 @@
         .player {
             background-color: #212121;
             padding: .5rem;
-            height: 70px;
+            height: 60px;
             position: relative;
-
-            margin-bottom: 1rem;
 
             display: flex;
             align-items: center;
@@ -269,14 +267,6 @@
         <!-- Player -->
         <div class="player">
 
-            <style>
-                #now-playing-status {
-                    position: absolute;
-                    bottom: 0;
-                    font-size: 14px;
-                }
-            </style>
-            <div id="now-playing-status">En pausa...</div>
             <!-- Componente de tiempo de reproducción o líne a de tiempo -->
             <div style="display: flex;align-items: center;gap: .25rem;width: 100%;">
                 <!-- Play/pause btn -->
@@ -343,6 +333,8 @@
             </div>
 
         </div>
+        <div id="now-playing-status"
+            style="padding-left: 1.25rem;border: 1px solid #212121;margin-bottom: 1rem;font-size: 14px;">En pausa...</div>
 
         <!-- Controles -->
         <div style="display: flex; align-items: center; justify-content: center; gap: 1rem;margin-bottom: 1rem;">
