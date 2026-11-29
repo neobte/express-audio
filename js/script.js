@@ -87,7 +87,7 @@ for (let index = 0; index < playlistNames.length; index++) {
     playlists.appendChild(button);
 }
 
-// Objeto audio
+// Objeto audio https://html.spec.whatwg.org/multipage/media.html#the-audio-element
 const audioElement = new Audio();
 
 // Umbral de tiempo para repetir un track cuando se hace clic en el botón backward
@@ -340,8 +340,8 @@ function updateSelectedTrackUI(track) {
         currentTrackElement.classList.remove("is-selected", "is-playing");
     }
 
-    // Obtenemos el list item de la playlist
-    const trackElement = d.querySelector(`li[data-track-id="${track.id}"]`);
+    // Obtenemos el list item de la playlist de tracks
+    const trackElement = playlistTracks.querySelector(`li[data-track-id="${track.id}"]`);
 
     // Agregamos la clase "is-selected"
     trackElement.classList.add("is-selected");
@@ -358,11 +358,7 @@ function updateVolumeButtonUI(volume) {
 
     const isMuted = volume === 0;
 
-    const text = isMuted
-        ? "Activar sonido"
-        : "Silenciar";
-
-    volumeBtn.title = text;
+    volumeBtn.title = isMuted ? "Activar sonido" : "Silenciar";
 
     volumeIcon.classList.toggle("d-none", isMuted);
     volumeSlashIcon.classList.toggle("d-none", !isMuted);
@@ -573,9 +569,6 @@ function setPlaylistState(response) {
 
 function renderPlaylistTracks() {
 
-    // Limpiamos todo lo que tiene el elemento playlist tracks anteriormente
-    playlistTracks.replaceChildren();
-
     // Creamos un fragmento para no esta haciendo appendchild en cada iteración del bucle
     const fragment = d.createDocumentFragment();
 
@@ -613,7 +606,7 @@ function renderPlaylistTracks() {
     }
 
     // Aquí agregamos todos los list item contenidos en el fragmento al DOM, por lo tanto ahora ya existen
-    playlistTracks.appendChild(fragment);
+    playlistTracks.replaceChildren(fragment);
 }
 
 // Delegación de eventos, cuando se hace click en una canción
@@ -653,6 +646,9 @@ function bindPlaylistTracksEvents() {
         // Asignamos la referencia a la variable currentTrackElement
         currentTrackElement = trackElement;
 
+        // Actualizamos la UI agregando la clase is-selected
+        trackElement.classList.add("is-selected");
+
         // Obtenemos el ID del track seleccionado
         const trackId = Number(trackElement.dataset.trackId);
 
@@ -665,12 +661,7 @@ function bindPlaylistTracksEvents() {
          * */
         loadTrack(track);
 
-        // Actualizamos la UI
-        // Agregamos la clase is-selected
-        trackElement.classList.add("is-selected");
-
-        // Reproducimos el audio
-        // En el evento play del objeto audio, agregamos la clase is-playing
+        // Reproducimos el audio, en el evento play del objeto audio, agregamos la clase is-playing
         playTrack();
 
         // Buscamos el índice del track
@@ -756,13 +747,13 @@ function loadTrack(track) {
     audioElement.currentTime = 0;
 
     // Construimos el audio source
-    const src = `${BASE_URL}${playlistName}/${track.audioUrl}`;
+    const url = `${BASE_URL}${playlistName}/${track.audioUrl}`;
 
     // Llamamos a la función que se encarga de setear el source
-    setAudioSource(src);
+    setAudioSource(url);
 
     // Seteamos el enlace de descarga de audio
-    audioDownloadBtn.href = src;
+    audioDownloadBtn.href = url;
 
     // UI, actualizamos título y artista
     updateTrackInfoUI(track);
@@ -908,7 +899,7 @@ async function playAudio() {
 
     } catch (error) {
 
-        console.error(`Error en el intento de iniciar la reproducción:`, error.message);
+        console.error(`Error en el intento de iniciar la reproducción:`, error);
     }
 }
 
@@ -925,9 +916,9 @@ function pauseAudio() {
 }
 
 // Seteamos el audio source
-function setAudioSource(src) {
+function setAudioSource(url) {
 
-    audioElement.src = src;
+    audioElement.src = url;
 }
 
 // Obtenemos el track seleccionado
@@ -1016,7 +1007,7 @@ const sendFetchHttpRequest = async (url, callback, method = "GET", data = {}) =>
         if (contentType &&
             contentType.toLowerCase().indexOf("application/json") >= 0) {
             // Content-Type: text/html; charset=UTF-8
-            callback(await response.json()); // Esto asignaría la referencia a la variable "songs"
+            callback(await response.json()); // Esto asignaría la referencia a la variable
             // callback(await response.text()); // Para parsear el string con JSON.parse y asignar a la variable
         }
     } catch (error) {
@@ -1163,7 +1154,7 @@ function getSizeInUnits(bytes) {
     return result;
 }
 
-function setBackgroundColor() {
+function setRandomBackgroundColor() {
     document.body.style.backgroundColor = getRandomRGB();
 }
 
