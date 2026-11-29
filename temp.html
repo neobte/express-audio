@@ -202,6 +202,10 @@
         /* Slider end */
 
         .audio-time-display {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: .25rem;
             font-size: 14px;
         }
 
@@ -266,9 +270,12 @@
         <!-- Player -->
         <div class="player">
 
-            <!-- Controles repeat, shuffle -->
-            <div style="display: flex;align-items: center;gap: .25rem;justify-content: center;">
 
+            <!-- <div style="display: flex;align-items: center;gap: .25rem;justify-content: center;">
+            </div> -->
+
+            <!-- Componente de tiempo de reproducción o líne a de tiempo -->
+            <div style="display: flex;align-items: center;gap: .25rem;width: 100%;">
                 <!-- Play/pause btn -->
                 <button id="play-pause-btn" class="btn" type="button" title="Reproducir" aria-label="Reproducir">
                     <!-- Play icon -->
@@ -285,26 +292,21 @@
                     </svg>
                 </button>
 
-            </div>
-
-            <!-- Componente de tiempo de reproducción o líne a de tiempo -->
-            <div style="display: flex;align-items: center;gap: 1rem;width: 100%;">
-
                 <input id="audio-progress-slider" class="slider" type="range" min="0" value="0" step=".01">
 
-                <!-- Componente de tiempo o timeline-->
-                <div class="audio-time-display">
+            </div>
 
-                    <span id="audio-current-time">0:00</span>
-                    <span id="separator" aria-hidden="true">/</span>
-                    <span id="audio-duration">0:00</span>
+            <!-- Componente de tiempo o timeline-->
+            <div class="audio-time-display">
 
-                </div>
+                <span id="audio-current-time">0:00</span>
+                <span id="separator" aria-hidden="true">/</span>
+                <span id="audio-duration">0:00</span>
 
             </div>
 
             <!-- Componente de volumen -->
-            <div class="volume-control" style="display: flex;align-items: center;gap: .25rem;width: 30%;min-width: 0;">
+            <div class="volume-control" style="display: flex;align-items: center;gap: .25rem;;min-width: 0;">
 
                 <button id="mute-btn" class="btn" title="Silenciar">
                     <!-- Mute icon -->
@@ -339,7 +341,7 @@
 
         </div>
 
-        <!-- Controles de adelantar y atras -->
+        <!-- Controles -->
         <div style="display: flex; align-items: center; justify-content: center; gap: 1rem;margin-bottom: 1rem;">
 
             <!-- Shuffle btn -->
