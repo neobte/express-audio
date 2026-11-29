@@ -102,8 +102,8 @@
 
             font-size: 1rem;
 
-            width: 40px;
-            height: 40px;
+            width: 44px;
+            height: 44px;
         }
 
         .btn svg {
@@ -115,7 +115,7 @@
         .player {
             background-color: #212121;
             padding: .5rem;
-            height: 50px;
+            height: 60px;
             position: relative;
 
             margin-bottom: 1rem;
@@ -216,7 +216,7 @@
 
         .now-playing {
             display: flex;
-            justify-content: space-between;
+            justify-content: center;
             align-items: center;
 
             padding: 1rem;
@@ -226,8 +226,7 @@
         }
 
         .now-playing #now-playing-title {
-            text-align: end;
-            width: 70%;
+            text-align: center;
 
             overflow: hidden;
             text-overflow: ellipsis;
@@ -261,8 +260,8 @@
 
         <!-- Now playing -->
         <div class="now-playing">
-            <span id="now-playing-status" style="width: 30%;">En pausa...</span>
-            <span id="now-playing-title">-</span>
+
+            <p id="now-playing-title">-</p>
         </div>
 
         <!-- <audio src="" controls></audio> -->
@@ -270,10 +269,14 @@
         <!-- Player -->
         <div class="player">
 
-
-            <!-- <div style="display: flex;align-items: center;gap: .25rem;justify-content: center;">
-            </div> -->
-
+            <style>
+                #now-playing-status {
+                    position: absolute;
+                    bottom: 0;
+                    font-size: 14px;
+                }
+            </style>
+            <div id="now-playing-status">En pausa...</div>
             <!-- Componente de tiempo de reproducción o líne a de tiempo -->
             <div style="display: flex;align-items: center;gap: .25rem;width: 100%;">
                 <!-- Play/pause btn -->
@@ -406,28 +409,13 @@
         <!-- Playlist -->
         <div class="track-list-container">
             <ul id="track-list">
-
+                <!-- Item example -->
                 <li class="list-item">
                     <div class="item">
                         <span class="number">1.</span><span class="title">Como Amigo Si, Como Amante No - Nino
                             Segarra</span><span class="duration">4:46</span>
                     </div>
                 </li>
-
-                <li class="list-item">
-                    <div class="item">
-                        <span class="number">2.</span><span class="title">Fletcher's Song In Club - Justin
-                            Hurwitz</span><span class="duration">1:29</span>
-                    </div>
-                </li>
-
-                <li class="list-item">
-                    <div class="item">
-                        <span class="number">3.</span><span class="title">El Poderoso de Israel - Juan Carlos
-                            Alvarado</span><span class="duration">4:52</span>
-                    </div>
-                </li>
-
             </ul>
         </div>
 
@@ -508,7 +496,6 @@
         function init() {
 
             const REQUEST_URL = mediaPath + "musica_cristiana" + "/playlist.json";
-            // const REQUEST_URL = mediaPath + "salsa_romantica" + "/playlist.json";
 
             sendFetchHttpRequest(REQUEST_URL, loadData);
 
@@ -623,6 +610,7 @@
 
         }
 
+        // Delegación de eventos para click en la playlist de tracks
         trackList.addEventListener("click", ({ target }) => {
 
             const item = target.closest(".list-item");
