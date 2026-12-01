@@ -254,7 +254,7 @@
 
     <main class="container">
 
-        <h1 class="text-center">Neo Player</h1>
+        <h1 class="text-center" style="font-weight: 600;font-size: 1.75rem;">Neo Player</h1>
 
         <!-- Playlist info -->
         <div style="display: flex;gap: 4px;">
@@ -360,7 +360,7 @@
                     <path fill="currentColor"
                         d="M467.8 98.4C479.8 93.4 493.5 96.2 502.7 105.3L566.7 169.3C572.7 175.3 576.1 183.4 576.1 191.9C576.1 200.4 572.7 208.5 566.7 214.5L502.7 278.5C493.5 287.7 479.8 290.4 467.8 285.4C455.8 280.4 448 268.9 448 256L448 224L416 224C405.9 224 396.4 228.7 390.4 236.8L358 280L318 226.7L339.2 198.4C357.3 174.2 385.8 160 416 160L448 160L448 128C448 115.1 455.8 103.4 467.8 98.4zM218 360L258 413.3L236.8 441.6C218.7 465.8 190.2 480 160 480L96 480C78.3 480 64 465.7 64 448C64 430.3 78.3 416 96 416L160 416C170.1 416 179.6 411.3 185.6 403.2L218 360zM502.6 534.6C493.4 543.8 479.7 546.5 467.7 541.5C455.7 536.5 448 524.9 448 512L448 480L416 480C385.8 480 357.3 465.8 339.2 441.6L185.6 236.8C179.6 228.7 170.1 224 160 224L96 224C78.3 224 64 209.7 64 192C64 174.3 78.3 160 96 160L160 160C190.2 160 218.7 174.2 236.8 198.4L390.4 403.2C396.4 411.3 405.9 416 416 416L448 416L448 384C448 371.1 455.8 359.4 467.8 354.4C479.8 349.4 493.5 352.2 502.7 361.3L566.7 425.3C572.7 431.3 576.1 439.4 576.1 447.9C576.1 456.4 572.7 464.5 566.7 470.5L502.7 534.5z">
                     </path>
-                    <circle r="50" cx="120" cy="320" fill="currentColor" class="d-none"></circle>
+                    <circle r="50" cx="120" cy="320" fill="currentColor" class="d-none shuffle-indicator"></circle>
                 </svg>
             </button>
 
@@ -463,6 +463,9 @@
         const circleAllIcon = repeatBtn?.querySelector(".circle-all-icon");
         const repeatOneIcon = repeatBtn?.querySelector(".repeat-1-icon");
 
+        const shuffleBtn = document.getElementById("shuffle-btn");
+        const shuffleIndicator = shuffleBtn.querySelector(".shuffle-indicator");
+
         const audioElement = new Audio();
 
         // Información acerca del volumen
@@ -494,8 +497,11 @@
         let trackIndex = 0;
         let currentItem = null;
         let isPlaying = false;
-        let playlist = [];
-
+        let shuffleEnabled = false;
+        let playlist = []; // La playlist
+        let playlistTracks = [];
+        let copyPlaylistTracks = [];
+        let repeatMode = "none";
         let playlistTitle = null;
 
         const repeatModes = {
@@ -512,8 +518,6 @@
                 label: "Repetir playlist"
             }
         };
-
-        let repeatMode = "none";
 
         document.addEventListener("DOMContentLoaded", () => {
 
@@ -534,7 +538,11 @@
 
             playlist = response;
 
-            trackCount = playlist.tracks.length;
+            playlistTracks = playlist.tracks;
+
+            copyPlaylistTracks = [...playlistTracks];
+
+            trackCount = playlistTracks.length;
 
             playlistTitle = playlist.title.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, "_");
 
@@ -542,7 +550,7 @@
             renderPlaylistInfo(playlist);
 
             // 2. Renderizamos los tracks de la playlist UI
-            renderPlaylistTracks(playlist.tracks);
+            renderPlaylistTracks(playlistTracks);
 
             // 3. Cargamos un track por defecto
             selectedTrack(trackIndex);
@@ -641,7 +649,7 @@
             // Información de la playlist UI
             document.getElementById("playlist-title").textContent = playlist.title;
             document.getElementById("playlist-total-tracks").textContent = `${trackCount} ${trackCount > 1 ? "canciones" : "canción"}`;
-            document.getElementById("playlist-duration").textContent = formatDurationLong(getPlaylistTotalDuration(playlist.tracks));
+            document.getElementById("playlist-duration").textContent = formatDurationLong(getPlaylistTotalDuration(playlistTracks));
         }
 
         function renderPlaylistTracks(tracks) {
@@ -702,7 +710,7 @@
             }
 
             // Obtenemos el trackIndex buscando POR SU ID en la playlist de tracks
-            trackIndex = playlist.tracks.findIndex(track => track.id === Number(item.dataset.trackId));
+            trackIndex = playlistTracks.findIndex(track => track.id === Number(item.dataset.trackId));
 
             selectedTrack(trackIndex);
 
@@ -712,7 +720,7 @@
 
         function selectedTrack(trackIndex) {
 
-            const track = playlist.tracks[trackIndex];
+            const track = playlistTracks[trackIndex];
 
             if (!track) return;
 
@@ -816,6 +824,14 @@
             }
         }
 
+        function updateShuffleButtonUI() {
+            shuffleBtn.title = shuffleEnabled
+                ? "Desactivar reproducción aleatoria"
+                : "Activar reproducción aleatoria";
+
+            shuffleIndicator.classList.toggle("d-none");
+        }
+
         // Evento input del Slider de volumen
         volumeSlider.addEventListener("input", () => {
 
@@ -907,8 +923,63 @@
 
         });
 
+        // Evento click del botón shuffle
+        shuffleBtn.addEventListener("click", () => {
+
+            if (!Array.isArray(playlistTracks) || !trackCount) {
+                return;
+            }
+
+            if (shuffleEnabled) {
+                disableShuffle();
+            } else {
+                enableShuffle();
+            }
+
+            updateShuffleButtonUI();
+        });
+
         // https://www.w3.org/WAI/WCAG22/Techniques/
         // https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-a-element
+
+        function enableShuffle() {
+            shuffleEnabled = true;
+
+            const currentTrack = playlistTracks[trackIndex];
+
+            let rest = new Array(trackCount - 1);
+
+            let k = 0;
+
+            for (let i = 0; i < trackCount; i++) {
+                // Llenamos el array, sin el track actualmente en reproducción
+                if (i === trackIndex) continue;
+                rest[k++] = playlistTracks[i];
+            }
+
+            // Mezclamos el array
+            rest = shuffleArray(rest);
+
+            // Construimos la nueva cola
+            playlistTracks = [currentTrack, ...rest];
+
+            // Seteamos con 0, ya que el track actualmente en reproducción esta en la posición 0
+            trackIndex = 0;
+        }
+
+        function disableShuffle() {
+            shuffleEnabled = false;
+
+            // Track actualmente en reproducción
+            const currentTrack = playlistTracks[trackIndex];
+
+            // Devolvemos el orden original al array
+            playlistTracks = [...copyPlaylistTracks];
+
+            const originalIndex = playlistTracks.findIndex(track => track.id === currentTrack.id);
+
+            trackIndex = originalIndex;
+        }
 
         function playAudio() {
 
@@ -990,6 +1061,21 @@
                 totalDuration += tracks[i].durationSeconds;
             }
             return totalDuration;
+        }
+
+        // https://introcs.cs.princeton.edu/java/14array/Deck.java.html
+        function shuffleArray(arr) {
+
+            const n = arr.length;
+
+            for (let i = 0; i < n; i++) {
+
+                const r = i + Math.floor(Math.random() * (n - i));
+
+                [arr[i], arr[r]] = [arr[r], arr[i]];
+            }
+
+            return arr;
         }
 
         // http Request to server
