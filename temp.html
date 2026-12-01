@@ -102,10 +102,11 @@
             align-items: center;
             justify-content: center;
 
-            font-size: 1rem;
+            font-size: 1.125rem;
 
             width: 44px;
             height: 44px;
+            aspect-ratio: 1/1;
         }
 
         @media (hover:hover) and (pointer: fine) {
@@ -522,8 +523,8 @@
 
         function init() {
 
-            // const REQUEST_URL = mediaPath + "musica_cristiana" + "/playlist.json";
-            const REQUEST_URL = mediaPath + "rock" + "/playlist.json";
+            const REQUEST_URL = mediaPath + "musica_cristiana" + "/playlist.json";
+            // const REQUEST_URL = mediaPath + "rock" + "/playlist.json";
 
             sendFetchHttpRequest(REQUEST_URL, loadData);
 
