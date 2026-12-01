@@ -14,7 +14,7 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
         }
 
         body {
@@ -94,6 +94,8 @@
             transition: all .2s ease;
             cursor: pointer;
 
+            border-radius: .25rem;
+
             color: #fff;
 
             display: flex;
@@ -104,6 +106,16 @@
 
             width: 44px;
             height: 44px;
+        }
+
+        @media (hover:hover) and (pointer: fine) {
+            .btn:hover {
+                background-color: rgba(255, 255, 255, .10);
+            }
+        }
+
+        .btn:active {
+            background-color: rgba(255, 255, 255, .16);
         }
 
         .btn svg {
@@ -414,7 +426,7 @@
 
     </main>
 
-    <footer style="text-align:center;margin-bottom: 1rem;">
+    <footer style="text-align:center;margin-bottom: 1rem;color: rgba(146, 146, 146);font-size: 14px;">
         <span>Made with <svg style="vertical-align: middle;color: #e81224;" xmlns="http://www.w3.org/2000/svg"
                 width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1"
                 stroke-linecap="round" stroke-linejoin="round">
@@ -477,8 +489,8 @@
         const PREVIOUS_TRACK_THRESHOLD = 3;
         const mediaPath = "https://neobte.github.io/audio-repo/playlists/";
 
-        let trackCount = 0;
-        let trackIndex = 1;
+        let trackCount;
+        let trackIndex = 0;
         let currentItem = null;
         let isPlaying = false;
         let playlist = [];
@@ -510,7 +522,8 @@
 
         function init() {
 
-            const REQUEST_URL = mediaPath + "musica_cristiana" + "/playlist.json";
+            // const REQUEST_URL = mediaPath + "musica_cristiana" + "/playlist.json";
+            const REQUEST_URL = mediaPath + "rock" + "/playlist.json";
 
             sendFetchHttpRequest(REQUEST_URL, loadData);
 
@@ -543,7 +556,52 @@
             audioElement.currentTime = Number(audioProgressSlider.value);
         });
 
-        audioElement.addEventListener("ended", handleTrackChange);
+        audioElement.addEventListener("ended", () => {
+
+            switch (repeatMode) {
+
+                case "all":
+                    // Seteamos el índice del siguiente track
+                    trackIndex = (trackIndex + 1) % trackCount;
+
+                    // Cargamos el track
+                    selectedTrack(trackIndex);
+
+                    // Play track
+                    playAudio();
+
+                    break;
+
+                case "one":
+                    // Seteamos a 0
+                    audioElement.currentTime = 0;
+
+                    // Reproducimos el track
+                    playAudio();
+
+                    break;
+
+                case "none":
+                    // Seteamos el índice del siguiente track
+                    trackIndex = (trackIndex + 1) % trackCount;
+
+                    if (trackIndex === 0) {
+                        // Cargamos el track
+                        selectedTrack(trackIndex);
+
+                        return;
+                    }
+
+                    // Cargamos el track
+                    selectedTrack(trackIndex);
+
+                    // Reproducimos el track
+                    playAudio();
+
+                    break;
+
+            }
+        });
 
         audioElement.addEventListener("timeupdate", () => {
             if (!Number.isFinite(audioElement.currentTime)) return;
@@ -847,44 +905,6 @@
             updateRepeatButtonUI();
 
         });
-
-        function handleTrackChange() {
-
-            switch (repeatMode) {
-
-                case "all":
-                    // Seteamos el índice del siguiente track
-                    trackIndex = (trackIndex + 1) % trackCount;
-
-                    // Cargamos el track
-                    selectedTrack(trackIndex);
-
-                    playAudio();
-
-                    break;
-
-                case "one":
-
-                    audioElement.currentTime = 0;
-                    // Reproducimos el track
-                    playAudio();
-
-                    break;
-
-                case "none":
-                    // Seteamos el índice del siguiente track
-                    trackIndex = (trackIndex + 1) % trackCount;
-
-                    if (trackIndex !== 0) {
-                        selectedTrack(trackIndex);
-                        playAudio();
-                    } else {
-                        // pauseAudio();
-                        selectedTrack(trackIndex);
-                    }
-                    break;
-            }
-        }
 
         // https://www.w3.org/WAI/WCAG22/Techniques/
         // https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-a-element
