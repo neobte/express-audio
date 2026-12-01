@@ -102,7 +102,7 @@
             align-items: center;
             justify-content: center;
 
-            font-size: 1.125rem;
+            /* font-size: 1.125rem; */
 
             width: 44px;
             height: 44px;
@@ -126,7 +126,8 @@
 - **Active:** `#b1b1b9` — `rgb(177, 177, 185)` */
 
         .btn svg {
-            width: 1.5em;
+            /* width: 1.5em; */
+            width: 28px;
             height: auto;
             fill: currentColor;
         }
@@ -505,8 +506,8 @@
         let isPlaying = false;
         let shuffleEnabled = false;
         let playlist = []; // La playlist
-        let playlistTracks = [];
-        let copyPlaylistTracks = [];
+        let playlistTracks = []; // Los tracks de la playlist
+        let copyPlaylistTracks = []; // Copia de los tracks de la playlist
         let repeatMode = "none";
         let playlistTitle = null;
 
@@ -536,7 +537,7 @@
             const REQUEST_URL = mediaPath + "musica_cristiana" + "/playlist.json";
             // const REQUEST_URL = mediaPath + "rock" + "/playlist.json";
 
-            sendFetchHttpRequest(REQUEST_URL, loadData);
+            httpRequest(REQUEST_URL, loadData);
 
         }
 
@@ -606,7 +607,6 @@
 
                         return;
                     }
-
                     // Cargamos el track
                     selectedTrack(trackIndex);
 
@@ -614,7 +614,6 @@
                     playAudio();
 
                     break;
-
             }
         });
 
@@ -1085,7 +1084,7 @@
         }
 
         // http Request to server
-        const sendFetchHttpRequest = async (url, callback, method = "GET", data = {}) => {
+        const httpRequest = async (url, callback, method = "GET", data = {}) => {
 
             method = method.toUpperCase();
 
@@ -1121,6 +1120,7 @@
             }
         }
 
+        // https://mdn.github.io/webaudio-examples/audio-basics/
     </script>
 
 </body>
