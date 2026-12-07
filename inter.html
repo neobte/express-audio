@@ -193,6 +193,27 @@
 
         renderPlaylistTracks(tracks);
 
+        audioElement.addEventListener("ended", () => {
+
+            trackIndex = (trackIndex + 1) % tracks.length;
+
+            selectedTrack(trackIndex);
+
+            playAudio();
+
+            const item = playlistTracks.querySelector(`li[data-track-id="${tracks[trackIndex].id}"]`);
+
+            if (currentItem && currentItem !== item) {
+                currentItem.classList.remove("is-selected", "is-playing");
+            }
+
+            item.classList.add("is-selected");
+
+            // Asignamos item a currentItem
+            currentItem = item;
+
+        });
+
         audioElement.addEventListener("play", () => {
 
             isPlaying = true;
