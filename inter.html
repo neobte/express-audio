@@ -49,7 +49,7 @@
         }
 
         .list-row>div:nth-of-type(2) {
-            margin-left: .6em;
+            /* margin-left: .6em; */
         }
 
         .list-row.is-selected {
@@ -108,8 +108,9 @@
 
         <!-- https://html.spec.whatwg.org/multipage/media.html#the-audio-element -->
         <audio id="audio" controls style="width: 100%;"></audio>
+
         <div>
-            <ul id="playlist-tracks">
+            <ul id="track-list">
                 <li class="list-row">
                     <div>
                         <p class="list-row-number">1.</p>
@@ -161,6 +162,16 @@
         const tracks = [
             {
                 "id": 1,
+                "artist": "Alejandro Jaén",
+                "title": "Dame Fe",
+                "album": "",
+                "audioUrl": "Alejandro%20Ja%C3%A9n%20-%20Dame%20Fe.m4a",
+                "sizeBytes": 3324617,
+                "mimeType": "audio/mp4",
+                "durationSeconds": 205.52
+            },
+            {
+                "id": 2,
                 "artist": "Jesús Adrián Romero",
                 "title": "Sumérgeme",
                 "album": "",
@@ -170,7 +181,7 @@
                 "durationSeconds": 308.12
             },
             {
-                "id": 2,
+                "id": 3,
                 "artist": "José Luis Rodríguez",
                 "title": "Se busca",
                 "album": "",
@@ -185,13 +196,13 @@
 
         const audioElement = document.getElementById("audio");
 
-        const playlistTracks = document.getElementById("playlist-tracks");
+        const trackListElement = document.getElementById("track-list");
 
         let trackIndex = null;
         let currentItem = null;
         let isPlaying = false;
 
-        renderPlaylistTracks(tracks);
+        renderTrackList(tracks);
 
         audioElement.addEventListener("ended", () => {
 
@@ -199,9 +210,8 @@
 
             selectedTrack(trackIndex);
 
-            playAudio();
-
-            const item = playlistTracks.querySelector(`li[data-track-id="${tracks[trackIndex].id}"]`);
+            // Obtenemos el ITEM buscando por su DATA-TRACK-ID en la lista de canciones del HTML
+            const item = trackListElement.querySelector(`li[data-track-id="${tracks[trackIndex].id}"]`);
 
             if (currentItem && currentItem !== item) {
                 currentItem.classList.remove("is-selected", "is-playing");
@@ -212,6 +222,8 @@
             // Asignamos item a currentItem
             currentItem = item;
 
+            playAudio();
+
         });
 
         audioElement.addEventListener("play", () => {
@@ -219,7 +231,7 @@
             isPlaying = true;
 
             // UI
-            currentItem.classList.add("is-playing");
+            if (currentItem) currentItem.classList.add("is-playing");
 
         });
 
@@ -227,10 +239,10 @@
 
             isPlaying = false;
 
-            currentItem.classList.remove("is-playing");
+            if (currentItem) currentItem.classList.remove("is-playing");
         });
 
-        function renderPlaylistTracks(tracks) {
+        function renderTrackList(tracks) {
 
             const fragment = document.createDocumentFragment();
 
@@ -270,12 +282,12 @@
 
             }
 
-            playlistTracks.replaceChildren(fragment);
+            trackListElement.replaceChildren(fragment);
 
         }
 
         // Delegación de eventos para click en la playlist de tracks
-        playlistTracks.addEventListener("click", ({ target }) => {
+        trackListElement.addEventListener("click", ({ target }) => {
 
             const item = target.closest(".list-row");
 
@@ -292,12 +304,10 @@
                 return;
             }
 
-            // Obtenemos el trackIndex buscando POR SU ID en la playlist de tracks
+            // Obtenemos el INDEX buscando por su ID en el array de tracks
             trackIndex = tracks.findIndex(track => track.id === Number(item.dataset.trackId));
 
             selectedTrack(trackIndex);
-
-            playAudio();
 
             if (currentItem && currentItem !== item) {
                 currentItem.classList.remove("is-selected", "is-playing");
@@ -307,6 +317,8 @@
 
             // Asignamos item a currentItem
             currentItem = item;
+
+            playAudio();
 
         });
 
@@ -350,6 +362,7 @@
         }
 
         function getDurationParts(totalSeconds) {
+
             if (!Number.isFinite(totalSeconds) || totalSeconds < 0) {
                 throw new TypeError("Total seconds must be a non-negative finite number");
             }
