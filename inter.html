@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interface</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+
+            font-family: system-ui, sans-serif;
+        }
+
+        body {
+            background-color: #121212;
+            color: #fff;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 440px;
+            margin: 0 auto;
+            padding: .5rem;
+        }
+
+        #playlist-tracks {
+            width: 100%;
+            list-style: none;
+            padding-left: 0;
+            margin: 0;
+            user-select: none;
+        }
+
+        .list-row {
+            display: grid;
+            grid-template-columns: 4ch minmax(0, 1fr) 6ch;
+            align-items: center;
+            gap: .75rem;
+            cursor: pointer;
+            /* padding: 0.6em; */
+            padding: 10px 12px;
+            min-height: 64px;
+
+            /* border-bottom: 1px solid #b3b3b3; */
+        }
+
+        .list-row>div:nth-of-type(2) {
+            margin-left: .6em;
+        }
+
+        .list-row.is-selected {
+            background-color: #2a2a2a;
+        }
+
+        .list-row.is-selected .list-row-title {
+            color: #1ed760;
+        }
+
+        .list-row-title,
+        .list-row-subtitle {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .list-row-number,
+        .list-row-duration {
+            font-size: .875rem;
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .list-row:hover {
+            background-color: #1f1f1f;
+        }
+
+        .list-row:active {
+            background-color: #000;
+        }
+
+        .list-row-title {
+            font-size: 1rem;
+            color: #fff;
+
+        }
+
+        .list-row-subtitle {
+            font-size: 0.875rem;
+            color: #b3b3b3;
+        }
+
+        input[type="range"] {
+            margin-block-end: 20px;
+            appearance: slider-vertical;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <!-- ffmpeg -i "video.mp4" -vn -c:a copy "audio.m4a" -->
+
+        <!-- https://html.spec.whatwg.org/multipage/media.html#the-audio-element -->
+        <audio id="audio" controls style="width: 100%;"></audio>
+        <div>
+            <ul id="playlist-tracks">
+                <li class="list-row">
+                    <div>
+                        <p class="list-row-number">1.</p>
+                    </div>
+                    <div>
+                        <p class="list-row-title">Se busca</p>
+                        <p class="list-row-subtitle">José Luis Rodriguez</p>
+                    </div>
+                    <div>
+                        <p class="list-row-duration">3:54</p>
+                    </div>
+                </li>
+
+                <li class="list-row">
+                    <div>
+                        <p class="list-row-number">2.</p>
+                    </div>
+                    <div>
+                        <p class="list-row-title">Sumérgeme</p>
+                        <p class="list-row-subtitle">Jesús Adrián Romero</p>
+                    </div>
+                    <div>
+                        <p class="list-row-duration">5:08</p>
+                    </div>
+                </li>
+
+                <li class="list-row">
+                    <div>
+                        <p class="list-row-number">3.</p>
+                    </div>
+                    <div>
+                        <p class="list-row-title">Dame Fe</p>
+                        <p class="list-row-subtitle">Alejandro Jaen</p>
+                    </div>
+                    <div>
+                        <p class="list-row-duration">3:25</p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <!-- https://www.youtube.com/watch?v=QV_rz5xAsy0 -->
+    </main>
+
+    <script>
+
+        'use strict';
+
+        const tracks = [
+            {
+                "id": 1,
+                "artist": "Jesús Adrián Romero",
+                "title": "Sumérgeme",
+                "album": "",
+                "audioUrl": "Jes%C3%BAs%20Adri%C3%A1n%20Romero%20-%20Sum%C3%A9rgeme.mp4",
+                "sizeBytes": 4990299,
+                "mimeType": "video/mp4",
+                "durationSeconds": 308.12
+            },
+            {
+                "id": 2,
+                "artist": "José Luis Rodríguez",
+                "title": "Se busca",
+                "album": "",
+                "audioUrl": "Jos%C3%A9%20Luis%20Rodr%C3%ADguez%20-%20Se%20busca.mp4",
+                "sizeBytes": 3796017,
+                "mimeType": "video/mp4",
+                "durationSeconds": 234.408004
+            }
+        ];
+
+        const mediaPath = 'https://neobte.github.io/audio-repo/playlists/musica_cristiana';
+
+        const audioElement = document.getElementById("audio");
+
+        const playlistTracks = document.getElementById("playlist-tracks");
+
+        let trackIndex = null;
+        let currentItem = null;
+        let isPlaying = false;
+
+        renderPlaylistTracks(tracks);
+
+        audioElement.addEventListener("play", () => {
+
+            isPlaying = true;
+
+            // UI
+            currentItem.classList.add("is-playing");
+
+        });
+
+        audioElement.addEventListener("pause", () => {
+
+            isPlaying = false;
+
+            currentItem.classList.remove("is-playing");
+        });
+
+        function renderPlaylistTracks(tracks) {
+
+            const fragment = document.createDocumentFragment();
+
+            for (let i = 0; i < tracks.length; i++) {
+
+                const track = tracks[i];
+
+                const item = document.createElement("li");
+                item.classList.add("list-row");
+                item.dataset.trackId = String(i + 1);
+
+                const col0 = document.createElement("div");
+                const number = document.createElement("p");
+                number.classList.add("list-row-number");
+                number.textContent = `${i + 1}.`;
+                col0.appendChild(number);
+
+                const col1 = document.createElement("div");
+                const title = document.createElement("p");
+                title.classList.add("list-row-title");
+                title.textContent = track.title;
+                const artist = document.createElement("p");
+                artist.classList.add("list-row-subtitle");
+                artist.textContent = track.artist;
+                col1.append(title, artist);
+
+                const col2 = document.createElement("div");
+                const duration = document.createElement("p");
+                duration.classList.add("list-row-duration");
+                duration.textContent = formatDuration(track.durationSeconds);
+
+                col2.appendChild(duration);
+
+                item.append(col0, col1, col2);
+
+                fragment.appendChild(item);
+
+            }
+
+            playlistTracks.replaceChildren(fragment);
+
+        }
+
+        // Delegación de eventos para click en la playlist de tracks
+        playlistTracks.addEventListener("click", ({ target }) => {
+
+            const item = target.closest(".list-row");
+
+            if (!item) return;
+
+            if (item === currentItem) {
+
+                if (isPlaying) {
+                    pauseAudio();
+                } else {
+                    playAudio();
+                }
+
+                return;
+            }
+
+            // Obtenemos el trackIndex buscando POR SU ID en la playlist de tracks
+            trackIndex = tracks.findIndex(track => track.id === Number(item.dataset.trackId));
+
+            selectedTrack(trackIndex);
+
+            playAudio();
+
+            if (currentItem && currentItem !== item) {
+                currentItem.classList.remove("is-selected", "is-playing");
+            }
+
+            item.classList.add("is-selected");
+
+            // Asignamos item a currentItem
+            currentItem = item;
+
+        });
+
+        function selectedTrack(trackIndex) {
+
+            const track = tracks[trackIndex];
+
+            if (!track) return;
+
+            loadTrack(track);
+
+        }
+
+        function loadTrack(track) {
+
+            const url = mediaPath + "/" + track.audioUrl;
+
+            audioElement.src = url;
+
+            // UI to document title
+            document.title = track.title + " - " + track.artist;
+
+        }
+
+        function playAudio() {
+
+            const audioSource = audioElement.getAttribute("src");
+
+            if (!audioSource || audioSource.trim() === "") {
+                return;
+            }
+
+            audioElement.play().catch((error) => {
+                console.error("No se pudo reproducir el audio:", error);
+            });
+        }
+
+        function pauseAudio() {
+
+            audioElement.pause();
+        }
+
+        function getDurationParts(totalSeconds) {
+            if (!Number.isFinite(totalSeconds) || totalSeconds < 0) {
+                throw new TypeError("Total seconds must be a non-negative finite number");
+            }
+            // Int mod Int = Int
+            const h = Math.floor(totalSeconds / 3600);
+            const min = Math.floor((totalSeconds % 3600) / 60);
+            const s = totalSeconds % 60; // Segundos, conservando la parte fraccionaria
+
+            return { h, min, s };
+        }
+
+        function formatDuration(totalSeconds) {
+
+            const { h, min, s } = getDurationParts(totalSeconds);
+
+            const paddedSeconds = String(Math.floor(s)).padStart(2, "0");
+
+            return h > 0
+                ? `${h}:${String(min).padStart(2, "0")}:${paddedSeconds}`
+                : `${min}:${paddedSeconds}`;
+        }
+
+    </script>
+
+</body>
+
+</html>
