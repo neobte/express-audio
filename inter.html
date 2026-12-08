@@ -24,7 +24,7 @@
         .container {
             width: 100%;
             max-width: 400px;
-            height: 480px;
+            /* height: 480px; */
             margin: 0 auto;
             padding: .5rem;
             /* background-image: linear-gradient(to bottom, #c82e2a, #0e110b); */
@@ -101,11 +101,6 @@
             color: #b3b3b3;
         }
 
-        input[type="range"] {
-            margin-block-end: 20px;
-            appearance: slider-vertical;
-        }
-
         .footer {
             font-size: .875rem;
             margin: 1rem 0;
@@ -121,20 +116,6 @@
 
         .footer-made-by svg {
             color: crimson;
-        }
-
-        .btn {
-            width: 40px;
-            height: 40px;
-
-            display: flex;
-            justify-content: center;
-            align-items: center;
-
-            color: #fff;
-            background-color: #181818;
-
-            padding-right: 1rem;
         }
     </style>
 </head>
@@ -215,6 +196,10 @@
         <!-- https://www.youtube.com/watch?v=QV_rz5xAsy0 -->
     </main>
 
+    <!-- Zona de pruebas -->
+
+    <!-- Fin zona de pruebas -->
+
     <footer class="footer">
         <div class="footer-made-by">
             Made with <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
@@ -230,6 +215,9 @@
     <script>
 
         'use strict';
+
+        const audioElement = document.getElementById("audio");
+        const trackListElement = document.getElementById("track-list");
 
         const tracks = [
             {
@@ -265,17 +253,20 @@
         ];
 
         const mediaPath = 'https://neobte.github.io/audio-repo/playlists/musica_cristiana';
-
-        const audioElement = document.getElementById("audio");
-
-        const trackListElement = document.getElementById("track-list");
-
-        let trackIndex = null;
+        let trackIndex = 2;
         const trackCount = tracks.length;
         let currentListRow = null;
         let isPlaying = false;
 
-        renderTrackList(tracks);
+        document.addEventListener("DOMContentLoaded", init);
+
+        function init() {
+
+            renderTrackList(tracks);
+
+            selectTrack(trackIndex);
+
+        }
 
         audioElement.addEventListener("ended", () => {
 
@@ -382,6 +373,12 @@
 
             loadTrack(track);
 
+            // UI to document title
+            document.title = track.title + " - " + track.artist;
+
+            // UI
+            updateSelectedListRowUI(track.id);
+
         }
 
         function loadTrack(track) {
@@ -390,11 +387,6 @@
 
             audioElement.src = url;
 
-            // UI to document title
-            document.title = track.title + " - " + track.artist;
-
-            // UI
-            updateSelectedListRowUI(track.id);
         }
 
         function updateSelectedListRowUI(id) {
@@ -455,6 +447,8 @@
 
     </script>
 
+
+    <!-- https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::before -->
 </body>
 
 </html>
