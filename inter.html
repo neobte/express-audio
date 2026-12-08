@@ -210,7 +210,7 @@
             </ul>
         </div>
 
-        <audio id="audio" controls style="width: 100%;margin-top: 1rem;"></audio>
+        <audio id="audio" controls style="width: 100%;margin-top: 2rem;"></audio>
 
         <!-- https://www.youtube.com/watch?v=QV_rz5xAsy0 -->
     </main>
@@ -271,28 +271,17 @@
         const trackListElement = document.getElementById("track-list");
 
         let trackIndex = null;
-        let currentItem = null;
+        const trackCount = tracks.length;
+        let currentListRow = null;
         let isPlaying = false;
 
         renderTrackList(tracks);
 
         audioElement.addEventListener("ended", () => {
 
-            trackIndex = (trackIndex + 1) % tracks.length;
+            trackIndex = (trackIndex + 1) % trackCount;
 
-            selectedTrack(trackIndex);
-
-            // Obtenemos el ITEM buscando por su DATA-TRACK-ID en la lista de canciones del HTML
-            const item = trackListElement.querySelector(`li[data-track-id="${tracks[trackIndex].id}"]`);
-
-            if (currentItem && currentItem !== item) {
-                currentItem.classList.remove("is-selected", "is-playing");
-            }
-
-            item.classList.add("is-selected");
-
-            // Asignamos item a currentItem
-            currentItem = item;
+            selectTrack(trackIndex);
 
             playAudio();
 
@@ -303,7 +292,7 @@
             isPlaying = true;
 
             // UI
-            if (currentItem) currentItem.classList.add("is-playing");
+            if (currentListRow) currentListRow.classList.add("is-playing");
 
         });
 
@@ -311,7 +300,8 @@
 
             isPlaying = false;
 
-            if (currentItem) currentItem.classList.remove("is-playing");
+            // UI
+            if (currentListRow) currentListRow.classList.remove("is-playing");
         });
 
         function renderTrackList(tracks) {
@@ -322,35 +312,34 @@
 
                 const track = tracks[i];
 
-                const item = document.createElement("li");
-                item.classList.add("list-row");
-                item.dataset.trackId = String(i + 1);
+                const listRow = document.createElement("li");
+                listRow.classList.add("list-row");
+                listRow.dataset.trackId = String(i + 1);
 
-                const col0 = document.createElement("div");
+                const col1 = document.createElement("div");
                 const number = document.createElement("p");
                 number.classList.add("list-row-number");
                 number.textContent = `${i + 1}.`;
-                col0.appendChild(number);
+                col1.appendChild(number);
 
-                const col1 = document.createElement("div");
+                const col2 = document.createElement("div");
                 const title = document.createElement("p");
                 title.classList.add("list-row-title");
                 title.textContent = track.title;
                 const artist = document.createElement("p");
                 artist.classList.add("list-row-subtitle");
                 artist.textContent = track.artist;
-                col1.append(title, artist);
+                col2.append(title, artist);
 
-                const col2 = document.createElement("div");
+                const col3 = document.createElement("div");
                 const duration = document.createElement("p");
                 duration.classList.add("list-row-duration");
                 duration.textContent = formatDuration(track.durationSeconds);
+                col3.appendChild(duration);
 
-                col2.appendChild(duration);
+                listRow.append(col1, col2, col3);
 
-                item.append(col0, col1, col2);
-
-                fragment.appendChild(item);
+                fragment.appendChild(listRow);
 
             }
 
@@ -361,11 +350,11 @@
         // Delegación de eventos para click en la playlist de tracks
         trackListElement.addEventListener("click", ({ target }) => {
 
-            const item = target.closest(".list-row");
+            const listRow = target.closest(".list-row");
 
-            if (!item) return;
+            if (!listRow) return;
 
-            if (item === currentItem) {
+            if (listRow === currentListRow) {
 
                 if (isPlaying) {
                     pauseAudio();
@@ -377,24 +366,15 @@
             }
 
             // Obtenemos el INDEX buscando por su ID en el array de tracks
-            trackIndex = tracks.findIndex(track => track.id === Number(item.dataset.trackId));
+            trackIndex = tracks.findIndex(track => track.id === Number(listRow.dataset.trackId));
 
-            selectedTrack(trackIndex);
-
-            if (currentItem && currentItem !== item) {
-                currentItem.classList.remove("is-selected", "is-playing");
-            }
-
-            item.classList.add("is-selected");
-
-            // Asignamos item a currentItem
-            currentItem = item;
+            selectTrack(trackIndex);
 
             playAudio();
 
         });
 
-        function selectedTrack(trackIndex) {
+        function selectTrack(trackIndex) {
 
             const track = tracks[trackIndex];
 
@@ -413,6 +393,22 @@
             // UI to document title
             document.title = track.title + " - " + track.artist;
 
+            // UI
+            updateSelectedListRowUI(track.id);
+        }
+
+        function updateSelectedListRowUI(id) {
+            // Obtenemos el siguiente listRow buscando por su DATA-TRACK-ID en la lista de canciones del HTML
+            const listRow = trackListElement.querySelector(`li[data-track-id="${id}"]`);
+
+            if (currentListRow && currentListRow !== listRow) {
+                currentListRow.classList.remove("is-selected", "is-playing");
+            }
+
+            listRow.classList.add("is-selected");
+
+            // Asignamos listRow a currentListRow
+            currentListRow = listRow;
         }
 
         function playAudio() {

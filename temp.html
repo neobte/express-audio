@@ -502,7 +502,7 @@
 
         let trackCount;
         let trackIndex = 0;
-        let currentItem = null;
+        let currentListRow = null;
         let isPlaying = false;
         let shuffleEnabled = false;
         let playlist = []; // La playlist
@@ -560,7 +560,7 @@
             renderPlaylistTracks(playlistTracks);
 
             // 3. Cargamos un track por defecto
-            selectedTrack(trackIndex);
+            selectTrack(trackIndex);
 
             // UI
             totalCount.textContent = trackCount;
@@ -581,7 +581,7 @@
                     trackIndex = (trackIndex + 1) % trackCount;
 
                     // Cargamos el track
-                    selectedTrack(trackIndex);
+                    selectTrack(trackIndex);
 
                     // Play track
                     playAudio();
@@ -603,12 +603,12 @@
 
                     if (trackIndex === 0) {
                         // Cargamos el track
-                        selectedTrack(trackIndex);
+                        selectTrack(trackIndex);
 
                         return;
                     }
                     // Cargamos el track
-                    selectedTrack(trackIndex);
+                    selectTrack(trackIndex);
 
                     // Reproducimos el track
                     playAudio();
@@ -636,7 +636,7 @@
             updatePlayPauseButton();
 
             // UI
-            currentItem.classList.add("is-playing");
+            if (currentListRow) currentListRow.classList.add("is-playing");
         });
 
         audioElement.addEventListener("pause", () => {
@@ -647,7 +647,7 @@
 
             updatePlayPauseButton();
 
-            currentItem.classList.remove("is-playing");
+            if (currentListRow) currentListRow.classList.remove("is-playing");
         });
 
         function renderPlaylistInfo(playlist) {
@@ -665,9 +665,9 @@
 
                 const track = tracks[i];
 
-                const item = document.createElement("li");
-                item.classList.add("list-item");
-                item.dataset.trackId = String(i + 1);
+                const listRow = document.createElement("li");
+                listRow.classList.add("list-item");
+                listRow.dataset.trackId = String(i + 1);
 
                 const details = document.createElement("div");
                 details.classList.add("item");
@@ -686,9 +686,9 @@
 
                 details.append(number, title, duration);
 
-                item.appendChild(details);
+                listRow.appendChild(details);
 
-                fragment.appendChild(item);
+                fragment.appendChild(listRow);
 
             }
 
@@ -699,11 +699,11 @@
         // Delegación de eventos para click en la playlist de tracks
         trackList.addEventListener("click", ({ target }) => {
 
-            const item = target.closest(".list-item");
+            const listRow = target.closest(".list-item");
 
-            if (!item) return;
+            if (!listRow) return;
 
-            if (item === currentItem) {
+            if (listRow === currentListRow) {
 
                 if (isPlaying) {
                     pauseAudio();
@@ -715,15 +715,15 @@
             }
 
             // Obtenemos el trackIndex buscando POR SU ID en la playlist de tracks
-            trackIndex = playlistTracks.findIndex(track => track.id === Number(item.dataset.trackId));
+            trackIndex = playlistTracks.findIndex(track => track.id === Number(listRow.dataset.trackId));
 
-            selectedTrack(trackIndex);
+            selectTrack(trackIndex);
 
             playAudio();
 
         });
 
-        function selectedTrack(trackIndex) {
+        function selectTrack(trackIndex) {
 
             const track = playlistTracks[trackIndex];
 
@@ -763,23 +763,23 @@
             audioProgressSlider.max = track.durationSeconds;
             audioProgressSlider.value = 0;
 
-            // UI to highlight selectedTrack in the playlist of tracks
-            updateSelectedItemUI(track.id);
+            // UI to highlight selectTrack in the playlist of tracks
+            updateSelectedListRowUI(track.id);
 
         }
 
-        function updateSelectedItemUI(id) {
+        function updateSelectedListRowUI(id) {
 
-            const item = trackList.querySelector(`li[data-track-id="${id}"]`);
+            const listRow = trackList.querySelector(`li[data-track-id="${id}"]`);
 
-            if (currentItem && currentItem !== item) {
-                currentItem.classList.remove("is-selected", "is-playing");
+            if (currentListRow && currentListRow !== listRow) {
+                currentListRow.classList.remove("is-selected", "is-playing");
             }
 
-            item.classList.add("is-selected");
+            listRow.classList.add("is-selected");
 
-            // Asignamos item a currentItem
-            currentItem = item;
+            // Asignamos listRow a currentListRow
+            currentListRow = listRow;
 
             // Go to the selected item in the playlist of tracks
         }
@@ -892,7 +892,7 @@
             trackIndex = (trackIndex + 1) % trackCount;
 
             // Cargamos el track
-            selectedTrack(trackIndex);
+            selectTrack(trackIndex);
 
             // Si el anterior estaba en reproducción, reproducimos el actual
             if (isPlaying) {
@@ -912,7 +912,7 @@
             // Seteamos el índice del anterior track
             trackIndex = (trackIndex - 1 + trackCount) % trackCount;
 
-            selectedTrack(trackIndex);
+            selectTrack(trackIndex);
 
             if (isPlaying) {
                 playAudio();
