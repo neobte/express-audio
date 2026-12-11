@@ -890,6 +890,7 @@
 
             // Seteamos el índice del siguiente track
             trackIndex = (trackIndex + 1) % trackCount;
+            // trackIndex = (trackIndex === trackCount -1) ? 0 : trackIndex + 1;
 
             // Cargamos el track
             selectTrack(trackIndex);
@@ -911,6 +912,7 @@
 
             // Seteamos el índice del anterior track
             trackIndex = (trackIndex - 1 + trackCount) % trackCount;
+            // trackIndex = (trackIndex === 0) ? trackCount - 1 : trackIndex - 1;
 
             selectTrack(trackIndex);
 
@@ -1126,3 +1128,12 @@
 </body>
 
 </html>
+<!-- 
+normal
+rgb(233, 233, 237)
+
+hover    -25
+rgb(208, 208, 215)
+
+active   -31
+rgb(177, 177, 185) -->
