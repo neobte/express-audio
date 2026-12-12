@@ -602,6 +602,8 @@
 
             // Asignamos listRow a currentListRow
             currentListRow = listRow;
+
+            scrollIfNecessary(listRow);
         }
 
         function updateShuffleButtonUI() {
@@ -629,6 +631,23 @@
                     repeatIcon?.classList.remove("d-none");
 
                     break;
+            }
+        }
+
+        function scrollIfNecessary(listRow) {
+
+            const containerRect = trackListElement.getBoundingClientRect();
+
+            const trackRect = listRow.getBoundingClientRect();
+
+            // Si esta por arriba subimos
+            if (trackRect.top < containerRect.top) {
+                trackListElement.scrollTop -= containerRect.top - trackRect.top;
+                // Si esta por abajo bajamos
+            } else if (trackRect.bottom > containerRect.bottom) {
+                trackListElement.scrollTop += trackRect.bottom - containerRect.bottom;
+            } else {
+                // console.log("No fue necesario hacer scroll");
             }
         }
 
