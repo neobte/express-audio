@@ -34,8 +34,8 @@
             width: 100%;
             height: 320px;
             overflow-y: auto;
-			scrollbar-width: thin;
-			/* scrollbar-color: #00b6f0 #1e1e1e; */
+            scrollbar-width: thin;
+            /* scrollbar-color: #00b6f0 #1e1e1e; */
             list-style: none;
             padding-left: 0;
             margin: 0;
@@ -123,8 +123,8 @@
             width: 68px;
 
             cursor: pointer;
-			
-			background: none;
+
+            background: none;
             border: none;
             outline: none;
 
@@ -222,7 +222,8 @@
 
         </div> -->
 
-        <h2 style="text-align: center;font-weight: 600;line-height: 1.5;font-size: 1rem;font-family: 'Segoe UI';margin-top: 1rem;">
+        <h2
+            style="text-align: center;font-weight: 600;line-height: 1.5;font-size: 15px;font-family: 'Segoe UI';margin-top: 1rem;">
             Música Cristiana
         </h2>
 
@@ -451,7 +452,8 @@
         }
 
         function loadData(response) {
-            tracks = response.tracks;
+
+            tracks = response.tracks.slice(1);
 
             trackCount = tracks.length;
 
@@ -508,9 +510,39 @@
 
         audioElement.addEventListener("ended", () => {
 
-            trackIndex = (trackIndex + 1) % trackCount;
+            switch (repeatMode) {
 
-            selectTrack(trackIndex);
+                case "all":
+                    // Seteamos el índice del siguiente track
+                    trackIndex = (trackIndex + 1) % trackCount;
+
+                    // Cargamos el track
+                    selectTrack(trackIndex);
+
+                    break;
+
+                case "one":
+                    // Seteamos a 0
+                    audioElement.currentTime = 0;
+
+                    break;
+
+                case "none":
+                    // Seteamos el índice del siguiente track
+                    trackIndex = (trackIndex + 1) % trackCount;
+
+                    if (trackIndex === 0) {
+                        // Cargamos el track
+                        selectTrack(trackIndex);
+
+                        return;
+                    }
+
+                    // Cargamos el track
+                    selectTrack(trackIndex);
+
+                    break;
+            }
 
             playAudio();
 
@@ -551,12 +583,13 @@
 
                 const listRow = document.createElement("li");
                 listRow.classList.add("list-row");
-                listRow.dataset.trackId = String(i + 1);
+                listRow.dataset.trackId = track.id;
 
                 const col1 = document.createElement("div");
                 const number = document.createElement("p");
                 number.classList.add("list-row-number");
-                number.textContent = `${i + 1}.`;
+                // number.textContent = `${i + 1}.`;
+                number.textContent = `${track.id}.`;
                 col1.appendChild(number);
 
                 const col2 = document.createElement("div");
@@ -836,6 +869,7 @@
     <!-- https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::before -->
     <!-- https://www.w3.org/TR/media-source-2/#example-2 -->
     <!-- https://www.youtube.com/watch?v=d2NKblZAJtg -->
+    <!-- https://www.youtube.com/watch?v=jLVsaxKlzsU -->
 </body>
 
 </html>
