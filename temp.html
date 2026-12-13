@@ -417,7 +417,7 @@
                     </path>
                 </svg>
             </button>
-            
+
         </div>
 
         <!-- Playlist -->
@@ -584,17 +584,11 @@
                     // Cargamos el track
                     selectTrack(trackIndex);
 
-                    // Play track
-                    playAudio();
-
                     break;
 
                 case "one":
                     // Seteamos a 0
                     audioElement.currentTime = 0;
-
-                    // Reproducimos el track
-                    playAudio();
 
                     break;
 
@@ -608,14 +602,15 @@
 
                         return;
                     }
+
                     // Cargamos el track
                     selectTrack(trackIndex);
 
-                    // Reproducimos el track
-                    playAudio();
-
                     break;
             }
+
+            playAudio();
+
         });
 
         audioElement.addEventListener("timeupdate", () => {
@@ -668,14 +663,14 @@
 
                 const listRow = document.createElement("li");
                 listRow.classList.add("list-item");
-                listRow.dataset.trackId = String(i + 1);
+                listRow.dataset.trackId = track.id;
 
                 const details = document.createElement("div");
                 details.classList.add("item");
 
                 const number = document.createElement("span");
                 number.classList.add("number");
-                number.textContent = `${i + 1}.`;
+                number.textContent = `${track.id}.`;
 
                 const title = document.createElement("span");
                 title.classList.add("title");
