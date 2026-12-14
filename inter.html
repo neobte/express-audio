@@ -51,9 +51,9 @@
 
         .list-row {
             display: grid;
-            grid-template-columns: 3ch minmax(0, 1fr) 4ch;
+            grid-template-columns: 4ch minmax(0, 1fr) 5ch;
             align-items: center;
-            gap: .75rem;
+            gap: .5rem;
             cursor: pointer;
             padding: 12px 16px;
             min-height: 64px;
@@ -85,6 +85,10 @@
             font-size: .875rem;
             text-align: right;
             font-variant-numeric: tabular-nums;
+        }
+
+        .list-row-number {
+            text-align: start;
         }
 
         .list-row:hover {
@@ -209,17 +213,11 @@
 
 <body>
 
-    <!-- https://www.youtube.com/watch?v=KFJBvABzoYI -->
-
-    <!-- https://html.spec.whatwg.org/multipage/media.html#the-audio-element -->
     <main class="container">
-
-        <!-- ffmpeg -i "video.mp4" -vn -c:a copy "audio.m4a" -->
-
 
         <!-- <div style="display: flex;align-items: center;justify-content: space-between;">
 
-            <a id="audio-download-btn" class="btn" title="Guardar audio como..." target="_blank" download href="">
+            <a id="audio-download-btn" class="btn" title="Guardar audio como..." target="_blank" download>
                 
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 640 640">
                     <path fill="currentColor"
@@ -291,7 +289,7 @@
         </div>
 
         <!-- Audio Player -->
-        <audio id="audio" controls style="width: 100%;margin-top: 1.5rem;background-color: #2a2a2a;"></audio>
+        <audio id="audio" controls style="width: 100%;margin-top: 1.5rem;"></audio>
 
         <!-- Controles -->
         <div style="display: flex; align-items: center;justify-content: center;gap: .5rem;margin-top: 1rem;">
@@ -429,6 +427,7 @@
         ];
 
         const mediaPath = 'https://neobte.github.io/audio-repo/playlists/musica_cristiana';
+        // const mediaPath = 'https://neobte.github.io/audio-repo/playlists/salsa_romantica/';
         let trackIndex = 0;
         let trackCount;
         let currentListRow = null;
@@ -492,6 +491,8 @@
                 return;
             }
 
+            // if ((index - 1) > -1) {}
+
             trackIndex = (trackIndex - 1 + trackCount) % trackCount;
 
             selectTrack(trackIndex);
@@ -502,6 +503,8 @@
         forwardBtn.addEventListener("click", () => {
 
             trackIndex = (trackIndex + 1) % trackCount;
+
+            // if ((index + 1) < trackCount) {}
 
             selectTrack(trackIndex);
 
@@ -597,7 +600,7 @@
                 const number = document.createElement("p");
                 number.classList.add("list-row-number");
                 // number.textContent = `${i + 1}.`;
-                number.textContent = `${track.id}.`;
+                number.textContent = `${String(track.id).padStart(3, "\u00A0")}.`;
                 col1.appendChild(number);
 
                 const col2 = document.createElement("div");
@@ -878,6 +881,11 @@
     <!-- https://www.w3.org/TR/media-source-2/#example-2 -->
     <!-- https://www.youtube.com/watch?v=d2NKblZAJtg -->
     <!-- https://www.youtube.com/watch?v=jLVsaxKlzsU -->
+    <!-- https://www.youtube.com/watch?v=KFJBvABzoYI -->
+    <!-- https://html.spec.whatwg.org/multipage/media.html#the-audio-element -->
+    <!-- ffmpeg -i "video.mp4" -vn -c:a copy "audio.m4a" -->
+    <!-- https://github.com/mdn/webaudio-examples/blob/main/audio-basics/style.css -->
+    <!-- https://webamp.org/ -->
 </body>
 
 </html>
