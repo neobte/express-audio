@@ -536,7 +536,7 @@
 
         function init() {
 
-            const REQUEST_URL = mediaPath + "musica_cristiana" + "/playlist.json";
+            const REQUEST_URL = mediaPath + "salsa_romantica" + "/playlist.json";
             // const REQUEST_URL = mediaPath + "rock" + "/playlist.json";
 
             httpRequest(REQUEST_URL, loadData);
@@ -671,7 +671,7 @@
 
                 const number = document.createElement("span");
                 number.classList.add("number");
-                number.textContent = `${track.id}.`;
+                number.textContent = `${String(track.id).length === 1 ? "\u00A0" + track.id : track.id}.`;
 
                 const title = document.createElement("span");
                 title.classList.add("title");

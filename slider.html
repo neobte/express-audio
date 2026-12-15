@@ -4,11 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Music Player</title>
 
     <style>
         :root {
             --orange: hsla(32, 100%, 50%, 1);
+            /* --orange: #fa9806; */
         }
 
         * {
@@ -27,7 +28,6 @@
         .container {
             width: 100%;
             max-width: 330px;
-            height: 232px;
             margin: auto;
             padding: 15px;
         }
@@ -142,11 +142,35 @@
             font-family: monospace;
             user-select: none;
         }
+
+        /* Footer */
+        .footer {
+            font-size: .75rem;
+            margin: 1rem 0;
+        }
+
+        .footer-made-by {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: .25rem;
+            color: #b3b3b3;
+        }
+
+        .footer-made-by svg {
+            color: #e81224;
+        }
     </style>
 </head>
 
 <body>
 
+    <header style="text-align: center;margin-top: 2rem;">
+
+        <h1 style="font-size: 24px;font-weight: 500;">Music Player</h1>
+        <p style="margin-top: 1rem;font-size: 14px;">Melodía, ritmo y armonía, combinados.<br>Poné play a tu mundo</p>
+
+    </header>
 
     <main class="container">
 
@@ -195,19 +219,21 @@
         <!-- Playlist tracks -->
         <style>
             .playlist-middle-center {
-                flex-grow: 1;
                 padding: 3px 0;
                 min-width: 0;
+
+                border: 1px solid #b3b3b3;
             }
 
             .playlist-tracks {
-                display: flex;
+                /* display: flex; */
                 font-family: Arial, Helvetica, sans-serif;
             }
 
             .playlist-track-titles {
                 flex: 1 1 auto;
                 overflow: hidden;
+                padding-left: 3px;
             }
 
             .playlist-tracks .track-cell {
@@ -229,6 +255,27 @@
             .playlist-track-durations>div {
                 padding-right: 3px;
                 text-align: right;
+                font-variant-numeric: tabular-nums;
+            }
+
+            /* Version 2 */
+            .playlist-track {
+                display: grid;
+                grid-template-columns: auto auto;
+                font-size: 12px;
+                letter-spacing: .5px;
+                padding: 0 3px;
+            }
+
+            .playlist-track .details {
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .playlist-track .duration {
+                text-align: end;
+                font-variant-numeric: tabular-nums;
             }
         </style>
 
@@ -237,6 +284,18 @@
         </div>
 
     </main>
+
+    <footer class="footer">
+        <div class="footer-made-by">
+            Made with <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path
+                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                </path>
+            </svg> by Bentzi
+        </div>
+    </footer>
 
     <script>
 
@@ -256,7 +315,7 @@
 
             const tracks = response.tracks;
 
-            renderTrackList(tracks);
+            renderTrackList1(tracks);
         }
 
         function renderTrackList(tracks) {
@@ -271,11 +330,10 @@
             for (let i = 0; i < tracks.length; i++) {
                 const track = tracks[i];
 
-
                 const div = document.createElement("div");
                 div.classList.add("track-cell");
                 const span = document.createElement("span");
-                span.textContent = `${String(track.id).padStart(2, "\u00A0")}. ${track.artist} - ${track.title}`;
+                span.textContent = `${String(track.id).length === 1 ? "\u00A0" + track.id : track.id}. ${track.artist} - ${track.title}`;
                 div.appendChild(span);
 
                 col1.appendChild(div);
@@ -293,6 +351,30 @@
 
             playlistTracks.replaceChildren(fragment);
         }
+
+        function renderTrackList1(tracks) {
+            const fragment = document.createDocumentFragment();
+            for (let i = 0; i < tracks.length; i++) {
+                const track = tracks[i];
+
+                const listRow = document.createElement("li");
+                listRow.classList.add("playlist-track");
+
+                const col1 = document.createElement("div");
+                col1.classList.add("details");
+                col1.textContent = `${String(track.id).length === 1 ? "\u00A0" + track.id : track.id}. ${track.artist} - ${track.title}`;
+
+                const col2 = document.createElement("div");
+                col2.classList.add("duration");
+                col2.textContent = `${formatDuration(track.durationSeconds)}`;
+
+                listRow.append(col1, col2);
+
+                fragment.appendChild(listRow);
+            }
+            playlistTracks.replaceChildren(fragment);
+        }
+
 
         // http Request to server
         const httpRequest = async (url, callback, method = "GET", data = {}) => {
