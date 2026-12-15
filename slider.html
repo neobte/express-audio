@@ -27,7 +27,7 @@
 
         .container {
             width: 100%;
-            max-width: 330px;
+            max-width: 300px;
             margin: auto;
             padding: 15px;
         }
@@ -43,8 +43,8 @@
         .button {
             display: inline-grid;
             place-items: center;
-            min-width: 44px;
-            min-height: 44px;
+            min-width: 36px;
+            min-height: 36px;
             padding: .5rem;
             border: 0;
             border-radius: .5rem;
@@ -54,8 +54,8 @@
         }
 
         .button svg {
-            width: 24px;
-            height: 24px;
+            width: 20px;
+            height: 20px;
             fill: none;
             stroke: currentColor;
             stroke-width: 2;
@@ -138,7 +138,7 @@
             display: flex;
             justify-content: space-between;
             color: #fff;
-            font-size: .875rem;
+            font-size: .75rem;
             font-family: monospace;
             user-select: none;
         }
@@ -160,6 +160,17 @@
         .footer-made-by svg {
             color: #e81224;
         }
+
+        /* Header */
+        .header-for-play {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: .25rem;
+        }
+        .header-for-play svg {
+            color: var(--orange);
+        }
     </style>
 </head>
 
@@ -168,11 +179,28 @@
     <header style="text-align: center;margin-top: 2rem;">
 
         <h1 style="font-size: 24px;font-weight: 500;">Music Player</h1>
-        <p style="margin-top: 1rem;font-size: 14px;">Melodía, ritmo y armonía, combinados.<br>Poné play a tu mundo</p>
+
+        <div style="font-size: 13px;margin-top: 1rem;">
+            <p>Melodía, ritmo y armonía, combinados.</p>
+            <div class="header-for-play">
+                Poné play <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 640 640"
+                    class="play-icon">
+                    <path fill="currentColor"
+                        d="M187.2 100.9C174.8 94.1 159.8 94.4 147.6 101.6C135.4 108.8 128 121.9 128 136L128 504C128 518.1 135.5 531.2 147.6 538.4C159.7 545.6 174.8 545.9 187.2 539.1L523.2 355.1C536 348.1 544 334.6 544 320C544 305.4 536 291.9 523.2 284.9L187.2 100.9z">
+                    </path>
+                </svg> a tu mundo
+            </div>
+
+        </div>
 
     </header>
 
     <main class="container">
+
+        <!-- Now playing -->
+        <div style="font-size: 13px;text-align: center;margin: 1rem 0;">
+            <p>Todo es un misterio - Francisco Cespedes</p>
+        </div>
 
         <!-- Audio progress control -->
         <div class="audio-progress-control">
@@ -187,7 +215,6 @@
 
         </div>
 
-        <br>
         <br>
 
         <!-- Volume control -->
@@ -213,7 +240,6 @@
 
         </div>
 
-        <br>
         <br>
 
         <!-- Playlist tracks -->
@@ -449,3 +475,4 @@
 
 <!-- https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API/Using_Web_Audio_API -->
 <!-- https://www.youtube.com/watch?v=d2NKblZAJtg -->
+<!-- https://youtu.be/d2NKblZAJtg -->
