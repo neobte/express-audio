@@ -9,7 +9,7 @@
     <style>
         :root {
             --orange: hsla(32, 100%, 50%, 1);
-            /* --orange: #fa9806; */
+            --orange: #ffa71c;
         }
 
         * {
@@ -298,7 +298,7 @@
 
         <style>
             /* Playlist tracks */
-            .playlist-middle-center {
+            .playlist-container {
                 padding: 3px 0;
                 min-width: 0;
 
@@ -308,7 +308,7 @@
             .playlist-tracks {
                 /* display: flex; */
                 height: 100%;
-                max-height: 270px;
+                max-height: 225px;
                 user-select: none;
                 font-family: Arial, Helvetica, sans-serif;
                 overflow-y: auto;
@@ -364,7 +364,7 @@
             }
         </style>
 
-        <div class="playlist-middle-center">
+        <div class="playlist-container">
             <div class="playlist-tracks"></div>
         </div>
 
@@ -395,6 +395,8 @@
         const marqueeTrack = marquee.querySelector(".marquee-track");
         const nowPlayingTitle = marqueeTrack.querySelector(".now-playing-title");
         const nowPlayingTitleCopy = marqueeTrack.querySelector(".now-playing-title-copy");
+
+        let currentListRow = null;
 
         const audioElement = new Audio();
 
@@ -458,6 +460,7 @@
 
                 const listRow = document.createElement("li");
                 listRow.classList.add("playlist-track");
+                listRow.dataset.trackId = track.id;
 
                 const col1 = document.createElement("div");
                 col1.classList.add("details");
@@ -473,6 +476,25 @@
             }
             playlistTracks.replaceChildren(fragment);
         }
+
+        // Delegación de eventos para click en la playlist de tracks
+        playlistTracks.addEventListener("click", ({ target }) => {
+
+            const listRow = target.closest(".playlist-track");
+
+            if (!listRow) return;
+
+            if (listRow === currentListRow) {
+
+                return;
+            }
+
+            // Obtenemos el INDEX buscando por su ID en el array de tracks
+            trackIndex = tracks.findIndex(track => track.id === Number(listRow.dataset.trackId));
+
+            selectTrack(trackIndex);
+
+        });
 
         function selectTrack(trackIndex) {
 
