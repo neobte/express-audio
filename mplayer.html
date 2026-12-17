@@ -28,7 +28,7 @@
 
         .container {
             width: 100%;
-            max-width: 312px;
+            max-width: 300px;
             margin: auto;
             padding: 15px;
         }
@@ -178,7 +178,7 @@
 
         /* Animate now playing title */
         #marquee {
-            width: 272px;
+            width: 260px;
             overflow: hidden;
             white-space: nowrap;
             margin: 1rem auto;
@@ -313,7 +313,7 @@
                 <svg id="shuffle-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
                     <path fill="currentColor"
                         d="M467.8 98.4C479.8 93.4 493.5 96.2 502.7 105.3L566.7 169.3C572.7 175.3 576.1 183.4 576.1 191.9C576.1 200.4 572.7 208.5 566.7 214.5L502.7 278.5C493.5 287.7 479.8 290.4 467.8 285.4C455.8 280.4 448 268.9 448 256L448 224L416 224C405.9 224 396.4 228.7 390.4 236.8L358 280L318 226.7L339.2 198.4C357.3 174.2 385.8 160 416 160L448 160L448 128C448 115.1 455.8 103.4 467.8 98.4zM218 360L258 413.3L236.8 441.6C218.7 465.8 190.2 480 160 480L96 480C78.3 480 64 465.7 64 448C64 430.3 78.3 416 96 416L160 416C170.1 416 179.6 411.3 185.6 403.2L218 360zM502.6 534.6C493.4 543.8 479.7 546.5 467.7 541.5C455.7 536.5 448 524.9 448 512L448 480L416 480C385.8 480 357.3 465.8 339.2 441.6L185.6 236.8C179.6 228.7 170.1 224 160 224L96 224C78.3 224 64 209.7 64 192C64 174.3 78.3 160 96 160L160 160C190.2 160 218.7 174.2 236.8 198.4L390.4 403.2C396.4 411.3 405.9 416 416 416L448 416L448 384C448 371.1 455.8 359.4 467.8 354.4C479.8 349.4 493.5 352.2 502.7 361.3L566.7 425.3C572.7 431.3 576.1 439.4 576.1 447.9C576.1 456.4 572.7 464.5 566.7 470.5L502.7 534.5z" />
-                    <circle r="50" cx="120" cy="320" fill="currentColor" class="d-none"></circle>
+                    <circle r="50" cx="120" cy="320" fill="currentColor" class="d-none shuffle-indicator"></circle>
                 </svg>
             </button>
 
@@ -352,13 +352,13 @@
             <!-- Repeat btn -->
             <button id="repeat-btn" class="button" type="button" title="Repetir playlist">
                 <!-- Repeat icon -->
-                <svg id="repeat-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" class="repeat-icon">
                     <path fill="currentColor"
                         d="M534.6 182.6C547.1 170.1 547.1 149.8 534.6 137.3L470.6 73.3C461.4 64.1 447.7 61.4 435.7 66.4C423.7 71.4 416 83.1 416 96L416 128L256 128C150 128 64 214 64 320C64 337.7 78.3 352 96 352C113.7 352 128 337.7 128 320C128 249.3 185.3 192 256 192L416 192L416 224C416 236.9 423.8 248.6 435.8 253.6C447.8 258.6 461.5 255.8 470.7 246.7L534.7 182.7zM105.4 457.4C92.9 469.9 92.9 490.2 105.4 502.7L169.4 566.7C178.6 575.9 192.3 578.6 204.3 573.6C216.3 568.6 224 556.9 224 544L224 512L384 512C490 512 576 426 576 320C576 302.3 561.7 288 544 288C526.3 288 512 302.3 512 320C512 390.7 454.7 448 384 448L224 448L224 416C224 403.1 216.2 391.4 204.2 386.4C192.2 381.4 178.5 384.2 169.3 393.3L105.3 457.3z" />
-                    <circle id="repeat-indicator" r="50" cx="320" cy="320" fill="currentColor" class="d-none"></circle>
+                    <circle r="50" cx="320" cy="320" fill="currentColor" class="d-none repeat-all-indicator"></circle>
                 </svg>
                 <!-- Repeat-1 icon -->
-                <svg id="repeat-1-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" class="d-none">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" class="d-none repeat-1-icon">
                     <path fill="currentColor"
                         d="M534.6 137.4C547.1 149.9 547.1 170.2 534.6 182.7L470.6 246.7C461.4 255.9 447.7 258.6 435.7 253.6C423.7 248.6 416 236.9 416 224L416 192L256 192C185.3 192 128 249.3 128 320C128 337.7 113.7 352 96 352C78.3 352 64 337.7 64 320C64 214 150 128 256 128L416 128L416 96C416 83.1 423.8 71.4 435.8 66.4C447.8 61.4 461.5 64.2 470.7 73.3L534.7 137.3zM105.4 502.6C92.9 490.1 92.9 469.8 105.4 457.3L169.4 393.3C178.6 384.1 192.3 381.4 204.3 386.4C216.3 391.4 224 403.1 224 416L224 448L384 448C454.7 448 512 390.7 512 320C512 302.3 526.3 288 544 288C561.7 288 576 302.3 576 320C576 426 490 512 384 512L224 512L224 544C224 556.9 216.2 568.6 204.2 573.6C192.2 578.6 178.5 575.8 169.3 566.7L105.3 502.7zM352 280L352 360C352 373.3 341.3 384 328 384C314.7 384 304 373.3 304 360L304 312C294 312 284.6 305.6 281.2 295.6C277 283 283.8 269.4 296.4 265.2L320.4 257.2C327.7 254.8 335.8 256 342 260.5C348.2 265 352 272.3 352 280z" />
                 </svg>
@@ -502,6 +502,7 @@
         // Volume slider
         const volumeSlider = document.getElementById("volume-slider");
         const DEFAULT_VOLUME = 67;
+        const PREVIOUS_TRACK_THRESHOLD = 3;
 
         // UI init value
         volumeSlider.value = DEFAULT_VOLUME;
@@ -513,19 +514,52 @@
 
         audioProgressSlider.value = 0;
 
-        // 
+        /*** Controls ***/
+        // Play pause
         const playPauseBtn = document.getElementById("play-pause-btn");
         const playIcon = playPauseBtn?.querySelector(".play-icon");
         const pauseIcon = playPauseBtn?.querySelector(".pause-icon");
+        // Shuffle
+        const shuffleBtn = document.getElementById("shuffle-btn");
+        const shuffleIndicator = shuffleBtn?.querySelector(".shuffle-indicator");
+        // Backward
+        const backwardBtn = document.getElementById("backward-btn");
+        // Forward
+        const forwardBtn = document.getElementById("forward-btn");
+        // Repeat
+        const repeatBtn = document.getElementById("repeat-btn");
+        const repeatIndicator = repeatBtn?.querySelector(".repeat-all-indicator");
+        const repeatIcon = repeatBtn?.querySelector(".repeat-icon");
+        const repeatOneIcon = repeatBtn?.querySelector(".repeat-1-icon");
+
+        console.log(repeatBtn);
 
         let currentListRow = null;
 
         const audioElement = new Audio();
 
         let tracks = [];
+        let trackCount = null;
         let trackIndex = 22;
 
         let isPlaying = false;
+        let shuffleEnabled = false;
+        let repeatMode = "none";
+
+        const repeatModes = {
+            all: {
+                next: "one",
+                label: "Repetir track indefinidamente"
+            },
+            one: {
+                next: "none",
+                label: "Desactivar la repetición indefinida"
+            },
+            none: {
+                next: "all",
+                label: "Repetir playlist"
+            }
+        };
 
         function init() {
 
@@ -536,6 +570,8 @@
         function loadData(response) {
 
             tracks = response.tracks;
+
+            trackCount = tracks.length;
 
             renderTrackList1(tracks);
 
@@ -688,6 +724,48 @@
             audioCurrentTime.textContent = formatDuration(audioElement.currentTime);
         });
 
+        audioElement.addEventListener("ended", () => {
+
+            switch (repeatMode) {
+
+                case "all":
+                    // Seteamos el índice del siguiente track
+                    trackIndex = (trackIndex + 1) % trackCount;
+
+                    // Cargamos el track
+                    selectTrack(trackIndex);
+
+                    break;
+
+                case "one":
+                    // Seteamos a 0
+                    audioElement.currentTime = 0;
+
+                    break;
+
+                case "none":
+                    // Seteamos el índice del siguiente track
+                    trackIndex = (trackIndex + 1) % trackCount;
+
+                    if (trackIndex === 0) {
+                        // Cargamos el track
+                        selectTrack(trackIndex);
+
+                        return;
+                    }
+
+                    // Cargamos el track
+                    selectTrack(trackIndex);
+
+                    break;
+            }
+
+            playAudio();
+
+            scrollIfNecessary(currentListRow);
+
+        });
+
         // Play pause event
         playPauseBtn.addEventListener("click", () => {
 
@@ -698,6 +776,62 @@
             }
         });
 
+        // Shuffle event
+        shuffleBtn.addEventListener("click", () => {
+
+            if (!shuffleEnabled) {
+                enableShuffle();
+            } else {
+                disableShuffle();
+            }
+
+            updateShuffleButtonUI();
+
+        });
+
+        // Backward event
+        backwardBtn.addEventListener("click", () => {
+
+            if (audioElement.currentTime > PREVIOUS_TRACK_THRESHOLD) {
+                audioElement.currentTime = 0;
+                return;
+            }
+
+            // if ((index - 1) > -1) {}
+
+            trackIndex = (trackIndex - 1 + trackCount) % trackCount;
+
+            selectTrack(trackIndex);
+
+            if (isPlaying) playAudio();
+
+            scrollIfNecessary(currentListRow);
+
+        });
+
+        // Forward event
+        forwardBtn.addEventListener("click", () => {
+
+            trackIndex = (trackIndex + 1) % trackCount;
+
+            // if ((index + 1) < trackCount) {}
+
+            selectTrack(trackIndex);
+
+            if (isPlaying) playAudio();
+
+            scrollIfNecessary(currentListRow);
+
+        });
+
+        repeatBtn.addEventListener("click", () => {
+            repeatMode = repeatModes[repeatMode].next;
+
+            // UI
+            updateRepeatButtonUI();
+        });
+
+        // Play event
         audioElement.addEventListener("play", () => {
 
             isPlaying = true;
@@ -710,6 +844,7 @@
 
         });
 
+        // Pause event
         audioElement.addEventListener("pause", () => {
 
             isPlaying = false;
@@ -748,21 +883,100 @@
 
         }
 
-        const containerRect = playlistTracks.getBoundingClientRect();
+        function updateShuffleButtonUI() {
+            shuffleBtn.title = shuffleEnabled
+                ? "Desactivar reproducción aleatoria"
+                : "Activar reproducción aleatoria";
+
+            shuffleIndicator.classList.toggle("d-none");
+        }
+
+        function updateRepeatButtonUI() {
+            repeatBtn.title = repeatModes[repeatMode].label;
+
+            switch (repeatMode) {
+                case "all":
+                    repeatIndicator?.classList.remove("d-none");
+                    break;
+                case "one":
+                    repeatOneIcon.classList.remove("d-none");
+                    repeatIcon?.classList.add("d-none");
+                    repeatIndicator?.classList.add("d-none");
+                    break;
+                case "none":
+                    repeatOneIcon?.classList.add("d-none");
+                    repeatIcon?.classList.remove("d-none");
+
+                    break;
+            }
+        }
 
         function scrollIfNecessary(listRow) {
 
-            const trackRect = listRow.getBoundingClientRect();
+            listRow?.scrollIntoView({
+                behavior: "smooth",
+                block: "nearest"
+            });
 
-            // Si esta por arriba subimos
-            if (trackRect.top < containerRect.top) {
-                playlistTracks.scrollTop -= containerRect.top - trackRect.top;
-                // Si esta por abajo bajamos
-            } else if (trackRect.bottom > containerRect.bottom) {
-                playlistTracks.scrollTop += trackRect.bottom - containerRect.bottom;
-            } else {
-                // console.log("No fue necesario hacer scroll");
+            // const containerRect = playlistTracks.getBoundingClientRect();
+            // const trackRect = listRow.getBoundingClientRect();
+
+            // // Si esta por arriba subimos
+            // if (trackRect.top < containerRect.top) {
+            //     playlistTracks.scrollTop -= containerRect.top - trackRect.top;
+            //     // Si esta por abajo bajamos
+            // } else if (trackRect.bottom > containerRect.bottom) {
+            //     playlistTracks.scrollTop += trackRect.bottom - containerRect.bottom;
+            // } else {
+            //     // console.log("No fue necesario hacer scroll");
+            // }
+        }
+
+        function enableShuffle() {
+            shuffleEnabled = true;
+
+            const currentTrack = tracks[trackIndex];
+
+            let rest = new Array(trackCount - 1);
+
+            let k = 0;
+
+            for (let index = 0; index < trackCount; index++) {
+                if (index === trackIndex) continue;
+
+                rest[k++] = tracks[index];
             }
+
+            shuffleArray(rest);
+
+            tracks = [currentTrack, ...rest];
+
+            trackIndex = 0;
+        }
+
+        function disableShuffle() {
+            shuffleEnabled = false;
+
+            const currentTrack = tracks[trackIndex];
+
+            tracks.sort((a, b) => a.id - b.id);
+
+            trackIndex = tracks.findIndex(track => track.id === currentTrack.id);
+        }
+
+        // https://introcs.cs.princeton.edu/java/14array/Deck.java.html
+        function shuffleArray(arr) {
+
+            const n = arr.length;
+
+            for (let i = 0; i < n; i++) {
+
+                const r = i + Math.floor(Math.random() * (n - i));
+
+                [arr[i], arr[r]] = [arr[r], arr[i]];
+            }
+
+            return arr;
         }
 
         function playAudio() {
