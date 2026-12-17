@@ -93,13 +93,13 @@
         /* Mozilla */
         .slider::-moz-range-track {
             background-color: #fff;
-            height: 5px;
+            height: 4px;
             border-radius: .25rem;
         }
 
         .slider::-moz-range-progress {
             background-color: var(--orange);
-            height: 5px;
+            height: 4px;
             border-radius: .25rem;
         }
 
@@ -107,8 +107,8 @@
             border: none;
             background-color: var(--orange);
             border-radius: 50%;
-            width: 13px;
-            height: 13px;
+            width: 12px;
+            height: 12px;
         }
 
         /* Chrome, Safari y Edge */
@@ -116,14 +116,14 @@
             -webkit-appearance: none;
             /* Fórmula para calcular el margin-top (track-height - thumb-height) / 2 */
             margin-top: -4px;
-            width: 13px;
-            height: 13px;
+            width: 12px;
+            height: 12px;
             border-radius: 50%;
             background-color: var(--orange);
         }
 
         .slider::-webkit-slider-runnable-track {
-            height: 5px;
+            height: 4px;
             background-color: #fff;
             border-radius: .25rem;
         }
@@ -139,9 +139,48 @@
             justify-content: space-between;
             color: #fff;
             font-size: .75rem;
-            font-family: monospace;
+            /* font-family: monospace; */
             user-select: none;
+            /* line-height: .5rem; */
         }
+
+        /* Animate now playing title */
+        #marquee {
+            width: 264px;
+            overflow: hidden;
+            white-space: nowrap;
+            margin: 1rem auto;
+        }
+
+        .marquee-track {
+            display: flex;
+            justify-content: center;
+            width: max-content;
+            margin: 0 auto;
+            font-size: 13px;
+            letter-spacing: .5px;
+        }
+
+        /* Pausar al pasar el mouse */
+        #marquee:hover .marquee-track {
+            animation-play-state: paused;
+        }
+
+        .marquee-track.animate {
+            animation: scroll 12s linear infinite;
+        }
+
+        .marquee-track span {
+            flex: none;
+        }
+
+        @keyframes scroll {
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* Fin animate now playing title */
 
         /* Footer */
         .footer {
@@ -168,6 +207,7 @@
             justify-content: center;
             gap: .25rem;
         }
+
         .header-for-play svg {
             color: var(--orange);
         }
@@ -175,6 +215,15 @@
 </head>
 
 <body>
+
+    <!-- Download button -->
+    <!-- <button id="download-btn" type="button" class="button">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+            <path fill="currentColor"
+                d="M352 96C352 78.3 337.7 64 320 64C302.3 64 288 78.3 288 96L288 306.7L246.6 265.3C234.1 252.8 213.8 252.8 201.3 265.3C188.8 277.8 188.8 298.1 201.3 310.6L297.3 406.6C309.8 419.1 330.1 419.1 342.6 406.6L438.6 310.6C451.1 298.1 451.1 277.8 438.6 265.3C426.1 252.8 405.8 252.8 393.3 265.3L352 306.7L352 96zM160 384C124.7 384 96 412.7 96 448L96 480C96 515.3 124.7 544 160 544L480 544C515.3 544 544 515.3 544 480L544 448C544 412.7 515.3 384 480 384L433.1 384L376.5 440.6C345.3 471.8 294.6 471.8 263.4 440.6L206.9 384L160 384zM464 440C477.3 440 488 450.7 488 464C488 477.3 477.3 488 464 488C450.7 488 440 477.3 440 464C440 450.7 450.7 440 464 440z">
+            </path>
+        </svg>
+    </button> -->
 
     <header style="text-align: center;margin-top: 2rem;">
 
@@ -198,8 +247,11 @@
     <main class="container">
 
         <!-- Now playing -->
-        <div style="font-size: 13px;text-align: center;margin: 1rem 0;">
-            <p>Todo es un misterio - Francisco Cespedes</p>
+        <div id="marquee">
+            <div class="marquee-track">
+                <span class="now-playing-title"></span>
+                <span aria-hidden="true" class="now-playing-title-copy"></span>
+            </div>
         </div>
 
         <!-- Audio progress control -->
@@ -220,6 +272,17 @@
         <!-- Volume control -->
         <div class="volume-control">
 
+            <button type="button" class="button">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+                    <path fill="currentColor"
+                        d="M256 416L208 416C181.5 416 160 394.5 160 368L160 272C160 245.5 181.5 224 208 224L256 224L390.1 104.8C396.5 99.1 404.7 96 413.2 96C432.4 96 448 111.6 448 130.8L448 509.2C448 528.4 432.4 544 413.2 544C404.7 544 396.5 540.9 390.1 535.2L256 416z">
+                    </path>
+                </svg>
+            </button>
+
+            <input type="range" id="volume-slider" class="slider">
+
+            <!-- Mute button -->
             <button id="mute-btn" type="button" class="button">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" class="mute-icon">
                     <path fill="currentColor"
@@ -228,22 +291,12 @@
                 </svg>
             </button>
 
-            <input type="range" id="volume-slider" class="slider">
-
-            <button id="download-btn" type="button" class="button">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
-                    <path fill="currentColor"
-                        d="M352 96C352 78.3 337.7 64 320 64C302.3 64 288 78.3 288 96L288 306.7L246.6 265.3C234.1 252.8 213.8 252.8 201.3 265.3C188.8 277.8 188.8 298.1 201.3 310.6L297.3 406.6C309.8 419.1 330.1 419.1 342.6 406.6L438.6 310.6C451.1 298.1 451.1 277.8 438.6 265.3C426.1 252.8 405.8 252.8 393.3 265.3L352 306.7L352 96zM160 384C124.7 384 96 412.7 96 448L96 480C96 515.3 124.7 544 160 544L480 544C515.3 544 544 515.3 544 480L544 448C544 412.7 515.3 384 480 384L433.1 384L376.5 440.6C345.3 471.8 294.6 471.8 263.4 440.6L206.9 384L160 384zM464 440C477.3 440 488 450.7 488 464C488 477.3 477.3 488 464 488C450.7 488 440 477.3 440 464C440 450.7 450.7 440 464 440z">
-                    </path>
-                </svg>
-            </button>
-
         </div>
 
         <br>
 
-        <!-- Playlist tracks -->
         <style>
+            /* Playlist tracks */
             .playlist-middle-center {
                 padding: 3px 0;
                 min-width: 0;
@@ -253,7 +306,12 @@
 
             .playlist-tracks {
                 /* display: flex; */
+                height: 100%;
+                max-height: 270px;
+                user-select: none;
                 font-family: Arial, Helvetica, sans-serif;
+                overflow-y: auto;
+                scrollbar-width: thin;
             }
 
             .playlist-track-titles {
@@ -306,7 +364,7 @@
         </style>
 
         <div class="playlist-middle-center">
-            <div class="playlist-tracks" style="height: 100%; user-select: none;"></div>
+            <div class="playlist-tracks"></div>
         </div>
 
     </main>
@@ -327,21 +385,35 @@
 
         document.addEventListener("DOMContentLoaded", init);
 
-        const mediaPath = "https://neobte.github.io/audio-repo/playlists/my_playlist/playlist.json";
+        const mediaPath = "https://neobte.github.io/audio-repo/playlists/my_playlist";
 
         const playlistTracks = document.querySelector(".playlist-tracks");
 
+        // Now playing title
+        const marquee = document.querySelector("#marquee");
+        const marqueeTrack = marquee.querySelector(".marquee-track");
+        const nowPlayingTitle = marqueeTrack.querySelector(".now-playing-title");
+        const nowPlayingTitleCopy = marqueeTrack.querySelector(".now-playing-title-copy");
+
+        const audioElement = new Audio();
+
+        let tracks = [];
+        let trackIndex = 4;
+
         function init() {
 
-            httpRequest(mediaPath, loadData);
+            httpRequest(mediaPath + "/playlist.json", loadData);
 
         }
 
         function loadData(response) {
 
-            const tracks = response.tracks;
+            tracks = response.tracks;
 
             renderTrackList1(tracks);
+
+            selectTrack(trackIndex);
+
         }
 
         function renderTrackList(tracks) {
@@ -401,6 +473,44 @@
             playlistTracks.replaceChildren(fragment);
         }
 
+        function selectTrack(trackIndex) {
+
+            const track = tracks[trackIndex];
+
+            if (!track) return;
+
+            loadTrack(track);
+
+            // UI to document title
+            document.title = track.title + " - " + track.artist;
+
+            // UI
+            // updateSelectedListRowUI(track.id);
+
+            // UI
+            // document.querySelector(".current-track").textContent = track.id;
+
+            // UI
+            nowPlayingTitle.textContent = `${track.id}. ${track.artist} - ${track.title}`;
+
+            if (nowPlayingTitle.scrollWidth > marquee.clientWidth) {
+                nowPlayingTitle.textContent += "\u00A0\u00A0";
+                nowPlayingTitleCopy.textContent = nowPlayingTitle.textContent;
+                marqueeTrack.classList.add("animate");
+            } else {
+                nowPlayingTitleCopy.textContent = "";
+                marqueeTrack.classList.remove("animate");
+            }
+
+        }
+
+        function loadTrack(track) {
+
+            const url = mediaPath + "/" + track.audioUrl;
+
+            audioElement.src = url;
+
+        }
 
         // http Request to server
         const httpRequest = async (url, callback, method = "GET", data = {}) => {
@@ -467,6 +577,7 @@
             const texto = String(numero);
             return texto.padStart(texto.length + 1, "\u00A0");
         }
+
     </script>
 
 </body>
