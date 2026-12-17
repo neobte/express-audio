@@ -9,7 +9,7 @@
     <style>
         :root {
             --orange: hsla(32, 100%, 50%, 1);
-            --orange: #ffa71c;
+            /* --orange: #ffa71c; */
         }
 
         * {
@@ -19,7 +19,8 @@
         }
 
         body {
-            background-color: #181818;
+            /* background-color: #181818; */
+            background-color: #000;
             font-family: Arial, Helvetica, sans-serif;
             color: #fff;
             /* background: linear-gradient(to bottom, #c82e2a, #0e110b) no-repeat; */
@@ -37,20 +38,20 @@
             align-items: center;
             justify-content: center;
             gap: .5rem;
-			height: 36px;
+            height: 36px;
         }
-		
-		.volume-control div {
-		    display: grid;
-			place-items: center;
-		    width: 32px;
-			height: 24px;
-		}
-		
-		.volume-control svg {
-		    width: 20px;
-			height: 20px;
-		}
+
+        .volume-control div {
+            display: grid;
+            place-items: center;
+            width: 32px;
+            height: 24px;
+        }
+
+        .volume-control svg {
+            width: 20px;
+            height: 20px;
+        }
 
         /* Button */
         .button {
@@ -87,11 +88,11 @@
             width: 24px;
             height: 24px;
         }
-		
-		.controls #play-pause-btn svg {
-		    width: 32px;
-			height: 32px;
-		}
+
+        .controls #play-pause-btn svg {
+            width: 32px;
+            height: 32px;
+        }
 
         .button:hover {
             background: rgba(128, 128, 128, .10);
@@ -294,7 +295,7 @@
         <!-- Audio progress control -->
         <div class="audio-progress-control">
 
-            <input type="range" id="" class="slider">
+            <input id="audio-progress-slider" class="slider" type="range" min="0" value="0" step=".01">
 
             <!-- Audio time container -->
             <div class="audio-time-container">
@@ -328,12 +329,12 @@
             <!-- Play/pause btn -->
             <button id="play-pause-btn" class="button" type="button" title="Reproducir">
                 <!-- Play icon -->
-                <svg id="play-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+                <svg class="play-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
                     <path fill="currentColor"
                         d="M187.2 100.9C174.8 94.1 159.8 94.4 147.6 101.6C135.4 108.8 128 121.9 128 136L128 504C128 518.1 135.5 531.2 147.6 538.4C159.7 545.6 174.8 545.9 187.2 539.1L523.2 355.1C536 348.1 544 334.6 544 320C544 305.4 536 291.9 523.2 284.9L187.2 100.9z" />
                 </svg>
                 <!-- Pause icon -->
-                <svg id="pause-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" class="d-none">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" class="d-none pause-icon">
                     <path fill="currentColor"
                         d="M176 96C149.5 96 128 117.5 128 144L128 496C128 522.5 149.5 544 176 544L240 544C266.5 544 288 522.5 288 496L288 144C288 117.5 266.5 96 240 96L176 96zM400 96C373.5 96 352 117.5 352 144L352 496C352 522.5 373.5 544 400 544L464 544C490.5 544 512 522.5 512 496L512 144C512 117.5 490.5 96 464 96L400 96z" />
                 </svg>
@@ -375,7 +376,7 @@
                 </svg>
             </div>
 
-            <input type="range" id="volume-slider" class="slider">
+            <input id="volume-slider" class="slider" type="range" value="0" min="0" max="100" step="1">
 
             <div class="">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" class="">
@@ -387,14 +388,12 @@
 
         </div>
 
-        <br>
-
         <style>
             /* Playlist tracks */
             .playlist-container {
                 padding: 3px 0;
                 min-width: 0;
-
+                margin-top: 1rem;
                 border: 1px solid #b3b3b3;
             }
 
@@ -406,6 +405,8 @@
                 font-family: Arial, Helvetica, sans-serif;
                 overflow-y: auto;
                 scrollbar-width: thin;
+
+                color: rgb(0, 255, 0);
             }
 
             .playlist-track-titles {
@@ -443,6 +444,15 @@
                 font-size: 12px;
                 letter-spacing: .5px;
                 padding: 0 3px;
+            }
+
+            .playlist-track.is-selected {
+                background-color: rgb(0, 0, 255);
+            }
+
+            .playlist-track.is-playing {
+                /* background-color: rgb(0, 0, 255); */
+                color: rgb(255, 255, 255);
             }
 
             .playlist-track .details {
@@ -489,12 +499,33 @@
         const nowPlayingTitle = marqueeTrack.querySelector(".now-playing-title");
         const nowPlayingTitleCopy = marqueeTrack.querySelector(".now-playing-title-copy");
 
+        // Volume slider
+        const volumeSlider = document.getElementById("volume-slider");
+        const DEFAULT_VOLUME = 67;
+
+        // UI init value
+        volumeSlider.value = DEFAULT_VOLUME;
+
+        // Audio progress time
+        const audioProgressSlider = document.getElementById("audio-progress-slider");
+        const audioCurrentTime = document.getElementById("audio-current-time");
+        const audioDuration = document.getElementById("audio-duration");
+
+        audioProgressSlider.value = 0;
+
+        // 
+        const playPauseBtn = document.getElementById("play-pause-btn");
+        const playIcon = playPauseBtn?.querySelector(".play-icon");
+        const pauseIcon = playPauseBtn?.querySelector(".pause-icon");
+
         let currentListRow = null;
 
         const audioElement = new Audio();
 
         let tracks = [];
-        let trackIndex = 4;
+        let trackIndex = 22;
+
+        let isPlaying = false;
 
         function init() {
 
@@ -509,6 +540,8 @@
             renderTrackList1(tracks);
 
             selectTrack(trackIndex);
+
+            scrollIfNecessary(currentListRow);
 
         }
 
@@ -579,6 +612,11 @@
 
             if (listRow === currentListRow) {
 
+                if (isPlaying) {
+                    pauseAudio();
+                } else {
+                    playAudio();
+                }
                 return;
             }
 
@@ -586,6 +624,8 @@
             trackIndex = tracks.findIndex(track => track.id === Number(listRow.dataset.trackId));
 
             selectTrack(trackIndex);
+
+            playAudio();
 
         });
 
@@ -600,11 +640,13 @@
             // UI to document title
             document.title = track.title + " - " + track.artist;
 
-            // UI
-            // updateSelectedListRowUI(track.id);
+            // UI to initial duration
+            audioDuration.textContent = formatDuration(track.durationSeconds);
+            audioProgressSlider.max = track.durationSeconds;
+            audioProgressSlider.value = 0;
 
             // UI
-            // document.querySelector(".current-track").textContent = track.id;
+            updateSelectedListRowUI(track.id);
 
             // UI
             nowPlayingTitle.textContent = `${track.id}. ${track.artist} - ${track.title}`;
@@ -626,6 +668,119 @@
 
             audioElement.src = url;
 
+        }
+
+        // Events
+        volumeSlider.addEventListener("input", () => {
+            const currentVolume = Number(volumeSlider.value);
+            audioElement.volume = currentVolume / 100;
+        });
+
+        audioProgressSlider.addEventListener("input", () => {
+            audioElement.currentTime = Number(audioProgressSlider.value);
+        });
+
+        audioElement.addEventListener("timeupdate", () => {
+            if (!Number.isFinite(audioElement.currentTime)) return;
+
+            // UI
+            audioProgressSlider.value = audioElement.currentTime;
+            audioCurrentTime.textContent = formatDuration(audioElement.currentTime);
+        });
+
+        // Play pause event
+        playPauseBtn.addEventListener("click", () => {
+
+            if (!isPlaying) {
+                playAudio();
+            } else {
+                pauseAudio();
+            }
+        });
+
+        audioElement.addEventListener("play", () => {
+
+            isPlaying = true;
+
+            // UI
+            updatePlayPauseButton();
+
+            // UI
+            if (currentListRow) currentListRow.classList.add("is-playing");
+
+        });
+
+        audioElement.addEventListener("pause", () => {
+
+            isPlaying = false;
+
+            // UI
+            updatePlayPauseButton();
+
+            // UI
+            if (currentListRow) currentListRow.classList.remove("is-playing");
+
+        });
+
+        // Button play pause UI
+        function updatePlayPauseButton() {
+
+            playPauseBtn.title = isPlaying ? "Pausar" : "Reproducir";
+            playPauseBtn.setAttribute("aria-label", playPauseBtn.title);
+
+            playIcon.classList.toggle("d-none", isPlaying);
+            pauseIcon.classList.toggle("d-none", !isPlaying);
+        }
+
+        // UI
+        function updateSelectedListRowUI(id) {
+            // Obtenemos el siguiente listRow buscando por su DATA-TRACK-ID en la lista de canciones del HTML
+            const listRow = playlistTracks.querySelector(`li[data-track-id="${id}"]`);
+
+            if (currentListRow && currentListRow !== listRow) {
+                currentListRow.classList.remove("is-selected", "is-playing");
+            }
+
+            listRow.classList.add("is-selected");
+
+            // Asignamos listRow a currentListRow
+            currentListRow = listRow;
+
+        }
+
+        const containerRect = playlistTracks.getBoundingClientRect();
+
+        function scrollIfNecessary(listRow) {
+
+            const trackRect = listRow.getBoundingClientRect();
+
+            // Si esta por arriba subimos
+            if (trackRect.top < containerRect.top) {
+                playlistTracks.scrollTop -= containerRect.top - trackRect.top;
+                // Si esta por abajo bajamos
+            } else if (trackRect.bottom > containerRect.bottom) {
+                playlistTracks.scrollTop += trackRect.bottom - containerRect.bottom;
+            } else {
+                // console.log("No fue necesario hacer scroll");
+            }
+        }
+
+        function playAudio() {
+
+            const audioSource = audioElement.getAttribute("src");
+
+            if (!audioSource || audioSource.trim() === "") {
+                return;
+            }
+
+            audioElement.play().catch((error) => {
+                console.error("No se pudo reproducir el audio:", error);
+            });
+        }
+
+        function pauseAudio() {
+
+            audioElement.pause();
         }
 
         // http Request to server
