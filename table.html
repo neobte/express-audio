@@ -16,25 +16,33 @@
         }
 
         body {
+            background-color: #080a0c;
             padding: 1rem;
         }
 
-        .table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
         .container {
-            background-color: #e1e1df;
+
             width: 100%;
             /* max-width: 330px; */
             max-width: 368px;
             margin: 0 auto;
             padding: 1rem;
-            border-radius: 1rem;
-            /* eje x = 0, eje y = 4px hacia abajo, 16px nivel desenfoque */
-            box-shadow: 0 4px 16px #707070;
-            border: 1px solid #707070;
+            border-radius: .75rem;
+
+            /* Light */
+            background-color: #f1f2f3;
+            /* Dark */
+            background-color: #171a1d;
+            /* Light */
+            border: 1px solid #c6cbcf;
+            /* Dark */
+            border: 1px solid #444b51;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            color: #fff;
         }
 
         td {
@@ -47,10 +55,10 @@
             text-align: right;
         }
 
-        ul {
+        .playlist {
             list-style: none;
-            background-color: #132319;
-            color: #def8b5;
+            background-color: #080a0c;
+            color: #fff;
             border-radius: .75rem;
             overflow: hidden;
             user-select: none;
@@ -60,10 +68,8 @@
             overflow: auto;
             scrollbar-width: thin;
             font-size: 12px;
-
-            /* eje x = 0, eje y = 0, desenfoque, expansion de la sombra */
-            box-shadow: inset 0 6px 8px -6px rgba(0, 0, 0, 0.8);
-            border: 1px solid #132319;
+            
+            border: 1px solid #444b51;
         }
 
         .list-row {
@@ -175,13 +181,13 @@
     <div class="container">
 
         <div style="display: flex;justify-content: space-between;align-items: center;margin-bottom: .5rem;padding-inline: .5rem;
-            letter-spacing: 1.5px; font-weight: 600;font-size: 13px;
+            letter-spacing: 1.5px; font-weight: 600;font-size: 13px;color: #5d666e;color: #fff;
             ">
             <span>PLAYLIST</span>
             <span>1 / 8</span>
         </div>
 
-        <ul>
+        <ul class="playlist">
             <li class="list-row is-selected">
                 <div>01. Virus - Sin disfraz</div>
                 <div>3:25</div>
