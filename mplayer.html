@@ -441,6 +441,8 @@
             .playlist-track {
                 display: grid;
                 grid-template-columns: auto auto;
+                height: 1rem;
+                line-height: 1rem;
                 font-size: 12px;
                 letter-spacing: .5px;
                 padding: 0 3px;
@@ -532,7 +534,8 @@
         const repeatIcon = repeatBtn?.querySelector(".repeat-icon");
         const repeatOneIcon = repeatBtn?.querySelector(".repeat-1-icon");
 
-        console.log(repeatBtn);
+        let targetLength = null;
+        const padString = "\u00A0";
 
         let currentListRow = null;
 
@@ -572,6 +575,8 @@
             tracks = response.tracks;
 
             trackCount = tracks.length;
+
+            targetLength = getTargetLength();
 
             renderTrackList1(tracks);
 
@@ -626,7 +631,7 @@
 
                 const col1 = document.createElement("div");
                 col1.classList.add("details");
-                col1.textContent = `${String(track.id).length === 1 ? "\u00A0" + track.id : track.id}. ${track.artist} - ${track.title}`;
+                col1.textContent = `${String(track.id).padStart(targetLength, "0")}. ${track.artist} - ${track.title}`;
 
                 const col2 = document.createElement("div");
                 col2.classList.add("duration");
@@ -1032,6 +1037,14 @@
             } catch (error) {
                 console.log(error.message);
             }
+        }
+
+        function getTargetLength() {
+
+            const track = tracks.at(-1);
+
+            return String(track.id).length;
+
         }
 
         function getDurationParts(totalSeconds) {
