@@ -7,6 +7,10 @@
     <title>Document</title>
 
     <style>
+        :root {
+            --primary: #a7d656;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -58,12 +62,11 @@
 
         .playlist {
             list-style: none;
+
             background-color: #080a0c;
             color: #fff;
             border-radius: .75rem;
-            overflow: hidden;
             user-select: none;
-
             height: 100%;
             max-height: 220px;
             overflow: auto;
@@ -79,6 +82,7 @@
             gap: .25rem;
             letter-spacing: .4px;
             padding: .375rem 1.25rem;
+            cursor: pointer;
         }
 
         .list-row.is-selected {
@@ -97,6 +101,62 @@
             text-align: end;
             font-variant-numeric: tabular-nums;
         }
+
+        /* Slider */
+        .slider {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+            height: 20px;
+            cursor: pointer;
+
+            /* display por default es inline-block */
+            display: block;
+        }
+
+        /* Mozilla */
+        .slider::-moz-range-track {
+            background-color: #fff;
+            height: 4px;
+            border-radius: .25rem;
+        }
+
+        .slider::-moz-range-progress {
+            background-color: var(--primary);
+            height: 4px;
+            border-radius: .25rem;
+        }
+
+        .slider::-moz-range-thumb {
+            border: none;
+            background-color: var(--primary);
+            border-radius: 50%;
+            width: 12px;
+            height: 12px;
+        }
+
+        /* Chrome, Safari y Edge */
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            /* Fórmula para calcular el margin-top (track-height - thumb-height) / 2 */
+            margin-top: -4px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--primary);
+        }
+
+        .slider::-webkit-slider-runnable-track {
+            height: 4px;
+            background-color: #fff;
+            border-radius: .25rem;
+        }
+
+        .slider:focus::-webkit-slider-runnable-track {
+            background: var(--primary);
+        }
+
+        /* End slider */
     </style>
 </head>
 
@@ -174,10 +234,21 @@
 
     <br>
 
-    <!-- <img src="Duck-ai-image-2026-12-17-22-18.jpeg" alt="" width="100%"> -->
-    <!-- <div class="container">
+    <img src="file:///C:/xampp/htdocs/workspace/test/Duck-ai-image-2026-12-17-22-18.jpeg" alt="" width="100%">
 
-    </div> -->
+    <div class="container">
+        <div class="playlist" style="padding: .375rem 1.25rem;letter-spacing: .4px;">
+            <h1 style="margin-bottom: .5rem;">0:00</h1>
+            <h2>Shakira</h2>
+            <p>Antología</p>
+
+            <div style="display: flex;justify-content: space-between;align-items: center;gap: 1rem;margin-top: 1rem;">
+                <input type="range" class="slider">
+                <span>2:58</span>
+            </div>
+        </div>
+
+    </div>
 
     <div class="container">
 
@@ -189,7 +260,7 @@
         </div>
 
         <ul class="playlist">
-            <li class="list-row is-selected">
+            <li class="list-row">
                 <div>01. Virus - Sin disfraz</div>
                 <div>3:25</div>
             </li>
@@ -197,7 +268,7 @@
                 <div>02. Queen - Don't Stop Me Now</div>
                 <div>4:10</div>
             </li>
-            <li class="list-row">
+            <li class="list-row is-selected">
                 <div>03. Shakira - Antología</div>
                 <div>2:58</div>
             </li>
