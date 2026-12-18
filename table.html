@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            padding: 1rem;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .container {
+            background-color: #e1e1df;
+            width: 100%;
+            /* max-width: 330px; */
+            max-width: 368px;
+            margin: 0 auto;
+            padding: 1rem;
+            border-radius: 1rem;
+            /* eje x = 0, eje y = 4px hacia abajo, 16px nivel desenfoque */
+            box-shadow: 0 4px 16px #707070;
+            border: 1px solid #707070;
+        }
+
+        td {
+            border: 1px solid #999999;
+            padding: 3px;
+        }
+
+        tr :nth-child(1),
+        tr :nth-child(3) {
+            text-align: right;
+        }
+
+        ul {
+            list-style: none;
+            background-color: #132319;
+            color: #def8b5;
+            border-radius: .75rem;
+            overflow: hidden;
+            user-select: none;
+
+            height: 100%;
+            max-height: 220px;
+            overflow: auto;
+            scrollbar-width: thin;
+            font-size: 12px;
+
+            /* eje x = 0, eje y = 0, desenfoque, expansion de la sombra */
+            box-shadow: inset 0 6px 8px -6px rgba(0, 0, 0, 0.8);
+            border: 1px solid #132319;
+        }
+
+        .list-row {
+            display: grid;
+            grid-template-columns: auto auto;
+            gap: .25rem;
+            letter-spacing: .4px;
+            padding: .375rem 1.25rem;
+        }
+
+        .list-row.is-selected {
+            background: #a7d656;
+            color: #132319;
+            font-weight: 600;
+        }
+
+        .list-row :nth-child(1) {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .list-row :nth-child(2) {
+            text-align: end;
+            font-variant-numeric: tabular-nums;
+        }
+    </style>
+</head>
+
+<body>
+
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <td>1.</td>
+                <td>Virus - Sin disfraz</td>
+                <td>3:25</td>
+            </tr>
+            <tr>
+                <td>2.</td>
+                <td>Queen - Don't Stop Me Now</td>
+                <td>4:10</td>
+            </tr>
+            <tr>
+                <td>3.</td>
+                <td>Shakira - Antología</td>
+                <td>2:58</td>
+            </tr>
+            <tr>
+                <td>4.</td>
+                <td>Los Prisioneros - Tren al sur</td>
+                <td>5:02</td>
+            </tr>
+            <tr>
+                <td>5.</td>
+                <td>Madonna - Like a Prayer</td>
+                <td>4:35</td>
+            </tr>
+            <tr>
+                <td>6.</td>
+                <td>Soda Stereo - De música ligera</td>
+                <td>3:32</td>
+            </tr>
+            <tr>
+                <td>7.</td>
+                <td>Adele - Rolling in the Deep</td>
+                <td>3:48</td>
+            </tr>
+            <tr>
+                <td>8.</td>
+                <td>Los Fabulosos Cadillacs - Matador</td>
+                <td>4:35</td>
+            </tr>
+            <tr>
+                <td>9.</td>
+                <td>Coldplay - Yellow</td>
+                <td>4:26</td>
+            </tr>
+            <tr>
+                <td>10.</td>
+                <td>Willie González - Tanto Amor</td>
+                <td>4:26</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- <ol>
+        <li>Virus - Sin disfraz</li>
+        <li>Queen - Don't Stop Me Now</li>
+        <li>Shakira - Antología</li>
+        <li>Los Prisioneros - Tren al sur</li>
+        <li>Madonna - Like a Prayer</li>
+        <li>Soda Stereo - De música ligera</li>
+        <li>Adele - Rolling in the Deep</li>
+        <li>Los Fabulosos Cadillacs - Matador</li>
+        <li>Coldplay - Yellow</li>
+        <li>Willie González - Tanto Amor</li>
+    </ol> -->
+    <br>
+
+    <br>
+
+    <!-- <img src="Duck-ai-image-2026-12-17-22-18.jpeg" alt="" width="100%"> -->
+    <!-- <div class="container">
+
+    </div> -->
+
+    <div class="container">
+
+        <div style="display: flex;justify-content: space-between;align-items: center;margin-bottom: .5rem;padding-inline: .5rem;
+            letter-spacing: 1.5px; font-weight: 600;font-size: 13px;
+            ">
+            <span>PLAYLIST</span>
+            <span>1 / 8</span>
+        </div>
+
+        <ul>
+            <li class="list-row is-selected">
+                <div>01. Virus - Sin disfraz</div>
+                <div>3:25</div>
+            </li>
+            <li class="list-row">
+                <div>02. Queen - Don't Stop Me Now</div>
+                <div>4:10</div>
+            </li>
+            <li class="list-row">
+                <div>03. Shakira - Antología</div>
+                <div>2:58</div>
+            </li>
+            <li class="list-row">
+                <div>04. Los Prisioneros - Tren al sur</div>
+                <div>5:02</div>
+            </li>
+            <li class="list-row">
+                <div>05. Madonna - Like a Prayer</div>
+                <div>4:35</div>
+            </li>
+            <li class="list-row">
+                <div>06. Soda Stereo - De música ligera</div>
+                <div>3:32</div>
+            </li>
+            <li class="list-row">
+                <div>07. Adele - Rolling in the Deep</div>
+                <div>3:48</div>
+            </li>
+            <li class="list-row">
+                <div>08. Los Fabulosos Cadillacs - Matador</div>
+                <div>4:35</div>
+            </li>
+            <li class="list-row">
+                <div>09. Coldplay - Yellow</div>
+                <div>4:26</div>
+            </li>
+            <li class="list-row">
+                <div>10. Willie González - Tanto Amor</div>
+                <div>--:--</div>
+            </li>
+        </ul>
+
+    </div>
+
+</body>
+
+</html>
