@@ -1041,9 +1041,11 @@
 
         function getTargetLength() {
 
-            const track = tracks.at(-1);
+            // const track = tracks.at(-1);
 
-            return String(track.id).length;
+            // return String(track.id).length;
+
+            return Math.max(0, ...tracks.map(({ id }) => String(id).length));
 
         }
 
