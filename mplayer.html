@@ -36,16 +36,14 @@
         .volume-control {
             display: flex;
             align-items: center;
-            justify-content: center;
+            justify-content: space-between;
             gap: .5rem;
-            height: 36px;
         }
 
         .volume-control div {
             display: grid;
             place-items: center;
-            width: 32px;
-            height: 24px;
+            /* width: 32px; */
         }
 
         .volume-control svg {
@@ -77,11 +75,11 @@
         }
 
         .controls {
-            margin: .5rem 0;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: .5rem;
+            margin-block: 1rem;
         }
 
         .controls svg {
@@ -115,7 +113,7 @@
             -webkit-appearance: none;
             width: 100%;
             background: transparent;
-            height: 20px;
+            height: 24px;
             cursor: pointer;
 
             /* display por default es inline-block */
@@ -166,16 +164,6 @@
 
         /* End slider */
 
-        .audio-time-container {
-            display: flex;
-            justify-content: space-between;
-            color: #fff;
-            font-size: .75rem;
-            /* font-family: monospace; */
-            user-select: none;
-            /* line-height: .5rem; */
-        }
-
         /* Animate now playing title */
         #marquee {
             width: 260px;
@@ -214,6 +202,27 @@
         }
 
         /* Fin animate now playing title */
+
+        /* Audio progress container */
+        .audio-progress-container {
+            position: relative;
+            letter-spacing: .4px;
+            font-size: 12px;
+        }
+
+        #audio-current-time {
+            position: absolute;
+            left: 0;
+            top: 22px;
+            line-height: 1;
+        }
+
+        #audio-duration {
+            position: absolute;
+            right: 0;
+            top: 22px;
+            line-height: 1;
+        }
 
         /* Header */
         .header-for-play {
@@ -293,16 +302,10 @@
         </div>
 
         <!-- Audio progress control -->
-        <div class="audio-progress-control">
-
+        <div class="audio-progress-container">
             <input id="audio-progress-slider" class="slider" type="range" min="0" value="0" step=".01">
-
-            <!-- Audio time container -->
-            <div class="audio-time-container">
-                <span id="audio-current-time">0:00</span>
-                <span id="audio-duration">3:33</span>
-            </div>
-
+            <span id="audio-current-time">0:00</span>
+            <span id="audio-duration">3:33</span>
         </div>
 
         <!-- Player controls -->
@@ -313,7 +316,7 @@
                 <svg id="shuffle-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
                     <path fill="currentColor"
                         d="M467.8 98.4C479.8 93.4 493.5 96.2 502.7 105.3L566.7 169.3C572.7 175.3 576.1 183.4 576.1 191.9C576.1 200.4 572.7 208.5 566.7 214.5L502.7 278.5C493.5 287.7 479.8 290.4 467.8 285.4C455.8 280.4 448 268.9 448 256L448 224L416 224C405.9 224 396.4 228.7 390.4 236.8L358 280L318 226.7L339.2 198.4C357.3 174.2 385.8 160 416 160L448 160L448 128C448 115.1 455.8 103.4 467.8 98.4zM218 360L258 413.3L236.8 441.6C218.7 465.8 190.2 480 160 480L96 480C78.3 480 64 465.7 64 448C64 430.3 78.3 416 96 416L160 416C170.1 416 179.6 411.3 185.6 403.2L218 360zM502.6 534.6C493.4 543.8 479.7 546.5 467.7 541.5C455.7 536.5 448 524.9 448 512L448 480L416 480C385.8 480 357.3 465.8 339.2 441.6L185.6 236.8C179.6 228.7 170.1 224 160 224L96 224C78.3 224 64 209.7 64 192C64 174.3 78.3 160 96 160L160 160C190.2 160 218.7 174.2 236.8 198.4L390.4 403.2C396.4 411.3 405.9 416 416 416L448 416L448 384C448 371.1 455.8 359.4 467.8 354.4C479.8 349.4 493.5 352.2 502.7 361.3L566.7 425.3C572.7 431.3 576.1 439.4 576.1 447.9C576.1 456.4 572.7 464.5 566.7 470.5L502.7 534.5z" />
-                    <circle r="50" cx="120" cy="320" fill="currentColor" class="d-none shuffle-indicator"></circle>
+                    <circle r="50" cx="110" cy="320" fill="currentColor" class="d-none shuffle-indicator"></circle>
                 </svg>
             </button>
 
@@ -369,10 +372,10 @@
         <div class="volume-control">
 
             <div class="">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+                <!-- Volume xmark icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="-25 0 640 640">
                     <path fill="currentColor"
-                        d="M256 416L208 416C181.5 416 160 394.5 160 368L160 272C160 245.5 181.5 224 208 224L256 224L390.1 104.8C396.5 99.1 404.7 96 413.2 96C432.4 96 448 111.6 448 130.8L448 509.2C448 528.4 432.4 544 413.2 544C404.7 544 396.5 540.9 390.1 535.2L256 416z">
-                    </path>
+                        d="M80 416L128 416L262.1 535.2C268.5 540.9 276.7 544 285.2 544C304.4 544 320 528.4 320 509.2L320 130.8C320 111.6 304.4 96 285.2 96C276.7 96 268.5 99.1 262.1 104.8L128 224L80 224C53.5 224 32 245.5 32 272L32 368C32 394.5 53.5 416 80 416zM399 239C389.6 248.4 389.6 263.6 399 272.9L446 319.9L399 366.9C389.6 376.3 389.6 391.5 399 400.8C408.4 410.1 423.6 410.2 432.9 400.8L479.9 353.8L526.9 400.8C536.3 410.2 551.5 410.2 560.8 400.8C570.1 391.4 570.2 376.2 560.8 366.9L513.8 319.9L560.8 272.9C570.2 263.5 570.2 248.3 560.8 239C551.4 229.7 536.2 229.6 526.9 239L479.9 286L432.9 239C423.5 229.6 408.3 229.6 399 239z" />
                 </svg>
             </div>
 
