@@ -401,7 +401,7 @@ body {
     width: 44px;
     height: 44px;
 
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
 
