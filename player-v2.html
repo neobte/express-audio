@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        :root {
+            --primary: #a7d656;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background-color: #080a0c;
+            padding: 1rem;
+        }
+
+        .section {
+            width: 100%;
+            /* max-width: 330px; */
+            max-width: 368px;
+            margin: 0 auto;
+            padding: 1rem;
+            border-radius: .75rem;
+
+            /* Light */
+            background-color: #f1f2f3;
+            /* Dark */
+            background-color: #171a1d;
+            /* Light */
+            border: 1px solid #c6cbcf;
+            /* Dark */
+            border: 1px solid #444b51;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            color: #fff;
+            font-size: 12px;
+        }
+
+        td {
+            /* border: 1px solid #444b51; */
+            padding: 3px;
+        }
+
+        tr :nth-child(2) {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        tr :nth-child(1),
+        tr :nth-child(3) {
+            text-align: right;
+        }
+
+        .playlist {
+            list-style: none;
+            overflow: auto;
+            scrollbar-width: thin;
+            height: 100%;
+            /* max-height: 220px; */
+            max-height: 272px;
+        }
+
+        .display {
+            background-color: #080a0c;
+            color: #fff;
+            border-radius: .75rem;
+            user-select: none;
+            font-size: 12px;
+            border: 1px solid #444b51;
+        }
+
+        .list-row {
+            display: grid;
+            grid-template-columns: auto auto;
+            gap: .25rem;
+            letter-spacing: .4px;
+            padding: .375rem 1.25rem;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .list-row::before {
+            content: "▶";
+            position: absolute;
+            left: 6px;
+            top: 50%;
+            transform: translateY(-50%);
+            line-height: 1;
+            display: none;
+        }
+
+        .list-row.is-playing::before {
+            display: block;
+        }
+
+        .list-row.is-playing {
+            color: #080a0c;
+            font-weight: 600;
+        }
+
+        .list-row.is-selected {
+            background: rgb(167, 214, 86);
+        }
+
+        .list-row:active {
+            /* background: rgb(193, 238, 114); */
+        }
+
+        .list-row :nth-child(1) {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .list-row :nth-child(2) {
+            text-align: end;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Slider */
+        .slider {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+            height: 20px;
+            cursor: pointer;
+
+            /* display por default es inline-block */
+            display: block;
+        }
+
+        /* Mozilla */
+        .slider::-moz-range-track {
+            background-color: #fff;
+            height: 4px;
+            border-radius: .25rem;
+        }
+
+        .slider::-moz-range-progress {
+            background-color: var(--primary);
+            height: 4px;
+            border-radius: .25rem;
+        }
+
+        .slider::-moz-range-thumb {
+            width: 0;
+            height: 0;
+        }
+
+        .slider:hover::-moz-range-thumb {
+            border: none;
+            background-color: var(--primary);
+            border-radius: 50%;
+            width: 12px;
+            height: 12px;
+        }
+
+        /* Chrome, Safari y Edge */
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 0;
+            height: 0;
+        }
+
+        .slider:hover::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            /* Fórmula para calcular el margin-top (track-height - thumb-height) / 2 */
+            margin-top: -4px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--primary);
+        }
+
+        .slider::-webkit-slider-runnable-track {
+            height: 4px;
+            background-color: #fff;
+            border-radius: .25rem;
+        }
+
+        .slider:focus::-webkit-slider-runnable-track {
+            background: var(--primary);
+        }
+
+        /* End slider */
+        .controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            /* gap: 1rem; */
+            margin-block: .5rem;
+        }
+
+        /* Button */
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            min-width: 32px;
+            min-height: 32px;
+            aspect-ratio: 1/1;
+            padding: .5rem;
+
+            color: #b3b3b3;
+            font: inherit;
+            /* background: #171a1d; */
+            background: none;
+            /* border: 1px solid #444b51; */
+            border: none;
+            border-radius: .5rem;
+            cursor: pointer;
+
+            position: relative;
+        }
+
+        .play-button {
+            background: #fff;
+            border-radius: 50%;
+            color: #080a0c;
+        }
+
+        .button-small {
+            min-width: 32px;
+            min-height: 32px;
+            padding: .25rem;
+            background: none;
+            border: none;
+            border-radius: .25rem;
+        }
+
+        .button:hover {
+            /* background: rgb(255 255 255 / 10%); */
+            color: #fff;
+        }
+
+        .play-button:hover {
+            color: #080a0c;
+        }
+
+        .button:active {
+            /* color: rgb(255 255 255 / 16%); */
+            opacity: .7;
+            transform: scale(1);
+        }
+
+        .button:focus-visible {
+            outline: 2px solid currentColor;
+            outline-offset: 2px;
+        }
+
+        .button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        #shuffle-btn[aria-pressed="true"] {
+            color: #a7d656;
+        }
+
+        #shuffle-btn[aria-pressed="true"] .shuffle-icon circle {
+            display: block;
+        }
+
+        /* Icon svg */
+        .icon {
+            display: block;
+            width: 1.75rem;
+            height: 1.75rem;
+            flex: none;
+        }
+
+        .icon-small {
+            width: 1.5rem;
+            height: 1.5rem;
+        }
+
+        .icon-large {
+            width: 2rem;
+            height: 2rem;
+        }
+
+        /* Volume control */
+        .volume-control {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: .5rem;
+            height: 36px;
+        }
+
+        /* Audio time container */
+        .audio-time-container {
+            display: flex;
+            justify-content: space-between;
+            font-size: .75rem;
+            user-select: none;
+            line-height: .5rem;
+            color: #b3b3b3;
+        }
+
+        /* Now Playing */
+        .now-playing-status {
+            margin-bottom: 0.375rem;
+            color: #b3b3b3;
+            font-size: 0.6875rem;
+            font-weight: 600;
+            line-height: 1.4;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .now-playing-title {
+            font-size: .875rem;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .now-playing-artist {
+            margin-top: 0.125rem;
+            color: #b3b3b3;
+            font-size: .75rem;
+            line-height: 1.4;
+        }
+
+        /* Utils */
+        .d-none {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 
+    <table class="table">
+        <tbody>
+            <tr>
+                <td>1.</td>
+                <td>Virus - Sin disfraz</td>
+                <td>3:25</td>
+            </tr>
+            <tr>
+                <td>2.</td>
+                <td>Queen - Don't Stop Me Now</td>
+                <td>4:10</td>
+            </tr>
+            <tr>
+                <td>3.</td>
+                <td>Shakira - Antología</td>
+                <td>2:58</td>
+            </tr>
+            <tr>
+                <td>4.</td>
+                <td>Los Prisioneros - Tren al sur</td>
+                <td>5:02</td>
+            </tr>
+            <tr>
+                <td>5.</td>
+                <td>Madonna - Like a Prayer</td>
+                <td>4:35</td>
+            </tr>
+            <tr>
+                <td>6.</td>
+                <td>Soda Stereo - De música ligera</td>
+                <td>3:32</td>
+            </tr>
+            <tr>
+                <td>7.</td>
+                <td>Adele - Rolling in the Deep</td>
+                <td>3:48</td>
+            </tr>
+            <tr>
+                <td>8.</td>
+                <td>Los Fabulosos Cadillacs - Matador</td>
+                <td>4:35</td>
+            </tr>
+            <tr>
+                <td>9.</td>
+                <td>Coldplay - Yellow</td>
+                <td>4:26</td>
+            </tr>
+            <tr>
+                <td>10.</td>
+                <td>Willie González - Tanto Amor</td>
+                <td>4:26</td>
+            </tr>
+        </tbody>
+    </table> -->
+
+    <!-- <img src="file:///C:/xampp/htdocs/workspace/test/Duck-ai-image-2026-12-17-22-18.jpeg" alt="" width="100%"> -->
+
+    <div class="section">
+
+        <div class="display" style="padding: .375rem 1.25rem;letter-spacing: .4px;">
+
+            <!-- <p class="now-playing-status" role="status">En pausa</p> -->
+
+            <div class="now-playing" aria-labelledby="now-playing-heading" style="margin-block: .5rem;
+            display: flex;justify-content: space-between;align-items: center;
+            ">
+
+                <div class="now-playing-info">
+                    <h3 class="now-playing-title">Antología</h3>
+                    <p class="now-playing-artist">Shakira</p>
+                </div>
+
+                <!-- Donwload audio -->
+                <a id="audio-download-btn" class="button button-small" title="Descargar" target="_blank" download>
+                    <!-- Download icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" class="download-icon icon icon-small">
+                        <path fill="currentColor"
+                            d="M336 80C336 71.2 328.8 64 320 64C311.2 64 304 71.2 304 80L304 361.4L219.3 276.7C213.1 270.5 202.9 270.5 196.7 276.7C190.5 282.9 190.5 293.1 196.7 299.3L308.7 411.3C314.9 417.5 325.1 417.5 331.3 411.3L443.3 299.3C449.5 293.1 449.5 282.9 443.3 276.7C437.1 270.5 426.9 270.5 420.7 276.7L336 361.4L336 80zM181.5 352L160 352C124.7 352 96 380.7 96 416L96 480C96 515.3 124.7 544 160 544L480 544C515.3 544 544 515.3 544 480L544 416C544 380.7 515.3 352 480 352L458.5 352L426.5 384L480 384C497.7 384 512 398.3 512 416L512 480C512 497.7 497.7 512 480 512L160 512C142.3 512 128 497.7 128 480L128 416C128 398.3 142.3 384 160 384L213.5 384L181.5 352zM464 448C464 434.7 453.3 424 440 424C426.7 424 416 434.7 416 448C416 461.3 426.7 472 440 472C453.3 472 464 461.3 464 448z" />
+                    </svg>
+                </a>
+
+            </div>
+
+            <div class="audio-progress-control">
+
+                <input id="audio-progress-slider" class="slider" type="range" min="0" value="0" step=".01">
+
+                <!-- Audio time container -->
+                <div class="audio-time-container">
+                    <span id="audio-current-time">0:00</span>
+                    <span id="audio-duration">5:30</span>
+                </div>
+
+            </div>
+
+            <!-- Player controls -->
+            <div class="controls">
+
+                <!-- Shuffle btn -->
+                <button id="shuffle-btn" class="button" type="button" title="Activar reproducción aleatoria"
+                    aria-pressed="false">
+                    <!-- Shuffle icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" class="shuffle-icon icon">
+                        <path fill="currentColor"
+                            d="M491.3 100.7C485.1 94.5 474.9 94.5 468.7 100.7C462.5 106.9 462.5 117.1 468.7 123.3L521.4 176L424 176C393.8 176 365.3 190.2 347.2 214.4L318 253.3L338 280L372.8 233.6C384.9 217.5 403.9 208 424 208L521.4 208L468.7 260.7C462.5 266.9 462.5 277.1 468.7 283.3C474.9 289.5 485.1 289.5 491.3 283.3L571.3 203.3C577.5 197.1 577.5 186.9 571.3 180.7L491.3 100.7zM203.2 406.4C191.1 422.5 172.1 432 152 432L80 432C71.2 432 64 439.2 64 448C64 456.8 71.2 464 80 464L152 464C182.2 464 210.7 449.8 228.8 425.6L258 386.7L238 360L203.2 406.4zM468.7 539.3C474.9 545.5 485.1 545.5 491.3 539.3L571.3 459.3C577.5 453.1 577.5 442.9 571.3 436.7L491.3 356.7C485.1 350.5 474.9 350.5 468.7 356.7C462.5 362.9 462.5 373.1 468.7 379.3L521.4 432L428 432C405.3 432 384 421.3 370.4 403.2L231.2 217.6C211.6 191.4 180.7 176 148 176L80 176C71.2 176 64 183.2 64 192C64 200.8 71.2 208 80 208L148 208C170.7 208 192 218.7 205.6 236.8L344.8 422.4C364.4 448.6 395.3 464 428 464L521.4 464L468.7 516.7C462.5 522.9 462.5 533.1 468.7 539.3z" />
+                        <circle r="50" cx="110" cy="320" fill="currentColor" class="shuffle-indicator d-none"></circle>
+                    </svg>
+                </button>
+
+                <!-- Backward btn -->
+                <button id="backward-btn" class="button" type="button" title="Anterior">
+                    <!-- Backward-step icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" class="backward-step-icon icon">
+                        <path fill="currentColor"
+                            d="M491 100.8C478.1 93.8 462.3 94.5 450 102.6L192 272.1L192 128C192 110.3 177.7 96 160 96C142.3 96 128 110.3 128 128L128 512C128 529.7 142.3 544 160 544C177.7 544 192 529.7 192 512L192 367.9L450 537.5C462.3 545.6 478 546.3 491 539.3C504 532.3 512 518.8 512 504.1L512 136.1C512 121.4 503.9 107.9 491 100.9z" />
+                    </svg>
+                </button>
+
+                <!-- Play/pause btn -->
+                <button id="play-pause-btn" class="button play-button" type="button" title="Reproducir">
+                    <!-- Play icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" class="play-icon icon">
+                        <path fill="currentColor"
+                            d="M187.2 100.9C174.8 94.1 159.8 94.4 147.6 101.6C135.4 108.8 128 121.9 128 136L128 504C128 518.1 135.5 531.2 147.6 538.4C159.7 545.6 174.8 545.9 187.2 539.1L523.2 355.1C536 348.1 544 334.6 544 320C544 305.4 536 291.9 523.2 284.9L187.2 100.9z" />
+                    </svg>
+                    <!-- Pause icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" class="d-none pause-icon icon">
+                        <path fill="currentColor"
+                            d="M176 96C149.5 96 128 117.5 128 144L128 496C128 522.5 149.5 544 176 544L240 544C266.5 544 288 522.5 288 496L288 144C288 117.5 266.5 96 240 96L176 96zM400 96C373.5 96 352 117.5 352 144L352 496C352 522.5 373.5 544 400 544L464 544C490.5 544 512 522.5 512 496L512 144C512 117.5 490.5 96 464 96L400 96z" />
+                    </svg>
+                </button>
+
+                <!-- Forward btn -->
+                <button id="forward-btn" class="button" type="button" title="Siguiente">
+                    <!-- Forward-step icon-->
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" class="forward-step-icon icon">
+                        <path fill="currentColor"
+                            d="M149 100.8C161.9 93.8 177.7 94.5 190 102.6L448 272.1L448 128C448 110.3 462.3 96 480 96C497.7 96 512 110.3 512 128L512 512C512 529.7 497.7 544 480 544C462.3 544 448 529.7 448 512L448 367.9L190 537.5C177.7 545.6 162 546.3 149 539.3C136 532.3 128 518.7 128 504L128 136C128 121.3 136.1 107.8 149 100.8z" />
+                    </svg>
+                </button>
+
+                <!-- Repeat btn -->
+                <button id="repeat-btn" class="button" type="button" title="Repetir playlist">
+                    <!-- Repeat icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" class="repeat-icon icon">
+                        <path fill="currentColor"
+                            d="M448 214.3L448 105.6L512 158.9L512 160.9L448 214.2zM416 87.5L416 144L256 144C150 144 64 230 64 336C64 344.8 71.2 352 80 352C88.8 352 96 344.8 96 336C96 247.6 167.6 176 256 176L416 176L416 232.5C416 245.5 426.5 256 439.5 256C445 256 450.3 254.1 454.5 250.6L532.5 185.6C539.8 179.5 544 170.5 544 161L544 159C544 149.5 539.8 140.5 532.5 134.4L454.5 69.4C450.3 65.9 445 64 439.5 64C426.5 64 416 74.5 416 87.5zM192 479.9C192 479.9 192 480 192 480C192 480 192 480.1 192 480.1L192 534.4L128 481.1L128 479.1L192 425.8L192 480.1zM224 464L224 407.5C224 394.5 213.5 384 200.5 384C195 384 189.7 385.9 185.5 389.4L107.5 454.4C100.2 460.5 96 469.5 96 479L96 481C96 490.5 100.2 499.5 107.5 505.6L185.5 570.6C189.7 574.1 195 576 200.5 576C213.5 576 224 565.5 224 552.5L224 496L384 496C490 496 576 410 576 304C576 295.2 568.8 288 560 288C551.2 288 544 295.2 544 304C544 392.4 472.4 464 384 464L224 464z" />
+                        <circle r="50" cx="320" cy="320" fill="currentColor" class="repeat-all-indicator d-none">
+                        </circle>
+                    </svg>
+
+                    <!-- Repeat-1 icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" class="repeat-1-icon icon d-none">
+                        <path fill="currentColor"
+                            d="M512 161L512 159L448 105.7L448 214.4L512 161.1zM416 144L416 87.5C416 74.5 426.5 64 439.5 64C445 64 450.3 65.9 454.5 69.4L532.5 134.4C539.8 140.5 544 149.5 544 159L544 161C544 170.5 539.8 179.5 532.5 185.6L454.5 250.6C450.3 254.1 445 256 439.5 256C426.5 256 416 245.5 416 232.5L416 176L256 176C167.6 176 96 247.6 96 336C96 344.8 88.8 352 80 352C71.2 352 64 344.8 64 336C64 230 150 144 256 144L416 144zM192 480L192 479.9L192 425.6L128 478.9L128 480.9L192 534.2L192 479.9L192 479.8zM224 407.5L224 464L384 464C472.4 464 544 392.4 544 304C544 295.2 551.2 288 560 288C568.8 288 576 295.2 576 304C576 410 490 496 384 496L224 496L224 552.5C224 565.5 213.5 576 200.5 576C195 576 189.7 574.1 185.5 570.6L107.5 505.6C100.2 499.5 96 490.5 96 481L96 479C96 469.5 100.2 460.5 107.5 454.4L185.5 389.4C189.7 385.9 195 384 200.5 384C213.5 384 224 394.5 224 407.5zM352 272L352 368C352 376.8 344.8 384 336 384C327.2 384 320 376.8 320 368L320 304L313.6 308.8C306.5 314.1 296.5 312.7 291.2 305.6C285.9 298.5 287.3 288.5 294.4 283.2L326.4 259.2C331.2 255.6 337.7 255 343.2 257.7C348.7 260.4 352 266 352 272z" />
+                    </svg>
+
+                </button>
+
+            </div>
+
+            <!-- Volume controls -->
+            <div style="display: flex;justify-content: space-between;align-items: center;gap: .5rem;margin-top: .75rem;">
+                <!-- Volume xmark icon container -->
+                <div>
+                    <!-- Volume xmark icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"
+                        class="volume-xmark-icon icon icon-small">
+                        <path fill="currentColor"
+                            d="M166.6 393.4L284.7 511.4C285.1 511.8 285.6 512 286.1 512C287.2 512 288 511.1 288 510.1L288 130C288 128.9 287.1 128.1 286.1 128.1C285.6 128.1 285.1 128.3 284.7 128.7L166.6 246.6C160.6 252.6 152.5 256 144 256L80 256C71.2 256 64 263.2 64 272L64 368C64 376.8 71.2 384 80 384L144 384C152.5 384 160.6 387.4 166.6 393.4zM80 224L144 224L262.1 105.9C268.5 99.5 277.1 96 286.1 96C304.8 96 320 111.2 320 129.9L320 510C320 528.7 304.8 543.9 286.1 543.9C277.1 543.9 268.5 540.3 262.1 534L144 416L80 416C53.5 416 32 394.5 32 368L32 272C32 245.5 53.5 224 80 224zM404.7 244.7C410.9 238.5 421.1 238.5 427.3 244.7L480 297.4L532.7 244.7C538.9 238.5 549.1 238.5 555.3 244.7C561.5 250.9 561.5 261.1 555.3 267.3L502.6 320L555.3 372.7C561.5 378.9 561.5 389.1 555.3 395.3C549.1 401.5 538.9 401.5 532.7 395.3L480 342.6L427.3 395.3C421.1 401.5 410.9 401.5 404.7 395.3C398.5 389.1 398.5 378.9 404.7 372.7L457.4 320L404.7 267.3C398.5 261.1 398.5 250.9 404.7 244.7z" />
+                    </svg>
+                </div>
+                <input id="volume-slider" class="slider" type="range" value="0" min="0" max="100" step="1">
+                <!-- Volume icon container -->
+                <div>
+                    <!-- Volume icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" class="volume-icon icon icon-small">
+                        <path fill="currentColor"
+                            d="M176 384L112 384C103.2 384 96 376.8 96 368L96 272C96 263.2 103.2 256 112 256L176 256C184.5 256 192.6 252.6 198.6 246.6L316.7 128.6C317.1 128.2 317.6 128 318.1 128C319.2 128 320 128.9 320 129.9L320 510C320 511.1 319.1 511.9 318.1 511.9C317.6 511.9 317.1 511.7 316.7 511.3L198.6 393.4C192.6 387.4 184.5 384 176 384zM176 224L112 224C85.5 224 64 245.5 64 272L64 368C64 394.5 85.5 416 112 416L176 416L294.1 534.1C300.5 540.5 309.1 544 318.1 544C336.8 544 352 528.8 352 510.1L352 130C352 111.3 336.8 96.1 318.1 96.1C309.1 96.1 300.5 99.7 294.1 106L176 224zM419.2 246.4C413.9 253.5 415.3 263.5 422.4 268.8C438 280.5 448 299.1 448 320C448 340.9 438 359.5 422.4 371.2C415.3 376.5 413.9 386.5 419.2 393.6C424.5 400.7 434.5 402.1 441.6 396.8C464.9 379.3 480 351.4 480 320C480 288.6 464.9 260.7 441.6 243.2C434.5 237.9 424.5 239.3 419.2 246.4zM506.2 171.9C499.4 166.3 489.3 167.2 483.7 174C478.1 180.8 479 190.9 485.8 196.5C521.4 225.9 544 270.3 544 320C544 369.7 521.4 414.1 485.8 443.4C479 449 478 459.1 483.7 465.9C489.4 472.7 499.4 473.7 506.2 468.1C548.8 432.9 576 379.6 576 320C576 260.4 548.8 207.1 506.2 171.9z" />
+                    </svg>
+                </div>
+            </div>
+
+        </div>
+
+
+    </div>
+
+    <!-- Playlist -->
+    <div class="section">
+
+        <div style="display: flex;justify-content: space-between;align-items: center;margin-bottom: .5rem;padding-inline: .5rem;
+            letter-spacing: 1.5px; font-weight: 600;font-size: 13px;color: #5d666e;color: #fff;
+            ">
+            <span>PLAYLIST</span>
+            <span>3 / 8</span>
+        </div>
+
+        <ul class="display playlist">
+            <li class="list-row">
+                <div>01. Virus - Sin disfraz</div>
+                <div>3:25</div>
+            </li>
+            <li class="list-row">
+                <div>02. Queen - Don't Stop Me Now</div>
+                <div>4:10</div>
+            </li>
+            <li class="list-row is-selected is-playing">
+                <div>03. Shakira - Antología</div>
+                <div>2:58</div>
+            </li>
+            <li class="list-row">
+                <div>04. Los Prisioneros - Tren al sur</div>
+                <div>5:02</div>
+            </li>
+            <li class="list-row">
+                <div>05. Madonna - Like a Prayer</div>
+                <div>4:35</div>
+            </li>
+            <li class="list-row">
+                <div>06. Soda Stereo - De música ligera</div>
+                <div>3:32</div>
+            </li>
+            <li class="list-row">
+                <div>07. Adele - Rolling in the Deep</div>
+                <div>3:48</div>
+            </li>
+            <li class="list-row">
+                <div>08. Los Fabulosos Cadillacs - Matador</div>
+                <div>4:35</div>
+            </li>
+            <li class="list-row">
+                <div>09. Coldplay - Yellow</div>
+                <div>4:26</div>
+            </li>
+            <li class="list-row">
+                <div>10. Willie González - Tanto Amor</div>
+                <div>5:36</div>
+            </li>
+        </ul>
+
+    </div>
+
+    <script>
+
+        // Controles
+        const shuffleBtn = document.getElementById("shuffle-btn");
+
+        let shuffleEnabled = false;
+
+        shuffleBtn.addEventListener("click", () => {
+
+            if (shuffleEnabled) {
+                disableShuffle();
+            } else {
+                enableShuffle();
+            }
+
+            updateShuffleButtonUI();
+        });
+
+        function disableShuffle() {
+            shuffleEnabled = false;
+        }
+
+        function enableShuffle() {
+            shuffleEnabled = true;
+        }
+
+        function updateShuffleButtonUI() {
+            shuffleBtn.title = shuffleEnabled
+                ? "Desactivar reproducción aleatoria"
+                : "Activar reproducción aleatoria";
+
+            shuffleBtn.setAttribute("aria-pressed", shuffleEnabled);
+        }
+
+    </script>
+
+</body>
+
+</html>
