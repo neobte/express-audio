@@ -4,11 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Music Web Player</title>
 
     <style>
         :root {
             --primary: #a7d656;
+            --primary: #1ed760;
         }
 
         * {
@@ -113,7 +114,7 @@
         }
 
         .list-row.is-selected {
-            background: rgb(167, 214, 86);
+            background: var(--primary)
         }
 
         .list-row:active {
@@ -269,10 +270,18 @@
         }
 
         #shuffle-btn[aria-pressed="true"] {
-            color: #a7d656;
+            color: var(--primary);
         }
 
         #shuffle-btn[aria-pressed="true"] .shuffle-icon circle {
+            display: block;
+        }
+
+        #repeat-btn[aria-pressed="true"] {
+            color: var(--primary);
+        }
+
+        #repeat-btn[aria-pressed="true"] .repeat-icon circle {
             display: block;
         }
 
@@ -395,7 +404,7 @@
 
                 <!-- Shuffle btn -->
                 <button id="shuffle-btn" class="button" type="button" title="Activar reproducción aleatoria"
-                    aria-pressed="false">
+                    aria-pressed="false" aria-label="Activar reproducción aleatoria">
                     <!-- Shuffle icon -->
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" class="shuffle-icon icon">
                         <path fill="currentColor"
@@ -437,7 +446,8 @@
                 </button>
 
                 <!-- Repeat btn -->
-                <button id="repeat-btn" class="button" type="button" title="Repetir playlist">
+                <button id="repeat-btn" class="button" type="button" title="Repetir playlist"
+                    aria-label="Repetir playlist" aria-pressed="false">
                     <!-- Repeat icon -->
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" class="repeat-icon icon">
                         <path fill="currentColor"
@@ -541,8 +551,34 @@
 
         // Controles
         const shuffleBtn = document.getElementById("shuffle-btn");
+        const repeatBtn = document.getElementById("repeat-btn");
+        const repeatIcon = repeatBtn?.querySelector(".repeat-icon");
+        const repeatOneIcon = repeatBtn?.querySelector(".repeat-1-icon");
 
         let shuffleEnabled = false;
+        let currentRepeatMode = "off";
+
+        const repeatModes = {
+            all: {
+                next: "one",
+                label: "Repetir track indefinidamente"
+            },
+            one: {
+                next: "off",
+                label: "Desactivar la repetición indefinida"
+            },
+            off: {
+                next: "all",
+                label: "Repetir playlist"
+            }
+        };
+
+        repeatBtn.addEventListener("click", () => {
+            currentRepeatMode = repeatModes[currentRepeatMode].next;
+
+            // UI
+            updateRepeatButtonUI();
+        });
 
         shuffleBtn.addEventListener("click", () => {
 
@@ -563,12 +599,36 @@
             shuffleEnabled = true;
         }
 
+        // UI
         function updateShuffleButtonUI() {
             shuffleBtn.title = shuffleEnabled
                 ? "Desactivar reproducción aleatoria"
                 : "Activar reproducción aleatoria";
 
             shuffleBtn.setAttribute("aria-pressed", shuffleEnabled);
+            shuffleBtn.setAttribute("aria-label", shuffleBtn.title);
+        }
+
+        function updateRepeatButtonUI() {
+            const isActive = currentRepeatMode !== "off";
+            repeatBtn.title = repeatModes[currentRepeatMode].label;
+
+            repeatBtn.setAttribute('aria-label', repeatBtn.title);
+            repeatBtn.setAttribute('aria-pressed', isActive);
+
+            switch (currentRepeatMode) {
+                case "all":
+                    // CSS maneja este estado visual con el atributo aria-pressed
+                    break;
+                case "one":
+                    repeatOneIcon.classList.remove("d-none");
+                    repeatIcon.classList.add("d-none");
+                    break;
+                case "off":
+                    repeatOneIcon.classList.add("d-none");
+                    repeatIcon.classList.remove("d-none");
+                    break;
+            }
         }
 
     </script>

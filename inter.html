@@ -295,7 +295,8 @@
         <div style="display: flex; align-items: center;justify-content: center;gap: .5rem;margin-top: 1rem;">
 
             <!-- Shuffle btn -->
-            <button id="shuffle-btn" class="btn" type="button" title="Activar reproducción aleatoria">
+            <button id="shuffle-btn" class="btn" type="button" title="Activar reproducción aleatoria"
+                aria-pressed="false" aria-label="Activar reproducción aleatoria">
                 <!-- Shuffle icon -->
                 <svg id="shuffle-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
                     <path fill="currentColor"
@@ -330,7 +331,8 @@
             </button>
 
             <!-- Repeat btn -->
-            <button id="repeat-btn" class="btn" type="button" title="Repetir playlist">
+            <button id="repeat-btn" class="btn" type="button" title="Repetir playlist" aria-pressed="false"
+                aria-label="Repetir playlist">
                 <!-- Repeat icon -->
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" class="repeat-icon">
                     <path fill="currentColor"
@@ -433,7 +435,7 @@
         let currentListRow = null;
         let isPlaying = false;
         let shuffleEnabled = false;
-        let repeatMode = "none";
+        let currentRepeatMode = "off";
 
         const repeatModes = {
             all: {
@@ -441,10 +443,10 @@
                 label: "Repetir track indefinidamente"
             },
             one: {
-                next: "none",
+                next: "off",
                 label: "Desactivar la repetición indefinida"
             },
-            none: {
+            off: {
                 next: "all",
                 label: "Repetir playlist"
             }
@@ -513,7 +515,7 @@
         });
 
         repeatBtn.addEventListener("click", () => {
-            repeatMode = repeatModes[repeatMode].next;
+            currentRepeatMode = repeatModes[currentRepeatMode].next;
 
             // UI
             updateRepeatButtonUI();
@@ -521,7 +523,7 @@
 
         audioElement.addEventListener("ended", () => {
 
-            switch (repeatMode) {
+            switch (currentRepeatMode) {
 
                 case "all":
                     // Seteamos el índice del siguiente track
@@ -538,7 +540,7 @@
 
                     break;
 
-                case "none":
+                case "off":
                     // Seteamos el índice del siguiente track
                     trackIndex = (trackIndex + 1) % trackCount;
 
@@ -709,12 +711,19 @@
                 : "Activar reproducción aleatoria";
 
             shuffleIndicator.classList.toggle("d-none");
+
+            shuffleBtn.setAttribute("aria-pressed", shuffleEnabled);
+            shuffleBtn.setAttribute("aria-label", shuffleBtn.title);
         }
 
         function updateRepeatButtonUI() {
-            repeatBtn.title = repeatModes[repeatMode].label;
+            const isActive = currentRepeatMode !== "off";
+            repeatBtn.title = repeatModes[currentRepeatMode].label;
 
-            switch (repeatMode) {
+            repeatBtn.setAttribute('aria-label', repeatBtn.title);
+            repeatBtn.setAttribute('aria-pressed', isActive);
+
+            switch (currentRepeatMode) {
                 case "all":
                     repeatIndicator?.classList.remove("d-none");
                     break;
@@ -723,7 +732,7 @@
                     repeatIcon?.classList.add("d-none");
                     repeatIndicator?.classList.add("d-none");
                     break;
-                case "none":
+                case "off":
                     repeatOneIcon?.classList.add("d-none");
                     repeatIcon?.classList.remove("d-none");
 
