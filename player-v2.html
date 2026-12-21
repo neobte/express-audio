@@ -72,25 +72,15 @@
             text-align: right;
         }
 
-        .playlist-tracks {
+
+        /* Playlist tracks */
+        #playlist-tracks {
             list-style: none;
             overflow: auto;
             scrollbar-width: thin;
             height: 100%;
             /* max-height: 220px; */
             max-height: 272px;
-        }
-
-        .display {
-            background-color: #080a0c;
-            color: #fff;
-            border-radius: .75rem;
-            user-select: none;
-            font-size: 12px;
-            border: 1px solid #444b51;
-            letter-spacing: .5px;
-
-            overflow: hidden;
         }
 
         .playlist-track {
@@ -136,6 +126,19 @@
             font-variant-numeric: tabular-nums;
         }
 
+        /* Display */
+        .display {
+            background-color: #080a0c;
+            color: #fff;
+            border-radius: .75rem;
+            user-select: none;
+            font-size: 12px;
+            border: 1px solid #444b51;
+            letter-spacing: .5px;
+
+            overflow: hidden;
+        }
+
         /* Slider */
         .slider {
             -webkit-appearance: none;
@@ -151,13 +154,13 @@
         /* Mozilla */
         .slider::-moz-range-track {
             background-color: #b3b3b3;
-            height: 4px;
+            height: 3px;
             border-radius: .25rem;
         }
 
         .slider::-moz-range-progress {
             background-color: var(--primary);
-            height: 4px;
+            height: 3px;
             border-radius: .25rem;
         }
 
@@ -185,7 +188,7 @@
         .slider:hover::-webkit-slider-thumb {
             -webkit-appearance: none;
             /* Fórmula para calcular el margin-top (track-height - thumb-height) / 2 */
-            margin-top: -4px;
+            margin-top: -4.5px;
             width: 12px;
             height: 12px;
             border-radius: 50%;
@@ -193,7 +196,7 @@
         }
 
         .slider::-webkit-slider-runnable-track {
-            height: 4px;
+            height: 3px;
             background-color: #b3b3b3;
             border-radius: .25rem;
         }
@@ -546,7 +549,7 @@
             ">
                 <span>PLAYLIST</span>
                 <div class="track-counter" aria-label="Pista 0 de 0">
-                    <span id="current-track">-</span><span id="total-tracks">-</span>
+                    <span id="current-track-number">-</span><span id="total-tracks">-</span>
                 </div>
             </div>
 
@@ -603,6 +606,14 @@
 
     <script>
 
+        // Ruta al archivo
+        const mediaPath = 'https://neobte.github.io/audio-repo/playlists/salsa_romantica';
+
+        // Audio element
+        const audioElement = new Audio();
+        const audioDuration = document.getElementById("audio-duration");
+        const audioCurrentTime = document.getElementById("audio-current-time");
+
         // Controles
         const shuffleBtn = document.getElementById("shuffle-btn");
         const backwardBtn = document.getElementById("backward-btn");
@@ -614,6 +625,7 @@
         const repeatIcon = repeatBtn?.querySelector(".repeat-icon");
         const repeatOneIcon = repeatBtn?.querySelector(".repeat-1-icon");
 
+        // Controles a desabilitar o habilitar
         const controls = {
             shuffleBtn, // <button>
             backwardBtn, // <button>
@@ -623,31 +635,25 @@
             audioProgressSlider // <input>
         }
 
-        // Desactivar todos
-        Object.values(controls).forEach(control => control.disabled = true);
-
-        // Activar todos
-        // Object.values(controls).forEach(control => control.disabled = false);
-
+        // Now playing
         const nowPlayingTitle = document.getElementById("now-playing-title");
         const nowPlayingArtist = document.getElementById("now-playing-artist");
 
+        // Playlist tracks UL
         const playlistTracks = document.getElementById("playlist-tracks");
 
-        const items = [...playlistTracks.querySelectorAll("li")];
-        const trackCount = items.length;
-
-        const currentTrack = document.getElementById("current-track");
+        // Track counter
+        const currentTrackNumber = document.getElementById("current-track-number");
         const totalTracks = document.getElementById("total-tracks");
-        totalTracks.textContent = trackCount;
 
+        // Variables globales
+        let tracks = [];
+        let trackCount = null;
+        let trackIndex = 0;
         let currentPlaylistTrack = null;
         let shuffleEnabled = false;
+        let isPlaying = false;
         let currentRepeatMode = "off";
-        let trackIndex = 0;
-
-        selectTrack(trackIndex);
-
         const repeatModes = {
             off: {
                 next: "all",
@@ -663,7 +669,173 @@
             }
         };
 
+        document.addEventListener("DOMContentLoaded", init);
+
+        // Init function
+        function init() {
+            loadData();
+        }
+
+        // Load data
+        function loadData() {
+
+            const playlistUrl = mediaPath + "/playlist.json";
+
+            httpRequest(playlistUrl, loadTracks);
+        }
+
+        // Load tracks
+        function loadTracks(response) {
+
+            tracks = response.tracks;
+
+            trackCount = tracks.length;
+
+            // UI
+            totalTracks.textContent = trackCount;
+
+            // UI
+            renderTrackList(tracks);
+
+            selectTrack(trackIndex);
+        }
+
+        // Seleccionar un track del arrary de tracks
+        function selectTrack(trackIndex) {
+
+            const track = tracks[trackIndex];
+
+            if (!track) return;
+
+            loadTrack(track);
+
+            // UI to document title
+            document.title = track.title + " - " + track.artist;
+
+            // UI Current track number
+            currentTrackNumber.textContent = track.id;
+
+            // UI to initial duration of track
+            audioDuration.textContent = formatDuration(track.durationSeconds);
+
+            // UI
+            audioProgressSlider.max = track.durationSeconds;
+
+            // UI Setear default values
+            audioProgressSlider.value = "0";
+            audioCurrentTime.textContent = "0:00";
+
+            // UI Now playing
+            nowPlayingTitle.textContent = track.title;
+            nowPlayingArtist.textContent = track.artist;
+
+            // UI
+            updateSelectedListRowUI(track.id);
+        }
+
+        // Setea el src del objeto audio
+        function loadTrack(track) {
+
+            const url = mediaPath + "/" + track.audioUrl;
+
+            audioElement.src = url;
+
+        }
+
+        // Play audio
+        function playAudio() {
+
+            const audioSource = audioElement.getAttribute("src");
+
+            if (!audioSource || audioSource.trim() === "") {
+                return;
+            }
+
+            audioElement.play().catch((error) => {
+                console.error("No se pudo reproducir el audio:", error);
+            });
+        }
+
+        // Pause audio
+        function pauseAudio() {
+
+            audioElement.pause();
+        }
+
+        // Desabilitar el orden aleatorio
+        function disableShuffle() {
+            shuffleEnabled = false;
+        }
+
+        // Habilitar el orden aleatorio
+        function enableShuffle() {
+            shuffleEnabled = true;
+        }
+
+        /*** Audio events ***/
+
+        audioElement.addEventListener("timeupdate", () => {
+            if (!Number.isFinite(audioElement.currentTime)) return;
+
+            // UI
+            audioProgressSlider.value = audioElement.currentTime;
+            audioCurrentTime.textContent = formatDuration(audioElement.currentTime);
+        });
+
+        audioElement.addEventListener("play", () => {
+
+            isPlaying = true;
+
+            // UI
+            if (currentPlaylistTrack) currentPlaylistTrack.classList.add("is-playing");
+
+            // UI
+            // nowPlayingStatus.textContent = "Reproduciendo";
+
+        });
+
+        audioElement.addEventListener("pause", () => {
+
+            isPlaying = false;
+
+            // UI
+            if (currentPlaylistTrack) currentPlaylistTrack.classList.remove("is-playing");
+
+            // UI
+            // nowPlayingStatus.textContent = "En pausa";
+
+        });
+
+        /*** Click events ***/
+
+        // Delegación de eventos para click en la playlist de tracks
+        playlistTracks.addEventListener("click", ({ target }) => {
+
+            const playlistTrack = target.closest(".playlist-track");
+
+            if (!playlistTrack) return;
+
+            if (playlistTrack === currentPlaylistTrack) {
+
+                if (isPlaying) {
+                    pauseAudio();
+                } else {
+                    playAudio();
+                }
+                return;
+            }
+
+            // Obtenemos el INDEX buscando por su ID en el array de tracks
+            trackIndex = tracks.findIndex(track => track.id === Number(playlistTrack.dataset.trackId));
+
+            selectTrack(trackIndex);
+
+            playAudio();
+
+        });
+
         repeatBtn.addEventListener("click", () => {
+
             currentRepeatMode = repeatModes[currentRepeatMode].next;
 
             // UI
@@ -672,82 +844,74 @@
 
         shuffleBtn.addEventListener("click", () => {
 
+            if (!Array.isArray(tracks) || tracks.length === 0) {
+                return;
+            }
+
             if (shuffleEnabled) {
                 disableShuffle();
             } else {
                 enableShuffle();
             }
 
+            // UI
             updateShuffleButtonUI();
         });
 
-        // Delegación de eventos para click en la playlist de tracks
-        playlistTracks.addEventListener("click", ({ target }) => {
-
-            const playlistTrack = target.closest("li");
-
-            if (!playlistTrack) return;
-
-            if (playlistTrack === currentPlaylistTrack) {
-
-                // if (isPlaying) {
-                //     pauseAudio();
-                // } else {
-                //     playAudio();
-                // }
-                return;
-            }
-
-            // Obtenemos el INDEX buscando por su ID en el array de tracks
-            // trackIndex = tracks.findIndex(track => track.id === Number(playlistTrack.dataset.trackId));
-            trackIndex = items.indexOf(playlistTrack);
-
-            selectTrack(trackIndex);
-
-            // playAudio();
-
+        /*** Input events ***/
+        audioProgressSlider.addEventListener("input", () => {
+            audioElement.currentTime = Number(audioProgressSlider.value);
         });
 
-        function selectTrack(trackIndex) {
 
-            const trackEl = items[trackIndex];
+        /*** UI ***/
 
-            updateSelectedListRowUI(trackEl)
+        // Render track list
+        function renderTrackList(tracks) {
+
+            const fragment = document.createDocumentFragment();
+
+            for (let i = 0; i < tracks.length; i++) {
+
+                const track = tracks[i];
+
+                const playlistTrack = document.createElement("li");
+                playlistTrack.classList.add("playlist-track");
+                playlistTrack.dataset.trackId = track.id;
+
+                const trackTitle = document.createElement("div");
+                trackTitle.textContent = `${String(track.id).padStart(getTargetLength(), "0")}. ${track.artist} - ${track.title}`;
+
+                const trackDuration = document.createElement("div");
+                trackDuration.textContent = formatDuration(track.durationSeconds);
+
+                playlistTrack.append(trackTitle, trackDuration);
+
+                fragment.appendChild(playlistTrack);
+            }
+
+            playlistTracks.replaceChildren(fragment);
         }
 
         // UI
-        function updateSelectedListRowUI(trackEl) {
+        function updateSelectedListRowUI(trackId) {
 
-            if (currentPlaylistTrack && currentPlaylistTrack !== trackEl) {
+            if (!playlistTracks || playlistTracks.children.length === 0) {
+                return;
+            }
+
+            // Obtenemos el elemento LI buscando por su DATA-TRACK-ID en la lista de canciones del HTML
+            const playlistTrack = playlistTracks.querySelector(`li[data-track-id="${trackId}"]`);
+
+            if (currentPlaylistTrack && currentPlaylistTrack !== playlistTrack) {
                 currentPlaylistTrack.classList.remove("is-selected", "is-playing");
             }
 
-            const text = trackEl.firstElementChild.textContent;
+            playlistTrack.classList.add("is-selected");
 
-            document.title = text;
+            // Asignamos playlistTrack a currentPlaylistTrack
+            currentPlaylistTrack = playlistTrack;
 
-            const [artist, title] = text
-                .replace(/^\d+\.\s*/, "") // quita "01. "
-                .split(" - ", 2);
-
-            nowPlayingArtist.textContent = artist;
-            nowPlayingTitle.textContent = title;
-
-            currentTrack.textContent = trackIndex + 1;
-
-            trackEl.classList.add("is-selected", "is-playing");
-
-            // Asignamos listRow a currentListRow
-            currentPlaylistTrack = trackEl;
-
-        }
-
-        function disableShuffle() {
-            shuffleEnabled = false;
-        }
-
-        function enableShuffle() {
-            shuffleEnabled = true;
         }
 
         // UI
@@ -760,6 +924,7 @@
             shuffleBtn.setAttribute("aria-label", shuffleBtn.title);
         }
 
+        // UI
         function updateRepeatButtonUI() {
             const isActive = currentRepeatMode !== "off";
             repeatBtn.title = repeatModes[currentRepeatMode].label;
@@ -782,21 +947,83 @@
             }
         }
 
-
-        function disableControls() {
-            document.querySelectorAll(
-                "#playBtn, #pauseBtn, #backwardBtn, #forwardBtn, #seekBar"
-            ).forEach(control => {
-                control.disabled = true;
-            });
+        // UI Desactivar o activar controles del reproductor
+        function setControlsDisabled(disabled) {
+            Object.values(controls).forEach(control => control.disabled = disabled);
         }
 
-        function enableControls() {
-            document.querySelectorAll(
-                "#playBtn, #pauseBtn, #backwardBtn, #forwardBtn, #seekBar"
-            ).forEach(control => {
-                control.disabled = false;
-            });
+        /*** UTILS ***/
+
+        // http Request to server
+        const httpRequest = async (url, callback, method = "GET", data = {}) => {
+
+            method = method.toUpperCase();
+
+            const options = {
+                method,
+                headers: {}
+            }
+
+            if (method === 'GET') {
+                const queryString = new URLSearchParams(data).toString();
+                url += queryString ? `?${queryString}` : '';
+            }
+
+            if (method === 'POST') {
+                options.headers['Content-Type'] = 'application/x-www-form-urlencoded';
+                options.body = new URLSearchParams(data).toString();
+            }
+
+            try {
+                const response = await fetch(url + (/\?/.test(url) ? "&" : "?") + new Date().getTime(), options);
+                if (!response.ok) throw new Error(`Error HTTP: ${response.status}`);
+
+                const contentType = response.headers.get("content-type");
+                // console.log(contentType); // application/json; charset=utf-8
+                if (contentType &&
+                    contentType.toLowerCase().indexOf("application/json") >= 0) {
+                    // Content-Type: text/html; charset=UTF-8
+                    callback(await response.json()); // Esto asignaría la referencia a la variable
+                    // callback(await response.text()); // Para parsear el string con JSON.parse y asignar a la variable
+
+                    setControlsDisabled(false);
+                }
+            } catch (error) {
+                console.log(error.message);
+
+                setControlsDisabled(true);
+            }
+        }
+
+        // 
+        function getTargetLength() {
+
+            return Math.max(0, ...tracks.map(({ id }) => String(id).length));
+
+        }
+
+        function getDurationParts(totalSeconds) {
+
+            if (!Number.isFinite(totalSeconds) || totalSeconds < 0) {
+                throw new TypeError("Total seconds must be a non-negative finite number");
+            }
+            // Int mod Int = Int
+            const h = Math.floor(totalSeconds / 3600);
+            const min = Math.floor((totalSeconds % 3600) / 60);
+            const s = totalSeconds % 60; // Segundos, conservando la parte fraccionaria
+
+            return { h, min, s };
+        }
+
+        function formatDuration(totalSeconds) {
+
+            const { h, min, s } = getDurationParts(totalSeconds);
+
+            const paddedSeconds = String(Math.floor(s)).padStart(2, "0");
+
+            return h > 0
+                ? `${h}:${String(min).padStart(2, "0")}:${paddedSeconds}`
+                : `${min}:${paddedSeconds}`;
         }
 
     </script>
