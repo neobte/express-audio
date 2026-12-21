@@ -112,7 +112,7 @@
         }
 
         .playlist-track.is-selected {
-            background: var(--primary)
+            background: var(--primary);
         }
 
         .playlist-track :nth-child(1) {
@@ -424,7 +424,6 @@
                     <!-- Donwload audio -->
                     <a id="audio-download-btn" class="button button-small" title="Descargar" target="_blank" download>
                         <!-- Download icon -->
-
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"
                             class="download-icon icon icon-small">
                             <path fill="currentColor"
@@ -613,6 +612,7 @@
         const audioElement = new Audio();
         const audioDuration = document.getElementById("audio-duration");
         const audioCurrentTime = document.getElementById("audio-current-time");
+        const audioDownloadBtn = document.getElementById("audio-download-btn");
 
         // Controles
         const shuffleBtn = document.getElementById("shuffle-btn");
@@ -624,6 +624,9 @@
 
         const repeatIcon = repeatBtn?.querySelector(".repeat-icon");
         const repeatOneIcon = repeatBtn?.querySelector(".repeat-1-icon");
+
+        const playIcon = playPauseBtn?.querySelector(".play-icon");
+        const pauseIcon = playPauseBtn?.querySelector(".pause-icon");
 
         // Controles a desabilitar o habilitar
         const controls = {
@@ -647,6 +650,7 @@
         const totalTracks = document.getElementById("total-tracks");
 
         // Variables globales
+        const PREVIOUS_TRACK_THRESHOLD = 3;
         let tracks = [];
         let trackCount = null;
         let trackIndex = 0;
@@ -736,9 +740,12 @@
         // Setea el src del objeto audio
         function loadTrack(track) {
 
-            const url = mediaPath + "/" + track.audioUrl;
+            const trackUrl = mediaPath + "/" + track.audioUrl;
 
-            audioElement.src = url;
+            audioElement.src = trackUrl;
+
+            // Seteamos el enlace de descarga
+            audioDownloadBtn.href = trackUrl;
 
         }
 
@@ -787,6 +794,9 @@
             isPlaying = true;
 
             // UI
+            updatePlayPauseButton();
+
+            // UI
             if (currentPlaylistTrack) currentPlaylistTrack.classList.add("is-playing");
 
             // UI
@@ -799,10 +809,17 @@
             isPlaying = false;
 
             // UI
+            updatePlayPauseButton();
+
+            // UI
             if (currentPlaylistTrack) currentPlaylistTrack.classList.remove("is-playing");
 
             // UI
             // nowPlayingStatus.textContent = "En pausa";
+
+        });
+
+        audioElement.addEventListener("ended", () => {
 
         });
 
@@ -856,6 +873,45 @@
 
             // UI
             updateShuffleButtonUI();
+        });
+
+        forwardBtn.addEventListener("click", () => {
+
+            trackIndex = (trackIndex + 1) % trackCount;
+
+            // if ((index + 1) < trackCount) {}
+
+            selectTrack(trackIndex);
+
+
+            if (isPlaying) playAudio();
+
+        });
+
+        backwardBtn.addEventListener("click", () => {
+
+            if (audioElement.currentTime > PREVIOUS_TRACK_THRESHOLD) {
+                audioElement.currentTime = 0;
+                return;
+            }
+
+            // if ((index - 1) > -1) {}
+
+            trackIndex = (trackIndex - 1 + trackCount) % trackCount;
+
+            selectTrack(trackIndex);
+
+            if (isPlaying) playAudio();
+        });
+
+        playPauseBtn.addEventListener("click", () => {
+
+            if (isPlaying) {
+                pauseAudio();
+            } else {
+                playAudio();
+            }
+
         });
 
         /*** Input events ***/
@@ -950,6 +1006,17 @@
         // UI Desactivar o activar controles del reproductor
         function setControlsDisabled(disabled) {
             Object.values(controls).forEach(control => control.disabled = disabled);
+        }
+
+        // UI
+        function updatePlayPauseButton() {
+
+            playPauseBtn.title = isPlaying ? "Pausar" : "Reproducir";
+            playPauseBtn.setAttribute("aria-label", playPauseBtn.title);
+            playPauseBtn.setAttribute("aria-pressed", isPlaying);
+
+            playIcon.classList.toggle("d-none", isPlaying);
+            pauseIcon.classList.toggle("d-none", !isPlaying);
         }
 
         /*** UTILS ***/
