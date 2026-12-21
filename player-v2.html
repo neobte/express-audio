@@ -150,7 +150,7 @@
 
         /* Mozilla */
         .slider::-moz-range-track {
-            background-color: #fff;
+            background-color: #b3b3b3;
             height: 4px;
             border-radius: .25rem;
         }
@@ -194,7 +194,7 @@
 
         .slider::-webkit-slider-runnable-track {
             height: 4px;
-            background-color: #fff;
+            background-color: #b3b3b3;
             border-radius: .25rem;
         }
 
@@ -210,7 +210,7 @@
             align-items: center;
             justify-content: center;
             gap: 1rem;
-            margin-block: 1.25rem;
+            margin-block: 1rem;
         }
 
         /* Button */
@@ -331,6 +331,8 @@
             color: var(--secondary);
         }
 
+        .audio-time {}
+
         #audio-current-time {
             position: absolute;
             left: 0;
@@ -412,8 +414,8 @@
             ">
 
                     <div class="now-playing-info">
-                        <h3 id="now-playing-title">Antología</h3>
-                        <p id="now-playing-artist">Shakira</p>
+                        <h3 id="now-playing-title">Título desconocido</h3>
+                        <p id="now-playing-artist">Artista desconocido</p>
                     </div>
 
                     <!-- Donwload audio -->
@@ -432,8 +434,8 @@
                 <!-- Audio progress container -->
                 <div class="audio-progress-container">
                     <input id="audio-progress-slider" class="slider" type="range" min="0" value="0" step=".01" disabled>
-                    <span id="audio-current-time">0:00</span>
-                    <span id="audio-duration">2:58</span>
+                    <span id="audio-current-time">-:--</span>
+                    <span id="audio-duration">-:--</span>
                 </div>
 
                 <!-- Player controls -->
@@ -446,6 +448,8 @@
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" class="shuffle-icon icon">
                             <path fill="currentColor"
                                 d="M491.3 100.7C485.1 94.5 474.9 94.5 468.7 100.7C462.5 106.9 462.5 117.1 468.7 123.3L521.4 176L424 176C393.8 176 365.3 190.2 347.2 214.4L318 253.3L338 280L372.8 233.6C384.9 217.5 403.9 208 424 208L521.4 208L468.7 260.7C462.5 266.9 462.5 277.1 468.7 283.3C474.9 289.5 485.1 289.5 491.3 283.3L571.3 203.3C577.5 197.1 577.5 186.9 571.3 180.7L491.3 100.7zM203.2 406.4C191.1 422.5 172.1 432 152 432L80 432C71.2 432 64 439.2 64 448C64 456.8 71.2 464 80 464L152 464C182.2 464 210.7 449.8 228.8 425.6L258 386.7L238 360L203.2 406.4zM468.7 539.3C474.9 545.5 485.1 545.5 491.3 539.3L571.3 459.3C577.5 453.1 577.5 442.9 571.3 436.7L491.3 356.7C485.1 350.5 474.9 350.5 468.7 356.7C462.5 362.9 462.5 373.1 468.7 379.3L521.4 432L428 432C405.3 432 384 421.3 370.4 403.2L231.2 217.6C211.6 191.4 180.7 176 148 176L80 176C71.2 176 64 183.2 64 192C64 200.8 71.2 208 80 208L148 208C170.7 208 192 218.7 205.6 236.8L344.8 422.4C364.4 448.6 395.3 464 428 464L521.4 464L468.7 516.7C462.5 522.9 462.5 533.1 468.7 539.3z" />
+                            <!-- Centro horizontal => cx = minX + ancho / 2
+                             Centro vertical => cy = minY + alto / 2 -->
                             <circle r="40" cx="100" cy="320" fill="currentColor" class="shuffle-indicator d-none">
                             </circle>
                         </svg>
@@ -486,10 +490,13 @@
                     <!-- Repeat btn -->
                     <button id="repeat-btn" class="button" type="button" title="Repetir playlist"
                         aria-label="Repetir playlist" aria-pressed="false" disabled>
-                        <!-- Repeat icon -->
+                        <!-- Repeat icon viewBox="minX minY ancho alto" -->
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" class="repeat-icon icon">
                             <path fill="currentColor"
                                 d="M448 214.3L448 105.6L512 158.9L512 160.9L448 214.2zM416 87.5L416 144L256 144C150 144 64 230 64 336C64 344.8 71.2 352 80 352C88.8 352 96 344.8 96 336C96 247.6 167.6 176 256 176L416 176L416 232.5C416 245.5 426.5 256 439.5 256C445 256 450.3 254.1 454.5 250.6L532.5 185.6C539.8 179.5 544 170.5 544 161L544 159C544 149.5 539.8 140.5 532.5 134.4L454.5 69.4C450.3 65.9 445 64 439.5 64C426.5 64 416 74.5 416 87.5zM192 479.9C192 479.9 192 480 192 480C192 480 192 480.1 192 480.1L192 534.4L128 481.1L128 479.1L192 425.8L192 480.1zM224 464L224 407.5C224 394.5 213.5 384 200.5 384C195 384 189.7 385.9 185.5 389.4L107.5 454.4C100.2 460.5 96 469.5 96 479L96 481C96 490.5 100.2 499.5 107.5 505.6L185.5 570.6C189.7 574.1 195 576 200.5 576C213.5 576 224 565.5 224 552.5L224 496L384 496C490 496 576 410 576 304C576 295.2 568.8 288 560 288C551.2 288 544 295.2 544 304C544 392.4 472.4 464 384 464L224 464z" />
+
+                            <!-- Centro horizontal => cx = minX + ancho / 2
+                             Centro vertical => cy = minY + alto / 2 -->
                             <circle r="40" cx="320" cy="320" fill="currentColor" class="repeat-all-indicator d-none">
                             </circle>
                         </svg>
@@ -539,7 +546,7 @@
             ">
                 <span>PLAYLIST</span>
                 <div class="track-counter" aria-label="Pista 0 de 0">
-                    <span id="current-track">2</span><span id="total-tracks">6</span>
+                    <span id="current-track">-</span><span id="total-tracks">-</span>
                 </div>
             </div>
 
@@ -598,20 +605,29 @@
 
         // Controles
         const shuffleBtn = document.getElementById("shuffle-btn");
+        const backwardBtn = document.getElementById("backward-btn");
+        const playPauseBtn = document.getElementById("play-pause-btn");
+        const forwardBtn = document.getElementById("forward-btn");
         const repeatBtn = document.getElementById("repeat-btn");
+        const audioProgressSlider = document.getElementById("audio-progress-slider");
+
         const repeatIcon = repeatBtn?.querySelector(".repeat-icon");
         const repeatOneIcon = repeatBtn?.querySelector(".repeat-1-icon");
 
         const controls = {
-            shuffleBtn,
-            repeatBtn
-        };
+            shuffleBtn, // <button>
+            backwardBtn, // <button>
+            playPauseBtn, // <button>
+            forwardBtn, // <button>
+            repeatBtn, // <button>
+            audioProgressSlider // <input>
+        }
 
         // Desactivar todos
         Object.values(controls).forEach(control => control.disabled = true);
 
         // Activar todos
-        Object.values(controls).forEach(control => control.disabled = false);
+        // Object.values(controls).forEach(control => control.disabled = false);
 
         const nowPlayingTitle = document.getElementById("now-playing-title");
         const nowPlayingArtist = document.getElementById("now-playing-artist");
