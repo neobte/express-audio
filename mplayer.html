@@ -222,6 +222,8 @@
             right: 0;
             top: 22px;
             line-height: 1;
+
+            text-align: end;
         }
 
         /* Shuffle btn */
@@ -806,6 +808,10 @@
         // Shuffle event
         shuffleBtn.addEventListener("click", () => {
 
+            if (!Array.isArray(tracks) || !trackCount) {
+                return;
+            }
+
             if (!shuffleEnabled) {
                 enableShuffle();
             } else {
@@ -944,7 +950,7 @@
         }
 
         function scrollIfNecessary(listRow) {
-
+            if (!listRow) return;
             listRow.scrollIntoView({
                 behavior: "smooth",
                 block: "nearest"
