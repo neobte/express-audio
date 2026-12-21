@@ -164,15 +164,14 @@
         .slider::-moz-range-thumb {
             width: 0;
             height: 0;
-            border: 0;
+            border: none;
         }
 
-        .slider:hover::-moz-range-thumb {
-            border: none;
+        .slider:not(:disabled):hover::-moz-range-thumb {
             background-color: var(--primary);
-            border-radius: 50%;
             width: 12px;
             height: 12px;
+            border-radius: 50%;
         }
 
         /* Chrome, Safari y Edge */
@@ -250,12 +249,13 @@
             border-radius: .25rem;
         }
 
-        .button:hover {
+        .button:not(:disabled):hover {
             color: #fff;
         }
 
-        .play-button:hover {
+        .play-button:not(:disabled):hover {
             color: #080a0c;
+            background-color: #b3b3b3;
         }
 
         .button:active {
@@ -268,7 +268,8 @@
             outline-offset: 2px;
         }
 
-        .button:disabled {
+        .button:disabled,
+        #audio-progress-slider:disabled {
             opacity: .5;
             cursor: not-allowed;
         }
@@ -430,7 +431,7 @@
 
                 <!-- Audio progress container -->
                 <div class="audio-progress-container">
-                    <input id="audio-progress-slider" class="slider" type="range" min="0" value="0" step=".01">
+                    <input id="audio-progress-slider" class="slider" type="range" min="0" value="0" step=".01" disabled>
                     <span id="audio-current-time">0:00</span>
                     <span id="audio-duration">2:58</span>
                 </div>
@@ -440,7 +441,7 @@
 
                     <!-- Shuffle btn -->
                     <button id="shuffle-btn" class="button" type="button" title="Activar reproducción aleatoria"
-                        aria-pressed="false" aria-label="Activar reproducción aleatoria">
+                        aria-pressed="false" aria-label="Activar reproducción aleatoria" disabled>
                         <!-- Shuffle icon -->
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" class="shuffle-icon icon">
                             <path fill="currentColor"
@@ -451,7 +452,7 @@
                     </button>
 
                     <!-- Backward btn -->
-                    <button id="backward-btn" class="button" type="button" title="Anterior">
+                    <button id="backward-btn" class="button" type="button" title="Anterior" disabled>
                         <!-- Backward-step icon -->
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" class="backward-step-icon icon">
                             <path fill="currentColor"
@@ -460,7 +461,7 @@
                     </button>
 
                     <!-- Play/pause btn -->
-                    <button id="play-pause-btn" class="button play-button" type="button" title="Reproducir">
+                    <button id="play-pause-btn" class="button play-button" type="button" title="Reproducir" disabled>
                         <!-- Play icon -->
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" class="play-icon icon">
                             <path fill="currentColor"
@@ -474,7 +475,7 @@
                     </button>
 
                     <!-- Forward btn -->
-                    <button id="forward-btn" class="button" type="button" title="Siguiente">
+                    <button id="forward-btn" class="button" type="button" title="Siguiente" disabled>
                         <!-- Forward-step icon-->
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" class="forward-step-icon icon">
                             <path fill="currentColor"
@@ -484,7 +485,7 @@
 
                     <!-- Repeat btn -->
                     <button id="repeat-btn" class="button" type="button" title="Repetir playlist"
-                        aria-label="Repetir playlist" aria-pressed="false">
+                        aria-label="Repetir playlist" aria-pressed="false" disabled>
                         <!-- Repeat icon -->
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" class="repeat-icon icon">
                             <path fill="currentColor"
@@ -600,6 +601,17 @@
         const repeatBtn = document.getElementById("repeat-btn");
         const repeatIcon = repeatBtn?.querySelector(".repeat-icon");
         const repeatOneIcon = repeatBtn?.querySelector(".repeat-1-icon");
+
+        const controls = {
+            shuffleBtn,
+            repeatBtn
+        };
+
+        // Desactivar todos
+        Object.values(controls).forEach(control => control.disabled = true);
+
+        // Activar todos
+        Object.values(controls).forEach(control => control.disabled = false);
 
         const nowPlayingTitle = document.getElementById("now-playing-title");
         const nowPlayingArtist = document.getElementById("now-playing-artist");
@@ -754,12 +766,29 @@
             }
         }
 
+
+        function disableControls() {
+            document.querySelectorAll(
+                "#playBtn, #pauseBtn, #backwardBtn, #forwardBtn, #seekBar"
+            ).forEach(control => {
+                control.disabled = true;
+            });
+        }
+
+        function enableControls() {
+            document.querySelectorAll(
+                "#playBtn, #pauseBtn, #backwardBtn, #forwardBtn, #seekBar"
+            ).forEach(control => {
+                control.disabled = false;
+            });
+        }
+
     </script>
 
     <!-- Utils -->
 
     <!-- https://catbox.moe/ -->
-     <!-- https://www.youtube.com/watch?v=5Pk_nXZd0Ng -->
+    <!-- https://www.youtube.com/watch?v=5Pk_nXZd0Ng -->
 
 </body>
 

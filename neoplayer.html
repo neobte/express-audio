@@ -255,6 +255,46 @@
         .text-center {
             text-align: center;
         }
+
+
+        /* Animate now playing title */
+        #marquee {
+            width: 100%;
+            overflow: hidden;
+            white-space: nowrap;
+            margin: 1rem auto;
+            user-select: none;
+        }
+
+        .marquee-track {
+            display: flex;
+            justify-content: center;
+            width: max-content;
+            margin: 0 auto;
+            font-size: 13px;
+            letter-spacing: .5px;
+        }
+
+        /* Pausar al pasar el mouse */
+        #marquee:hover .marquee-track {
+            animation-play-state: paused;
+        }
+
+        .marquee-track.animate {
+            animation: marquee 12s linear infinite;
+        }
+
+        .marquee-track span {
+            flex: none;
+        }
+
+        @keyframes marquee {
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* Fin animate now playing title */
     </style>
 </head>
 
@@ -262,7 +302,7 @@
 
     <main class="container">
 
-        <h1 class="text-center" style="font-weight: 600;font-size: 1.75rem;">Neo Player</h1>
+        <h1 class="text-center" style="font-weight: 500;font-size: 1.75rem;">Neo Player</h1>
 
         <!-- Playlist info -->
         <div style="display: flex;gap: 4px;">
@@ -278,9 +318,11 @@
         <!-- https://beautifier.io/ -->
 
         <!-- Now playing -->
-        <div class="now-playing">
-
-            <p id="now-playing-title">-</p>
+        <div id="marquee">
+            <div class="marquee-track">
+                <span class="now-playing-title"></span>
+                <span aria-hidden="true" class="now-playing-title-copy"></span>
+            </div>
         </div>
 
         <!-- <audio src="" controls></audio> -->
@@ -457,7 +499,12 @@
         const pauseIcon = playPauseBtn?.querySelector(".pause-icon");
 
         const nowPlayingStatus = document.getElementById("now-playing-status");
-        const nowPlayingTitle = document.getElementById("now-playing-title");
+
+        // Now playing title
+        const marquee = document.querySelector("#marquee");
+        const marqueeTrack = marquee.querySelector(".marquee-track");
+        const nowPlayingTitle = marqueeTrack.querySelector(".now-playing-title");
+        const nowPlayingTitleCopy = marqueeTrack.querySelector(".now-playing-title-copy");
 
         // Información acerca del control de tiempo
         const audioProgressSlider = document.getElementById("audio-progress-slider");
@@ -752,6 +799,15 @@
             const trackTitle = track.title + " - " + track.artist;
             nowPlayingTitle.textContent = trackTitle;
 
+            if (nowPlayingTitle.scrollWidth > marquee.clientWidth) {
+                nowPlayingTitle.textContent += "\u00A0***\u00A0";
+                nowPlayingTitleCopy.textContent = nowPlayingTitle.textContent;
+                marqueeTrack.classList.add("animate");
+            } else {
+                nowPlayingTitleCopy.textContent = "";
+                marqueeTrack.classList.remove("animate");
+            }
+
             // UI to document title
             document.title = trackTitle;
 
@@ -793,7 +849,7 @@
         // Now playing status UI
         function updateNowPlayingStatus() {
 
-            nowPlayingStatus.textContent = !isPlaying ? "En pausa..." : "Ahora sonando";
+            nowPlayingStatus.textContent = !isPlaying ? "En pausa" : "Reproduciendo";
         }
 
         // Button UI
