@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scroll</title>
+</head>
+
+<body>
+
+    <ul
+        style="height: 100%;max-height: 72px;list-style: none;overflow: auto;scrollbar-width: thin;scroll-behavior: smooth;">
+        <li>Elemento 1</li>
+        <li>Elemento 2</li>
+        <li>Elemento 3</li>
+        <li>Elemento 4</li>
+        <li>Elemento 5</li>
+        <li>Elemento 6</li>
+        <li>Elemento 7</li>
+        <li>Elemento 8</li>
+        <li>Elemento 9</li>
+        <li>Elemento 10</li>
+    </ul>
+
+    Okay, queremos aprender a identificar si algun elemento li, esta fuera de la ventana visible de su padre. Queremos
+    hacerlo paso a paso un paso a la vez, explicando que hace cada cosa. Que deberiamos hacer???
+
+    <script>
+
+        const ul = document.querySelector("ul");
+        const ulRect = ul.getBoundingClientRect();
+
+        // Área interior visible del UL
+        const areaVisibleTop = ulRect.top + ul.clientTop;
+        const areaVisibleBottom = areaVisibleTop + ul.clientHeight;
+
+        console.log(areaVisibleTop, areaVisibleBottom);
+
+        const elementos = ul.querySelectorAll("li");
+        const elementoElegido = elementos[3]; // quinto elemento
+
+        console.log(elementoElegido);
+
+        const liRect = elementoElegido.getBoundingClientRect();
+
+        const completamenteVisible =
+            liRect.top >= areaVisibleTop &&
+            liRect.bottom <= areaVisibleBottom;
+
+        if (completamenteVisible) {
+            console.log("visible");
+        } else {
+            console.log("no visible");
+        }
+
+
+        // Revisa cada LI e imprime si está completamente visible
+        // ul.querySelectorAll("li").forEach((li, indice) => {
+        //     const liRect = li.getBoundingClientRect();
+
+        //     const completamenteVisible =
+        //         liRect.top >= areaVisibleTop &&
+        //         liRect.bottom <= areaVisibleBottom;
+
+        //     console.log(
+        //         `Elemento ${indice + 1}:`,
+        //         completamenteVisible ? "completamente visible" : "no completamente visible"
+        //     );
+        // });
+
+
+    </script>
+</body>
+
+</html>

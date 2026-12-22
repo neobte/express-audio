@@ -107,13 +107,15 @@
             display: block;
         }
 
+        .playlist-track.is-selected {
+            /* background-color: #ffffff1a; */
+            color: var(--primary);
+        }
+
         .playlist-track.is-playing {
             color: #080a0c;
             font-weight: 600;
-        }
-
-        .playlist-track.is-selected {
-            background: var(--primary);
+            background-color: var(--primary);
         }
 
         .playlist-track :nth-child(1) {
@@ -853,7 +855,7 @@
             if (currentPlaylistTrack) currentPlaylistTrack.classList.add("is-playing");
 
             // UI
-            // nowPlayingStatus.textContent = "Reproduciendo";
+            // nowPlayingStatus.textContent = "Estás escuchando";
 
         });
 
@@ -890,6 +892,7 @@
 
                     if (trackIndex === 0) {
                         // Scroll si es necesario al elemento
+                        scrollToElement(currentPlaylistTrack, playlistTracks);
                         return;
 
                     }
@@ -898,6 +901,7 @@
 
             playAudio();
             // Scroll si es necesario al elemento
+            scrollToElement(currentPlaylistTrack, playlistTracks);
         });
 
         /*** Click events ***/
@@ -960,9 +964,9 @@
 
             if (isPlaying) playAudio();
 
-            // console.log(currentPlaylistTrack.offsetTop - playlistTracks.offsetTop);
+            // playlistTracks.scroll(0, currentPlaylistTrack.offsetTop - playlistTracks.offsetTop);
 
-            playlistTracks.scroll(0, currentPlaylistTrack.offsetTop - playlistTracks.offsetTop);
+            scrollToElement(currentPlaylistTrack, playlistTracks);
 
         });
 
@@ -979,7 +983,8 @@
 
             if (isPlaying) playAudio();
 
-            playlistTracks.scroll(0, currentPlaylistTrack.offsetTop - playlistTracks.offsetTop);
+            // playlistTracks.scroll(0, currentPlaylistTrack.offsetTop - playlistTracks.offsetTop);
+            scrollToElement(currentPlaylistTrack, playlistTracks);
         });
 
         playPauseBtn.addEventListener("click", () => {
@@ -1186,15 +1191,27 @@
         }
 
         // Revisar
-        function followActiveElement(element, container) {
-            if (element.offsetTop < container.scrollTop) {
-                container.scrollTop = element.offsetTop;
+        function scrollToElement(element, container) {
+            const containerRect = container.getBoundingClientRect();
+            const areaVisibleTop = containerRect.top + container.clientTop;
+            const areaVisibleBottom = areaVisibleTop + container.clientHeight;
+
+            const elementRect = element.getBoundingClientRect();
+
+            const completamenteVisible =
+                elementRect.top >= areaVisibleTop &&
+                elementRect.bottom <= areaVisibleBottom;
+
+            if (!completamenteVisible) {
+                const desplazamiento = elementRect.top - areaVisibleTop;
+
+                // scrollTo es un alias de scroll
+                container.scrollTo({
+                    top: container.scrollTop + desplazamiento,
+                    behavior: "smooth"
+                });
             } else {
-                const offsetBottom = element.offsetTop + element.offsetHeight;
-                const scrollBottom = container.scrollTop + container.offsetHeight;
-                if (offsetBottom > scrollBottom) {
-                    container.scrollTop = offsetBottom - container.offsetHeight;
-                }
+                // console.log("El elemento se encuentra visible, no hay desplazamiento");
             }
         }
 
