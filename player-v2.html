@@ -4,6 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Bentzi">
+    <meta name="keywords"
+        content="Audio Player, Music Player, Express Audio, Web Player, Music APP, Reproductor de Música, Reproductor de Audio, Reproductor Web de Audio, Music Web Player">
+
+    <!-- Preconnect (speed boost) -->
+    <link rel="preconnect" href="https://neobte.github.io" crossorigin>
+
     <title>Music Web Player</title>
 
     <style>
@@ -49,6 +56,7 @@
             border: 1px solid #444b51;
         }
 
+        /* Table */
         .table {
             width: 100%;
             border-collapse: collapse;
@@ -385,15 +393,33 @@
             text-overflow: ellipsis;
         }
 
+        /* Now playing info */
+        .now-playing-info {
+            overflow: hidden;
+        }
+
         /* Track counter */
         .track-counter #total-tracks::before {
             content: " / ";
             color: var(--secondary);
         }
 
-        /* Now playing info */
-        .now-playing-info {
-            overflow: hidden;
+        /* Footer */
+        footer {
+            font-size: .75rem;
+            margin: .5rem 0;
+        }
+
+        .footer-made-by {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: .25rem;
+            color: #b3b3b3;
+        }
+
+        .footer-made-by svg {
+            color: #e81224;
         }
 
         /* Utils */
@@ -444,6 +470,7 @@
 
             <div class="display" style="padding: .375rem 1.25rem;">
 
+                <!-- Now playing section -->
                 <div class="now-playing" aria-labelledby="now-playing-heading" style="margin-block: .5rem;
             display: flex;justify-content: space-between;align-items: center;gap: .5rem;
             ">
@@ -465,14 +492,14 @@
 
                 </div>
 
-                <!-- Audio progress container -->
+                <!-- Audio progress section -->
                 <div class="audio-progress-container">
                     <input id="audio-progress-slider" class="slider" type="range" min="0" value="0" step=".01" disabled>
                     <span id="audio-current-time">-:--</span>
                     <span id="audio-duration">-:--</span>
                 </div>
 
-                <!-- Player controls -->
+                <!-- Player controls section -->
                 <div class="controls">
 
                     <!-- Shuffle btn -->
@@ -546,7 +573,7 @@
 
                 </div>
 
-                <!-- Volume controls -->
+                <!-- Volume controls section -->
                 <div class="volume-container">
                     <!-- Volume xmark icon container -->
                     <div>
@@ -636,7 +663,15 @@
     </main>
 
     <footer>
-
+        <div class="footer-made-by">
+            Made with <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path
+                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                </path>
+            </svg> by Bentzi
+        </div>
     </footer>
 
     <script>
