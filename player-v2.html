@@ -78,6 +78,7 @@
             list-style: none;
             overflow: auto;
             scrollbar-width: thin;
+            scroll-behavior: smooth;
             height: 100%;
             /* max-height: 220px; */
             max-height: 272px;
@@ -395,6 +396,34 @@
         /* Utils */
         .d-none {
             display: none;
+        }
+
+        .fade-out {
+            animation: fade-out 0.3s linear both;
+        }
+
+        .fade-in {
+            animation: fade-in 0.3s linear both;
+        }
+
+        @keyframes fade-out {
+            from {
+                opacity: 1;
+            }
+
+            to {
+                opacity: 0;
+            }
+        }
+
+        @keyframes fade-in {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
         }
     </style>
 </head>
@@ -772,11 +801,35 @@
         // Desabilitar el orden aleatorio
         function disableShuffle() {
             shuffleEnabled = false;
+
+            const currentTrack = tracks[trackIndex];
+
+            tracks.sort((a, b) => a.id - b.id);
+
+            trackIndex = tracks.findIndex(track => track.id === currentTrack.id);
         }
 
         // Habilitar el orden aleatorio
         function enableShuffle() {
             shuffleEnabled = true;
+
+            const currentTrack = tracks[trackIndex];
+
+            let rest = new Array(trackCount - 1);
+
+            let k = 0;
+
+            for (let index = 0; index < trackCount; index++) {
+                if (index === trackIndex) continue;
+
+                rest[k++] = tracks[index];
+            }
+
+            shuffleArray(rest);
+
+            tracks = [currentTrack, ...rest];
+
+            trackIndex = 0;
         }
 
         /*** Audio events ***/
@@ -821,6 +874,30 @@
 
         audioElement.addEventListener("ended", () => {
 
+            switch (currentRepeatMode) {
+                case "all":
+                    trackIndex = (trackIndex + 1) % trackCount;
+                    selectTrack(trackIndex);
+                    break;
+
+                case "one":
+                    audioElement.currentTime = 0;
+                    break;
+
+                case "off":
+                    trackIndex = (trackIndex + 1) % trackCount;
+                    selectTrack(trackIndex);
+
+                    if (trackIndex === 0) {
+                        // Scroll si es necesario al elemento
+                        return;
+
+                    }
+                    break;
+            }
+
+            playAudio();
+            // Scroll si es necesario al elemento
         });
 
         /*** Click events ***/
@@ -879,12 +956,13 @@
 
             trackIndex = (trackIndex + 1) % trackCount;
 
-            // if ((index + 1) < trackCount) {}
-
             selectTrack(trackIndex);
 
-
             if (isPlaying) playAudio();
+
+            // console.log(currentPlaylistTrack.offsetTop - playlistTracks.offsetTop);
+
+            playlistTracks.scroll(0, currentPlaylistTrack.offsetTop - playlistTracks.offsetTop);
 
         });
 
@@ -895,13 +973,13 @@
                 return;
             }
 
-            // if ((index - 1) > -1) {}
-
             trackIndex = (trackIndex - 1 + trackCount) % trackCount;
 
             selectTrack(trackIndex);
 
             if (isPlaying) playAudio();
+
+            playlistTracks.scroll(0, currentPlaylistTrack.offsetTop - playlistTracks.offsetTop);
         });
 
         playPauseBtn.addEventListener("click", () => {
@@ -918,7 +996,6 @@
         audioProgressSlider.addEventListener("input", () => {
             audioElement.currentTime = Number(audioProgressSlider.value);
         });
-
 
         /*** UI ***/
 
@@ -1093,12 +1170,47 @@
                 : `${min}:${paddedSeconds}`;
         }
 
+        // https://introcs.cs.princeton.edu/java/14array/Deck.java.html
+        function shuffleArray(arr) {
+
+            const n = arr.length;
+
+            for (let i = 0; i < n; i++) {
+
+                const r = i + Math.floor(Math.random() * (n - i));
+
+                [arr[i], arr[r]] = [arr[r], arr[i]];
+            }
+
+            return arr;
+        }
+
+        // Revisar
+        function followActiveElement(element, container) {
+            if (element.offsetTop < container.scrollTop) {
+                container.scrollTop = element.offsetTop;
+            } else {
+                const offsetBottom = element.offsetTop + element.offsetHeight;
+                const scrollBottom = container.scrollTop + container.offsetHeight;
+                if (offsetBottom > scrollBottom) {
+                    container.scrollTop = offsetBottom - container.offsetHeight;
+                }
+            }
+        }
+
     </script>
 
     <!-- Utils -->
 
     <!-- https://catbox.moe/ -->
     <!-- https://www.youtube.com/watch?v=5Pk_nXZd0Ng -->
+    <!-- https://gist.github.com/tomickigrzegorz/2e719a5f32982ddc0f6d48ab19f0d2d6 -->
+
+
+    <!-- offsetHeight: 27, Altura total del elemento: 27 píxeles.
+    offsetLeft: 101, Ancho total del elemento: 348 píxeles.
+    offsetTop: 317, Distancia desde el borde superior de su elemento de referencia (offsetParent): 317 píxeles.
+    offsetWidth: 348, Distancia desde el borde izquierdo de su offsetParent: 101 píxeles. -->
 
 </body>
 
