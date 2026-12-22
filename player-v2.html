@@ -499,7 +499,8 @@
                     </button>
 
                     <!-- Play/pause btn -->
-                    <button id="play-pause-btn" class="button play-button" type="button" title="Reproducir" disabled>
+                    <button id="play-pause-btn" class="button play-button" type="button" title="Reproducir"
+                        aria-label="Reproducir" aria-pressed="false" disabled>
                         <!-- Play icon -->
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" class="play-icon icon">
                             <path fill="currentColor"
@@ -556,7 +557,10 @@
                                 d="M80 416L128 416L262.1 535.2C268.5 540.9 276.7 544 285.2 544C304.4 544 320 528.4 320 509.2L320 130.8C320 111.6 304.4 96 285.2 96C276.7 96 268.5 99.1 262.1 104.8L128 224L80 224C53.5 224 32 245.5 32 272L32 368C32 394.5 53.5 416 80 416zM399 239C389.6 248.4 389.6 263.6 399 272.9L446 319.9L399 366.9C389.6 376.3 389.6 391.5 399 400.8C408.4 410.1 423.6 410.2 432.9 400.8L479.9 353.8L526.9 400.8C536.3 410.2 551.5 410.2 560.8 400.8C570.1 391.4 570.2 376.2 560.8 366.9L513.8 319.9L560.8 272.9C570.2 263.5 570.2 248.3 560.8 239C551.4 229.7 536.2 229.6 526.9 239L479.9 286L432.9 239C423.5 229.6 408.3 229.6 399 239z" />
                         </svg>
                     </div>
+
+                    <!-- Volume slider -->
                     <input id="volume-slider" class="slider" type="range" value="0" min="0" max="100" step="1">
+
                     <!-- Volume icon container -->
                     <div>
                         <!-- Volume icon -->
@@ -637,6 +641,8 @@
 
     <script>
 
+        'use strict';
+
         // Ruta al archivo
         const mediaPath = 'https://neobte.github.io/audio-repo/playlists/salsa_romantica';
 
@@ -681,7 +687,11 @@
         const currentTrackNumber = document.getElementById("current-track-number");
         const totalTracks = document.getElementById("total-tracks");
 
+        // Volume slider
+        const volumeSlider = document.getElementById("volume-slider");
+
         // Variables globales
+        const DEFAULT_VOLUME = 67;
         const PREVIOUS_TRACK_THRESHOLD = 3;
         let tracks = [];
         let trackCount = null;
@@ -709,6 +719,14 @@
 
         // Init function
         function init() {
+
+            // UI Setear default values
+            volumeSlider.value = DEFAULT_VOLUME;
+            audioProgressSlider.value = "0";
+
+            audioCurrentTime.textContent = "0:00";
+            audioDuration.textContent = "0:00";
+
             loadData();
         }
 
@@ -733,6 +751,7 @@
             // UI
             renderTrackList(tracks);
 
+            // Seleccionamos el índice por defecto
             selectTrack(trackIndex);
         }
 
@@ -756,10 +775,6 @@
 
             // UI
             audioProgressSlider.max = track.durationSeconds;
-
-            // UI Setear default values
-            audioProgressSlider.value = "0";
-            audioCurrentTime.textContent = "0:00";
 
             // UI Now playing
             nowPlayingTitle.textContent = track.title;
@@ -1003,6 +1018,11 @@
             audioElement.currentTime = Number(audioProgressSlider.value);
         });
 
+        volumeSlider.addEventListener("input", () => {
+            const currentVolume = Number(volumeSlider.value);
+            audioElement.volume = currentVolume / 100;
+        });
+
         /*** UI ***/
 
         // Render track list
@@ -1145,7 +1165,6 @@
             }
         }
 
-        // 
         function getTargetLength() {
 
             return Math.max(0, ...tracks.map(({ id }) => String(id).length));
@@ -1191,7 +1210,7 @@
             return arr;
         }
 
-        // Revisar
+        // Scroll to element
         function scrollToElement(element, container) {
             const containerRect = container.getBoundingClientRect();
             const areaVisibleTop = containerRect.top + container.clientTop;
