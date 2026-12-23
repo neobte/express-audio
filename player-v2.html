@@ -964,7 +964,7 @@
 
                     if (trackIndex === 0) {
                         // Scroll si es necesario al elemento
-                        scrollToElement(currentPlaylistTrack, playlistTracks);
+                        scrollTrackIntoView(currentPlaylistTrack, playlistTracks);
                         return;
 
                     }
@@ -973,7 +973,7 @@
 
             playAudio();
             // Scroll si es necesario al elemento
-            scrollToElement(currentPlaylistTrack, playlistTracks);
+            scrollTrackIntoView(currentPlaylistTrack, playlistTracks);
         });
 
         /*** Click events ***/
@@ -1038,7 +1038,7 @@
 
             // playlistTracks.scroll(0, currentPlaylistTrack.offsetTop - playlistTracks.offsetTop);
 
-            scrollToElement(currentPlaylistTrack, playlistTracks);
+            scrollTrackIntoView(currentPlaylistTrack, playlistTracks);
 
         });
 
@@ -1056,7 +1056,7 @@
             if (isPlaying) playAudio();
 
             // playlistTracks.scroll(0, currentPlaylistTrack.offsetTop - playlistTracks.offsetTop);
-            scrollToElement(currentPlaylistTrack, playlistTracks);
+            scrollTrackIntoView(currentPlaylistTrack, playlistTracks);
         });
 
         playPauseBtn.addEventListener("click", () => {
@@ -1311,6 +1311,31 @@
                 });
             } else {
                 // console.log("El elemento se encuentra visible, no hay desplazamiento");
+            }
+        }
+
+        function scrollTrackIntoView(track, container) {
+            if (!container.contains(track) || container.clientHeight === 0) return;
+
+            const containerRect = container.getBoundingClientRect();
+            const trackRect = track.getBoundingClientRect();
+
+            const visibleTop = containerRect.top + container.clientTop;
+            const visibleBottom = visibleTop + container.clientHeight;
+
+            let delta = 0;
+
+            if (trackRect.top < visibleTop) {
+                delta = trackRect.top - visibleTop;
+            } else if (trackRect.bottom > visibleBottom) {
+                delta = trackRect.bottom - visibleBottom;
+            }
+
+            if (Math.abs(delta) > 1) {
+                container.scrollBy({
+                    top: delta,
+                    behavior: "smooth",
+                });
             }
         }
 
