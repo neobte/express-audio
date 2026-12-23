@@ -784,11 +784,11 @@
 
         function loadTrack(track) {
 
-            const url = mediaPath + playlistTitle + "/" + track.audioUrl;
+            const trackUrl = mediaPath + playlistTitle + "/" + track.audioUrl;
 
-            updateAudioSource(url);
+            setAudioSource(trackUrl);
 
-            updateAudioDownloadUrl(url);
+            setAudioDownloadUrl(trackUrl);
 
         }
 
@@ -1061,12 +1061,12 @@
             audioElement.pause();
         }
 
-        function updateAudioSource(url) {
+        function setAudioSource(url) {
 
             audioElement.src = url;
         }
 
-        function updateAudioDownloadUrl(url) {
+        function setAudioDownloadUrl(url) {
 
             audioDownloadBtn.href = url;
         }

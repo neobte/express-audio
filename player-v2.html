@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es" dir="ltr">
 
 <head>
     <meta charset="UTF-8">
@@ -759,9 +759,6 @@
             volumeSlider.value = DEFAULT_VOLUME;
             audioProgressSlider.value = "0";
 
-            audioCurrentTime.textContent = "0:00";
-            audioDuration.textContent = "0:00";
-
             loadData();
         }
 
@@ -799,24 +796,7 @@
 
             loadTrack(track);
 
-            // UI to document title
-            document.title = track.title + " - " + track.artist;
-
-            // UI Current track number
-            currentTrackNumber.textContent = track.id;
-
-            // UI to initial duration of track
-            audioDuration.textContent = formatDuration(track.durationSeconds);
-
-            // UI
-            audioProgressSlider.max = track.durationSeconds;
-
-            // UI Now playing
-            nowPlayingTitle.textContent = track.title;
-            nowPlayingArtist.textContent = track.artist;
-
-            // UI
-            updateSelectedListRowUI(track.id);
+            updatePlayerUI(track);
         }
 
         // Setea el src del objeto audio
@@ -1060,6 +1040,27 @@
 
         /*** UI ***/
 
+        function updatePlayerUI(track) {
+            // UI to document title
+            document.title = track.title + " - " + track.artist;
+
+            // UI Current track number
+            currentTrackNumber.textContent = track.id;
+
+            // UI to initial duration of track
+            audioDuration.textContent = formatDuration(track.durationSeconds);
+
+            // UI
+            audioProgressSlider.max = track.durationSeconds;
+
+            // UI Now playing
+            nowPlayingTitle.textContent = track.title;
+            nowPlayingArtist.textContent = track.artist;
+
+            // UI
+            updateSelectedListRowUI(track.id);
+        }
+
         // Render track list
         function renderTrackList(tracks) {
 
@@ -1189,9 +1190,11 @@
                     contentType.toLowerCase().indexOf("application/json") >= 0) {
                     // Content-Type: text/html; charset=UTF-8
                     callback(await response.json()); // Esto asignaría la referencia a la variable
-                    // callback(await response.text()); // Para parsear el string con JSON.parse y asignar a la variable
 
                     setControlsDisabled(false);
+
+                    audioCurrentTime.textContent = "0:00";
+                    // audioDuration.textContent = "0:00";
                 }
             } catch (error) {
                 console.log(error.message);
