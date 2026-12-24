@@ -58,7 +58,7 @@ equalizerBars.classList.add('equalizer-bars');
 // Botón de descarga de audio
 const audioDownloadBtn = d.createElement("a");
 audioDownloadBtn.classList.add("btn", "download-audio");
-audioDownloadBtn.title = "Guardar audio como...";
+audioDownloadBtn.title = "Descargar";
 audioDownloadBtn.target = "_blank";
 audioDownloadBtn.download = "";
 
@@ -254,9 +254,7 @@ audioElement.addEventListener("play", () => {
     currentTrackElement.classList.add("is-playing");
     attachBarsImage(currentTrackElement);
 
-    attachDownloadButton(currentTrackElement);
-
-    nowPlayingHeading.textContent = "Ahora sonando";
+    nowPlayingHeading.textContent = "Estas escuchando";
 });
 
 // Evento pause
@@ -268,8 +266,6 @@ audioElement.addEventListener("pause", () => {
 
     currentTrackElement.classList.remove("is-playing");
     removeBarsImage(currentTrackElement);
-
-    removeDownloadButton(currentTrackElement);
 
     nowPlayingHeading.textContent = "En pausa";
 });
@@ -338,6 +334,8 @@ function updateSelectedTrackUI(track) {
     // Si existe el elemento previamente, le quitamos las clases correspondientes
     if (currentTrackElement) {
         currentTrackElement.classList.remove("is-selected", "is-playing");
+
+        // removeDownloadButton(currentTrackElement);
     }
 
     // Obtenemos el list item de la playlist de tracks
@@ -351,6 +349,9 @@ function updateSelectedTrackUI(track) {
 
     // Nos desplazamos hasta ese elemento
     scrollIfNecessary(trackElement);
+
+    // Adjuntamos el icono de descargar
+    attachDownloadButton(currentTrackElement);
 }
 
 // UI, botón volumen
@@ -641,6 +642,7 @@ function bindPlaylistTracksEvents() {
         if (currentTrackElement && currentTrackElement !== trackElement) {
             currentTrackElement.classList.remove("is-selected", "is-playing");
             removeBarsImage(currentTrackElement);
+            removeDownloadButton(currentTrackElement);
         }
 
         // Asignamos la referencia a la variable currentTrackElement
@@ -648,6 +650,9 @@ function bindPlaylistTracksEvents() {
 
         // Actualizamos la UI agregando la clase is-selected
         trackElement.classList.add("is-selected");
+
+        // Adjuntamos el icono de descargar
+        attachDownloadButton(currentTrackElement);
 
         // Obtenemos el ID del track seleccionado
         const trackId = Number(trackElement.dataset.trackId);
