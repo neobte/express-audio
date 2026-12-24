@@ -28,10 +28,70 @@
             display: none;
         }
 
+        /* Button */
         .button {
-            width: 44px;
-            height: 44px;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: .375rem;
+
+            min-height: 2.375rem;
+            line-height: 1.5;
+
+            padding: .375rem .75rem;
+
+            white-space: nowrap;
+
+            border-radius: .5rem;
+            cursor: pointer;
+            user-select: none;
+
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--secondary);
+            text-decoration: none;
+
+            border: 1px solid #b3b3b3;
+            background: none;
+            vertical-align: middle;
+
+            transition: all .2s ease;
+        }
+
+        /* Button icon */
+        .button-icon {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+
+            /* proporción 1:1 */
             aspect-ratio: 1;
+            padding: 0;
+
+            min-height: 2.375rem;
+            text-decoration: none;
+
+            font-size: 1rem;
+            font-weight: 400;
+            line-height: 1.5;
+
+            border-radius: .5rem;
+            cursor: pointer;
+            user-select: none;
+
+            background: none;
+            border: none;
+            color: var(--secondary);
+
+            transition: all .2s ease;
+        }
+
+        /* Icon svg */
+        .icon {
+            width: 1.5rem;
+            height: 1.5rem;
+            display: block;
+            flex: none;
         }
 
         /*~~~~~~~~~~~~~~~~ the play pause*/
@@ -63,13 +123,55 @@
 
     <main>
 
-        <button id="play-pause-btn" type="button" data-playing="false" class="button tape-controls-play"
+        <button id="play-pause-btn" type="button" data-playing="false" class="button-icon tape-controls-play"
             title="Reproducir" aria-pressed="false" aria-label="Reproducir">
             <span>Play/Pause</span>
         </button>
 
+        <br><br>
+
+        <button id="download-btn" class="button" type="button" title="Descargar">
+            <!-- Download icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" class="download-icon icon">
+                <path fill="currentColor"
+                    d="M352 96C352 78.3 337.7 64 320 64C302.3 64 288 78.3 288 96L288 306.7L246.6 265.3C234.1 252.8 213.8 252.8 201.3 265.3C188.8 277.8 188.8 298.1 201.3 310.6L297.3 406.6C309.8 419.1 330.1 419.1 342.6 406.6L438.6 310.6C451.1 298.1 451.1 277.8 438.6 265.3C426.1 252.8 405.8 252.8 393.3 265.3L352 306.7L352 96zM160 384C124.7 384 96 412.7 96 448L96 480C96 515.3 124.7 544 160 544L480 544C515.3 544 544 515.3 544 480L544 448C544 412.7 515.3 384 480 384L433.1 384L376.5 440.6C345.3 471.8 294.6 471.8 263.4 440.6L206.9 384L160 384zM464 440C477.3 440 488 450.7 488 464C488 477.3 477.3 488 464 488C450.7 488 440 477.3 440 464C440 450.7 450.7 440 464 440z" />
+            </svg>Download
+        </button>
+
     </main>
 
+    <script>
+
+        'use strict';
+
+        const downloadBtn = document.getElementById("download-btn");
+
+        downloadBtn.addEventListener("click", async () => {
+
+            const response = await fetch("https://repo.github.io/audio-repo/playlists/salsa_/Frankie%20Ruiz%20%20-%20T%C3%BA%20Con%20%C3%89l.m4a", {
+                "credentials": "omit",
+                "headers": {
+                    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:153.0) Gecko/20100101 Firefox/153.0",
+                    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+                    "Accept-Language": "es-AR,es;q=0.9,en-US;q=0.8,en;q=0.7",
+                    "Sec-GPC": "1",
+                    "Upgrade-Insecure-Requests": "1",
+                    "Sec-Fetch-Dest": "document",
+                    "Sec-Fetch-Mode": "navigate",
+                    "Sec-Fetch-Site": "none",
+                    "Sec-Fetch-User": "?1",
+                    "Priority": "u=0, i",
+                    "Pragma": "no-cache",
+                    "Cache-Control": "no-cache"
+                },
+                "method": "GET",
+                "mode": "cors"
+            });
+
+            console.log(response);
+        });
+
+    </script>
 
 </body>
 
