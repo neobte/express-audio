@@ -18,6 +18,9 @@
             --primary: #1ed760;
             --secondary: #b3b3b3;
             --primary: #a7d656;
+            /* #ff8800 */
+            --primary: hsla(32, 100%, 50%, 1);
+            --primary: hsl(271, 77%, 53%);
         }
 
         * {
@@ -89,13 +92,14 @@
             height: 100%;
             /* max-height: 220px; */
             max-height: 272px;
+            font-size: 13px;
         }
 
         .playlist-track {
             display: grid;
             grid-template-columns: auto auto;
             gap: .25rem;
-            padding: .375rem 1.25rem;
+            padding: .75rem 1.25rem;
             cursor: pointer;
             position: relative;
         }
@@ -191,19 +195,20 @@
         .slider::-webkit-slider-thumb {
             -webkit-appearance: none;
             /* Fórmula para calcular el margin-top (track-height - thumb-height) / 2 */
-            margin-top: -4.5px;
+            margin-top: -4px;
             width: 12px;
             height: 12px;
             border: 0;
             border-radius: 50%;
-        }
-
-        .slider:hover::-webkit-slider-thumb {
             background-color: var(--primary);
         }
 
+        .slider:hover::-webkit-slider-thumb {
+            /* background-color: var(--primary); */
+        }
+
         .slider::-webkit-slider-runnable-track {
-            height: 3px;
+            height: 4px;
             background-color: #b3b3b3;
             border-radius: .25rem;
         }
@@ -256,8 +261,8 @@
             display: inline-flex;
             justify-content: center;
             align-items: center;
-            gap: .375rem;
 
+            /* proporción 1:1 */
             aspect-ratio: 1;
             padding: 0;
 
@@ -271,9 +276,6 @@
             border-radius: .5rem;
             cursor: pointer;
             user-select: none;
-
-            vertical-align: middle;
-            white-space: nowrap;
 
             background: none;
             border: none;
@@ -566,7 +568,7 @@
 
                     <!-- Play/pause btn -->
                     <button id="play-pause-btn" class="button-icon circle-play" type="button" title="Reproducir"
-                        aria-label="Reproducir" aria-pressed="false" disabled>
+                        aria-label="Reproducir" aria-pressed="false" data-playing="false" disabled>
                         <!-- Play icon -->
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" class="play-icon icon icon-large">
                             <path fill="currentColor"
@@ -926,6 +928,8 @@
             // UI
             if (currentPlaylistTrack) currentPlaylistTrack.classList.add("is-playing");
 
+            // if (playPauseBtn) playPauseBtn.dataset.playing = "true";
+
             // UI
             // nowPlayingStatus.textContent = "Estás escuchando";
 
@@ -942,11 +946,17 @@
             if (currentPlaylistTrack) currentPlaylistTrack.classList.remove("is-playing");
 
             // UI
+            // if (playPauseBtn) playPauseBtn.dataset.playing = "false";
+
+            // UI
             // nowPlayingStatus.textContent = "En pausa";
 
         });
 
         audioElement.addEventListener("ended", () => {
+
+            playPauseBtn.dataset.playing = "false";
+            playPauseBtn.setAttribute("aria-pressed", "false");
 
             switch (currentRepeatMode) {
                 case "all":
@@ -1193,6 +1203,8 @@
 
             playPauseBtn.title = isPlaying ? "Pausar" : "Reproducir";
             playPauseBtn.setAttribute("aria-label", playPauseBtn.title);
+
+            playPauseBtn.setAttribute("data-playing", isPlaying);
             playPauseBtn.setAttribute("aria-pressed", isPlaying);
 
             playIcon.classList.toggle("d-none", isPlaying);
@@ -1337,6 +1349,37 @@
                     behavior: "smooth",
                 });
             }
+        }
+
+        // https://github.com/mdn/webaudio-examples/blob/main/audio-basics/index.html
+        function init2() {
+            audioCtx = new AudioContext();
+            track = new MediaElementAudioSourceNode(audioCtx, {
+                mediaElement: audioElement,
+            });
+
+            // Create the node that controls the volume.
+            const gainNode = new GainNode(audioCtx);
+
+            const volumeControl = document.querySelector('[data-action="volume"]');
+            volumeControl.addEventListener("input", () => {
+                gainNode.gain.value = volumeControl.value;
+            },
+                false
+            );
+
+            // Create the node that controls the panning
+            const panner = new StereoPannerNode(audioCtx, { pan: 0 });
+
+            const pannerControl = document.querySelector('[data-action="panner"]');
+            pannerControl.addEventListener("input", () => {
+                panner.pan.value = pannerControl.value;
+            },
+                false
+            );
+
+            // connect our graph
+            track.connect(gainNode).connect(panner).connect(audioCtx.destination);
         }
 
     </script>
