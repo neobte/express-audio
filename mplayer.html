@@ -504,7 +504,7 @@
 
     </main>
 
-    <footer>
+    <footer class="footer">
         <div class="footer-made-by">
             Made with <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
                 fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linecap="round"
@@ -750,6 +750,12 @@
 
         audioElement.addEventListener("timeupdate", () => {
             if (!Number.isFinite(audioElement.currentTime)) return;
+			
+			if (audioElement.currentTime > PREVIOUS_TRACK_THRESHOLD) {
+			    backwardBtn.title = "Rebobinar";
+            } else {
+			    backwardBtn.title = "Anterior";
+			}
 
             // UI
             audioProgressSlider.value = audioElement.currentTime;
