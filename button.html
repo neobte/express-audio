@@ -51,7 +51,7 @@
             color: var(--secondary);
             text-decoration: none;
 
-            border: 1px solid #b3b3b3;
+            border: none;
             background: none;
             vertical-align: middle;
 
@@ -147,10 +147,13 @@
         // Ruta al archivo
         const mediaPath = 'https://neobte.github.io/audio-repo/playlists/musica_cristiana';
 
+        // Track title
         const trackTitle = "Jesús Adrián Romero - Sumérgeme.mp4"; //.mp4
 
+        // Download btn
         const downloadBtn = document.getElementById("download-btn");
 
+        // Click event to audio download
         downloadBtn.addEventListener("click", async () => {
 
             try {
@@ -176,8 +179,6 @@
                     "method": "GET",
                     "mode": "cors"
                 });
-
-                console.log(response);
 
                 if (!response.ok) {
                     throw new Error("Server blocked download or file unavailable");
@@ -237,6 +238,9 @@
             }
         }
 
+        // References
+        // https://github.com/AlatiphA/Alatiphy-beta/tree/main
+        // https://github.com/neostdnt
     </script>
 
 </body>

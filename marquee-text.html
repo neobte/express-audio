@@ -1,0 +1,241 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marquee Text Demo</title>
+
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #f2f0eb;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    .intro {
+      text-align: center;
+      padding: 50px 20px;
+    }
+
+    .intro h1 {
+      font-size: clamp(32px, 6vw, 65px);
+      font-size: 36px;
+      letter-spacing: -3px;
+      margin-bottom: 15px;
+    }
+
+    .intro p {
+      color: #777;
+      font-size: 15px;
+    }
+
+    /* MARQUEE */
+    .marquee {
+      width: 100%;
+      overflow: hidden;
+      background: #111;
+      color: white;
+      padding: 28px 0;
+      display: flex;
+      margin: .5rem 0;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      flex-shrink: 0;
+      animation: scroll 22s linear infinite;
+    }
+
+    .marquee-content {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .marquee-content span {
+      font-size: clamp(32px, 6vw, 76px);
+      font-size: 32px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: -3px;
+      padding-right: 32px;
+    }
+
+    .marquee-content .separator {
+      color: #c6ff00;
+    }
+
+    /* ANIMACIÓN */
+    @keyframes scroll {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* PAUSA AL PASAR EL MOUSE */
+    .marquee:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    /* SEGUNDA LÍNEA */
+    .marquee.reverse {
+      background: #c6ff00;
+      color: #111;
+    }
+
+    .marquee.reverse .separator {
+      color: #555;
+    }
+
+    .marquee.reverse .marquee-track {
+      animation-direction: reverse;
+      animation-duration: 28s;
+    }
+
+
+    /* RESPONSIVE */
+    @media (max-width: 600px) {
+      .marquee {
+        padding: 20px 0;
+      }
+
+      .marquee-content span {
+        letter-spacing: -1px;
+        padding-right: 22px;
+      }
+
+      .intro h1 {
+        letter-spacing: -1px;
+      }
+    }
+
+
+    /* ACCESIBILIDAD */
+    /* @media (prefers-reduced-motion: reduce) {
+      .marquee-track {
+        animation: none;
+      }
+
+      .marquee {
+        overflow-x: auto;
+      }
+    } */
+
+    .footer {
+      text-align: center;
+      padding: 50px 20px;
+      color: #777;
+      font-size: 13px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="intro">
+    <h1>MARQUEE TEXT</h1>
+    <p>Movimiento, diseño y creatividad para la web.</p>
+  </header>
+
+  <!-- PRIMER MARQUEE -->
+  <section class="marquee" aria-label="Servicios">
+    <div class="marquee-track">
+
+      <div class="marquee-content">
+        <span>DISEÑO <span class="separator">✳</span>
+          CREATIVIDAD <span class="separator">✳</span>
+          INNOVACIÓN <span class="separator">✳</span>
+          EXPERIENCIAS DIGITALES <span class="separator">✳</span>
+        </span>
+      </div>
+
+      <div class="marquee-content" aria-hidden="true">
+        <span>DISEÑO <span class="separator">✳</span>
+          CREATIVIDAD <span class="separator">✳</span>
+          INNOVACIÓN <span class="separator">✳</span>
+          EXPERIENCIAS DIGITALES <span class="separator">✳</span>
+        </span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SEGUNDO MARQUEE -->
+  <section class="marquee reverse" aria-label="Valores">
+    <div class="marquee-track">
+
+      <div class="marquee-content">
+        <span>IDEAS <span class="separator">✳</span>
+          ESTRATEGIA <span class="separator">✳</span>
+          DISEÑO WEB <span class="separator">✳</span>
+          DESARROLLO <span class="separator">✳</span>
+        </span>
+      </div>
+
+      <div class="marquee-content" aria-hidden="true">
+        <span>IDEAS <span class="separator">✳</span>
+          ESTRATEGIA <span class="separator">✳</span>
+          DISEÑO WEB <span class="separator">✳</span>
+          DESARROLLO <span class="separator">✳</span>
+        </span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TERCER MARQUEE -->
+  <section class="marquee" aria-label="Dones espirituales">
+    <div class="marquee-track">
+
+      <div class="marquee-content">
+        <span>sabiduría <span class="separator">✳</span>
+          ciencia <span class="separator">✳</span>
+          fe <span class="separator">✳</span>
+          sanidad <span class="separator">✳</span>
+          milagros <span class="separator">✳</span>
+          profecía <span class="separator">✳</span>
+          discernimiento <span class="separator">✳</span>
+          lenguas <span class="separator">✳</span>
+        </span>
+      </div>
+
+      <div class="marquee-content" aria-hidden="true">
+        <span>sabiduría <span class="separator">✳</span>
+          ciencia <span class="separator">✳</span>
+          fe <span class="separator">✳</span>
+          sanidad <span class="separator">✳</span>
+          milagros <span class="separator">✳</span>
+          profecía <span class="separator">✳</span>
+          discernimiento <span class="separator">✳</span>
+          lenguas <span class="separator">✳</span>
+        </span>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    MARQUEE TEXT · HTML + CSS · DEMO
+  </footer>
+
+</body>
+
+</html>

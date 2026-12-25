@@ -171,9 +171,10 @@
             white-space: nowrap;
             margin: 1rem auto;
             user-select: none;
-			mask-image: linear-gradient(
-			  to right, transparent, #000 4%, #000 96%, transparent
-			);
+        }
+
+        .mask-image {
+            mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
         }
 
         .marquee-track {
@@ -724,9 +725,11 @@
                 nowPlayingTitle.textContent += "\u00A0\u00A0";
                 nowPlayingTitleCopy.textContent = nowPlayingTitle.textContent;
                 marqueeTrack.classList.add("animate");
+                marquee.classList.add("mask-image");
             } else {
                 nowPlayingTitleCopy.textContent = "";
                 marqueeTrack.classList.remove("animate");
+                marquee.classList.remove("mask-image");
             }
         }
 
@@ -750,12 +753,12 @@
 
         audioElement.addEventListener("timeupdate", () => {
             if (!Number.isFinite(audioElement.currentTime)) return;
-			
-			if (audioElement.currentTime > PREVIOUS_TRACK_THRESHOLD) {
-			    backwardBtn.title = "Rebobinar";
+
+            if (audioElement.currentTime > PREVIOUS_TRACK_THRESHOLD) {
+                backwardBtn.title = "Rebobinar";
             } else {
-			    backwardBtn.title = "Anterior";
-			}
+                backwardBtn.title = "Anterior";
+            }
 
             // UI
             audioProgressSlider.value = audioElement.currentTime;
