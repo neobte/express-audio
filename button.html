@@ -185,8 +185,14 @@
 
                 const contentType = response.headers.get("content-type");
 
-                if (!contentType || !contentType.toLowerCase().startsWith("audio/")) {
-                    throw new Error("Invalid audio response");
+                if (
+                    !contentType ||
+                    (
+                        !contentType.toLowerCase().startsWith("audio/") &&
+                        !contentType.toLowerCase().startsWith("video/")
+                    )
+                ) {
+                    throw new Error("Invalid audio/video response");
                 }
 
                 // Convert to blob
