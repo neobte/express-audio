@@ -193,12 +193,14 @@
             border-radius: 2rem;
             height: 54px;
             user-select: none;
+            margin-bottom: 1rem;
         }
 
         /* Audio progress time */
         .audio-progress-time {
             white-space: nowrap;
-            font-size: clamp(12px, 1.5vw, 14px);
+            /* font-size: clamp(14px, 1.5vw, 16px); */
+            font-size: 14px;
         }
 
         .audio-progress-time #audio-duration::before {
@@ -229,7 +231,108 @@
             src="https://neobte.github.io/audio-repo/playlists/my_playlist/Justin%20Hurwitz%20-%20Fletcher's%20Song%20In%20Club.m4a"
             controls></audio> -->
 
+        <style>
+            .playlist-item {
+                display: grid;
+                grid-template-columns: 3ch minmax(0, 1fr) 5ch;
+                align-items: center;
+                padding: .5rem;
+                gap: .5rem;
+                cursor: pointer;
+            }
 
+            .playlist-item .playlist-item-number {
+                text-align: center;
+                font-variant-numeric: tabular-nums;
+                font-weight: 600;
+            }
+
+            .playlist-item .playlist-item-info {
+                min-width: 0;
+            }
+
+            .playlist-item .playlist-item-info .playlist-item-title {
+                font-weight: 600;
+            }
+
+            .playlist-item .playlist-item-info .playlist-item-title,
+            .playlist-item-artist {
+                overflow: hidden;
+                white-space: nowrap;
+                text-overflow: ellipsis;
+            }
+
+            .playlist-item .playlist-item-duration {
+                text-align: right;
+                font-variant-numeric: tabular-nums;
+            }
+
+            .playlist-item .playlist-item-info .playlist-item-artist {
+                font-size: 12px;
+                color: #949191;
+            }
+
+            .playlist-item>div {
+                /* border: 1px solid orange; */
+            }
+        </style>
+
+        <section class="">
+
+            <ul class="playlist" style="
+            /* Valores necesarios para que funcione text-overflow: ellipsis; y compañia */
+            width: 100%; 
+            max-width: 384px;
+                list-style: none;
+  overflow: auto;
+  scrollbar-width: thin;
+  height: 100%;
+  max-height: 272px;
+  /* font-size: clamp(14px, 1.5vw, 16px); */
+  font-size: 14px;
+  margin-bottom: 1rem;
+  user-select: none;
+  border-radius: .5rem;
+  background-color: #f4f7f7;
+  padding: .75rem;
+                ">
+                <div style="margin-bottom: .5rem;border-bottom: 1px solid rgb(233, 229, 229);
+                display: flex;justify-content: space-between;align-items: center;
+                padding: .5rem;
+                font-size: 14px;
+                ">
+                    <span style="font-weight: 600;">Mi lista de reproducción</span>
+                    <div class="track-counter" aria-label="Pista 0 de 0">
+                        <span id="current-track-number">3</span> de <span id="total-tracks">12</span>
+                    </div>
+                </div>
+                <li class="playlist-item">
+                    <div class="playlist-item-number">1</div>
+                    <div class="playlist-item-info">
+                        <div class="playlist-item-title">Fletcher's Song In Club</div>
+                        <div class="playlist-item-artist">Justin Hurwitz</div>
+                    </div>
+                    <div class="playlist-item-duration">1:28</div>
+                </li>
+                <li class="playlist-item">
+                    <div class="playlist-item-number">2</div>
+                    <div class="playlist-item-info">
+                        <div class="playlist-item-title">Todo Es Un Misterio</div>
+                        <div class="playlist-item-artist">Francisco Cespedes</div>
+                    </div>
+                    <div class="playlist-item-duration">3:43</div>
+                </li>
+                <li class="playlist-item">
+                    <div class="playlist-item-number">3</div>
+                    <div class="playlist-item-info">
+                        <div class="playlist-item-title">A Fifth Of Beethoven</div>
+                        <div class="playlist-item-artist">Walter Murphy</div>
+                    </div>
+                    <div class="playlist-item-duration">3:03</div>
+                </li>
+            </ul>
+
+        </section>
 
         <!-- Player 1 -->
         <section class="player">
@@ -310,7 +413,9 @@
                         d="M352 96C352 78.3 337.7 64 320 64C302.3 64 288 78.3 288 96L288 306.7L246.6 265.3C234.1 252.8 213.8 252.8 201.3 265.3C188.8 277.8 188.8 298.1 201.3 310.6L297.3 406.6C309.8 419.1 330.1 419.1 342.6 406.6L438.6 310.6C451.1 298.1 451.1 277.8 438.6 265.3C426.1 252.8 405.8 252.8 393.3 265.3L352 306.7L352 96zM160 384C124.7 384 96 412.7 96 448L96 480C96 515.3 124.7 544 160 544L480 544C515.3 544 544 515.3 544 480L544 448C544 412.7 515.3 384 480 384L433.1 384L376.5 440.6C345.3 471.8 294.6 471.8 263.4 440.6L206.9 384L160 384zM464 440C477.3 440 488 450.7 488 464C488 477.3 477.3 488 464 488C450.7 488 440 477.3 440 464C440 450.7 450.7 440 464 440z" />
                 </svg>
             </button>
+
         </section>
+
 
 
 
