@@ -575,7 +575,7 @@
                     </button>
 
                     <!-- Play/pause btn -->
-                    <button id="play-pause-btn" class="button-icon circle-play" type="button" title="Reproducir"
+                    <button id="play-btn" class="button-icon circle-play" type="button" title="Reproducir"
                         aria-label="Reproducir" aria-pressed="false" data-playing="false" disabled>
                         <!-- Play icon -->
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" class="play-icon icon icon-large">
@@ -741,7 +741,7 @@
         // Controles
         const shuffleBtn = document.getElementById("shuffle-btn");
         const backwardBtn = document.getElementById("backward-btn");
-        const playPauseBtn = document.getElementById("play-pause-btn");
+        const playBtn = document.getElementById("play-btn");
         const forwardBtn = document.getElementById("forward-btn");
         const repeatBtn = document.getElementById("repeat-btn");
         const audioProgressSlider = document.getElementById("audio-progress-slider");
@@ -749,14 +749,14 @@
         const repeatIcon = repeatBtn?.querySelector(".repeat-icon");
         const repeatOneIcon = repeatBtn?.querySelector(".repeat-1-icon");
 
-        const playIcon = playPauseBtn?.querySelector(".play-icon");
-        const pauseIcon = playPauseBtn?.querySelector(".pause-icon");
+        const playIcon = playBtn?.querySelector(".play-icon");
+        const pauseIcon = playBtn?.querySelector(".pause-icon");
 
         // Controles a desabilitar o habilitar
         const controls = {
             shuffleBtn, // <button>
             backwardBtn, // <button>
-            playPauseBtn, // <button>
+            playBtn, // <button>
             forwardBtn, // <button>
             repeatBtn, // <button>
             audioProgressSlider // <input>
@@ -936,7 +936,7 @@
             // UI
             if (currentPlaylistTrack) currentPlaylistTrack.classList.add("is-playing");
 
-            // if (playPauseBtn) playPauseBtn.dataset.playing = "true";
+            // if (playBtn) playBtn.dataset.playing = "true";
 
             // UI
             // nowPlayingStatus.textContent = "Estás escuchando";
@@ -954,7 +954,7 @@
             if (currentPlaylistTrack) currentPlaylistTrack.classList.remove("is-playing");
 
             // UI
-            // if (playPauseBtn) playPauseBtn.dataset.playing = "false";
+            // if (playBtn) playBtn.dataset.playing = "false";
 
             // UI
             // nowPlayingStatus.textContent = "En pausa";
@@ -963,8 +963,8 @@
 
         audioElement.addEventListener("ended", () => {
 
-            playPauseBtn.dataset.playing = "false";
-            playPauseBtn.setAttribute("aria-pressed", "false");
+            playBtn.dataset.playing = "false";
+            playBtn.setAttribute("aria-pressed", "false");
 
             switch (currentRepeatMode) {
                 case "all":
@@ -1077,7 +1077,7 @@
             scrollTrackIntoView(currentPlaylistTrack, playlistTracks);
         });
 
-        playPauseBtn.addEventListener("click", () => {
+        playBtn.addEventListener("click", () => {
 
             if (isPlaying) {
                 pauseAudio();
@@ -1209,11 +1209,11 @@
         // UI
         function updatePlayPauseButton() {
 
-            playPauseBtn.title = isPlaying ? "Pausar" : "Reproducir";
-            playPauseBtn.setAttribute("aria-label", playPauseBtn.title);
+            playBtn.title = isPlaying ? "Pausar" : "Reproducir";
+            playBtn.setAttribute("aria-label", playBtn.title);
 
-            playPauseBtn.setAttribute("data-playing", isPlaying);
-            playPauseBtn.setAttribute("aria-pressed", isPlaying);
+            playBtn.setAttribute("data-playing", isPlaying);
+            playBtn.setAttribute("aria-pressed", isPlaying);
 
             playIcon.classList.toggle("d-none", isPlaying);
             pauseIcon.classList.toggle("d-none", !isPlaying);
@@ -1389,6 +1389,66 @@
             // connect our graph
             track.connect(gainNode).connect(panner).connect(audioCtx.destination);
         }
+
+
+
+
+        // Revisar con tiempo
+        // 89.026666 aprox. 1:28 | 1:29 
+
+        // const durationSeconds = audioElement.duration; // 89.026666
+        // const durationMilliseconds = Math.round(durationSenconds * 1000);  // 89027
+
+        // view-source:chrome://global/content/elements/videocontrols.js
+        function updateVolume() {
+            const volume = volumeControl.value;
+            setVolume(volume / 100);
+        }
+
+        function setVolume(newVolume) {
+            console.log("*** setting volume to " + newVolume);
+            audioElement.volume = newVolume;
+            audioElement.muted = false;
+        }
+
+        function updateVolumeControls() {
+            const volume = audioElement.muted ? 0 : audioElement.volume;
+            const volumePercentage = Math.round(volume * 100);
+            updateMuteButtonState();
+            volumeControl.value = volumePercentage;
+        }
+
+        function formatTime(aTime) {
+            aTime = Math.round(aTime / 1000);
+            let hours = Math.floor(aTime / 3600);
+            let mins = Math.floor((aTime % 3600) / 60);
+            let secs = Math.floor(aTime % 60);
+            let timeString;
+            if (secs < 10) {
+                secs = "0" + secs;
+            }
+            if (hours) {
+                if (mins < 10) {
+                    mins = "0" + mins;
+                }
+                timeString = hours + ":" + mins + ":" + secs;
+            } else {
+                timeString = mins + ":" + secs;
+            }
+            return timeString;
+        }
+
+
+        function updateMuteButtonState() {
+            const muted = this.isEffectivelyMuted;
+            muteButton.toggleAttribute("muted", muted);
+
+            const id = muted ?
+                "audiocontrols-unmute-button" :
+                "audiocontrols-mute-button";
+            l10n.setAttributes(muteButton, id);
+        }
+
 
     </script>
 
