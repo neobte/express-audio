@@ -35,7 +35,7 @@
         .section {
             background-color: rgb(239, 239, 239);
             font-size: .875rem;
-            margin-bottom: 1rem;
+            margin-bottom: .5rem;
             user-select: none;
             border-radius: .5rem;
             padding: 1rem;
@@ -290,6 +290,11 @@
             .playlist-item .playlist-item-info {
                 min-width: 0;
             }
+            
+            .playlist-item .playlist-item-info .playlist-item-title {
+                font-size: 1rem;
+                font-weight: 600;
+            }
 
             .playlist-item .playlist-item-info .playlist-item-artist {
                 color: #595959;
@@ -307,16 +312,53 @@
                 font-variant-numeric: tabular-nums;
             }
 
-            .playlist-item .playlist-item-info .playlist-item-title {
-                font-size: 1rem;
-                font-weight: 600;
-            }
-
             .playlist-item>div {
                 /* border: 1px solid orange; */
             }
         </style>
 
+<style>
+.now-playing {
+  display: grid;
+  gap: 0.25rem;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  background-color: #f5f5f5;
+  color: #222;
+}
+
+.now-playing-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #595959;
+}
+
+.now-playing-title {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.now-playing-artist {
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: #595959;
+}
+
+</style>
+<section class="now-playing section" aria-label="Reproducción actual">
+  <div class="now-playing-label">Estás escuchando</div>
+  <div class="now-playing-title" id="now-playing-title">
+    Fletcher's Song In Club
+  </div>
+  <div class="now-playing-artist" id="now-playing-artist">
+    Justin Hurwitz
+  </div>
+</section>
+
+		
         <section class="section">
 
             <div class="playlist-header">
