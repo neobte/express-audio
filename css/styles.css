@@ -58,7 +58,7 @@ body {
 .now-playing {
     padding: 0 1rem;
     text-align: center;
-    min-height: 98.4px;
+    min-height: 92px;
 }
 
 .now-playing-heading {
