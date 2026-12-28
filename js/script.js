@@ -38,6 +38,13 @@ const repeat1Icon = d.getElementById("repeat-1-icon");
 const currentTrackNumber = d.getElementById("current-track-number");
 const totalTrackCount = d.getElementById("total-track-count");
 
+// Menu more options
+const menuBtn = document.getElementById("menu-button");
+const menu = document.getElementById("menu");
+
+// const menuDownloadBtn = document.getElementById("menu-download-btn");
+// const menuShareBtn = document.getElementById("menu-share-btn");
+
 // Información acerca del volumen
 const volumeBtn = d.getElementById("volume-btn");
 const volumeIcon = d.getElementById("volume-icon");
@@ -80,7 +87,7 @@ for (let index = 0; index < playlistNames.length; index++) {
     const name = playlistNames[index];
 
     const button = d.createElement("button");
-    button.classList.add("playlist-btn");
+    button.classList.add("playlist-btn", "button");
     button.dataset.playlist = name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, "_");
     button.textContent = (name === "My playlist") ? "Julify" : name;
 
@@ -151,6 +158,25 @@ d.addEventListener("DOMContentLoaded", () => {
 
 });
 
+// Menu
+menuBtn.addEventListener("click", (e) => {
+    menu.style.display = "flex";
+    e.stopPropagation();
+});
+
+// menuDownloadBtn.addEventListener("click", () => {
+//     menu.style.display = "none";
+// });
+
+// menuShareBtn.addEventListener("click", () => {
+//     menu.style.display = "none";
+// });
+
+window.addEventListener("click", ({ target }) => {
+    if (!target.matches('#menu-button')) {
+        menu.style.display = "none";
+    }
+});
 
 // Función que inicia toda la aplicación
 function init() {

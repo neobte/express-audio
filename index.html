@@ -19,10 +19,48 @@
 <body>
 
     <header class="header">
-        <div class="playlists" role="group" aria-label="Seleccionar playlist"></div>
+
     </header>
 
     <main class="main">
+
+        <div class="menu-button-actions">
+
+            <button id="menu-button" type="button" class="button-icon">
+                <!-- Ellipsis vertical icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" class="icon-medium">
+                    <path fill="currentColor"
+                        d="M320 208C289.1 208 264 182.9 264 152C264 121.1 289.1 96 320 96C350.9 96 376 121.1 376 152C376 182.9 350.9 208 320 208zM320 432C350.9 432 376 457.1 376 488C376 518.9 350.9 544 320 544C289.1 544 264 518.9 264 488C264 457.1 289.1 432 320 432zM376 320C376 350.9 350.9 376 320 376C289.1 376 264 350.9 264 320C264 289.1 289.1 264 320 264C350.9 264 376 289.1 376 320z">
+                    </path>
+                </svg>
+            </button>
+
+            <div id="menu" class="playlists" role="group" aria-label="Seleccionar playlist">
+                <!-- Download btn -->
+                <!-- <button id="menu-download-btn" class="button" type="button" title="Descargar"> -->
+                <!-- Download icon -->
+                <!-- <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" class="icon-medium download-icon">
+                        <path fill="currentColor"
+                            d="M352 96C352 78.3 337.7 64 320 64C302.3 64 288 78.3 288 96L288 306.7L246.6 265.3C234.1 252.8 213.8 252.8 201.3 265.3C188.8 277.8 188.8 298.1 201.3 310.6L297.3 406.6C309.8 419.1 330.1 419.1 342.6 406.6L438.6 310.6C451.1 298.1 451.1 277.8 438.6 265.3C426.1 252.8 405.8 252.8 393.3 265.3L352 306.7L352 96zM160 384C124.7 384 96 412.7 96 448L96 480C96 515.3 124.7 544 160 544L480 544C515.3 544 544 515.3 544 480L544 448C544 412.7 515.3 384 480 384L433.1 384L376.5 440.6C345.3 471.8 294.6 471.8 263.4 440.6L206.9 384L160 384zM464 440C477.3 440 488 450.7 488 464C488 477.3 477.3 488 464 488C450.7 488 440 477.3 440 464C440 450.7 450.7 440 464 440z" />
+                    </svg> Descargar -->
+                <!-- </button> -->
+
+                <!-- Share btn -->
+                <!-- <button id="menu-share-btn" class="button" type="button" title="Compartir"> -->
+                <!-- Share-nodes icon -->
+                <!-- <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" class="icon-medium share-nodes-icon">
+                        <path fill="currentColor"
+                            d="M448 256C501 256 544 213 544 160C544 107 501 64 448 64C395 64 352 107 352 160C352 165.4 352.5 170.8 353.3 176L223.6 248.1C206.7 233.1 184.4 224 160 224C107 224 64 267 64 320C64 373 107 416 160 416C184.4 416 206.6 406.9 223.6 391.9L353.3 464C352.4 469.2 352 474.5 352 480C352 533 395 576 448 576C501 576 544 533 544 480C544 427 501 384 448 384C423.6 384 401.4 393.1 384.4 408.1L254.7 336C255.6 330.8 256 325.5 256 320C256 314.5 255.5 309.2 254.7 304L384.4 231.9C401.3 246.9 423.6 256 448 256z" />
+                    </svg> Compartir -->
+                <!-- </button> -->
+
+            </div>
+
+        </div>
+
+
+
+
 
         <!-- Now playing section -->
         <section class="now-playing" aria-labelledby="now-playing-heading">
@@ -88,8 +126,8 @@
             <input id="audio-progress-slider" class="slider" type="range" min="0" value="0" step=".01">
 
             <!-- <div class="audio-progress-time"> -->
-                <span id="audio-current-time">-:--</span>
-                <span id="audio-duration">-:--</span>
+            <span id="audio-current-time">-:--</span>
+            <span id="audio-duration">-:--</span>
             <!-- </div> -->
 
         </div>

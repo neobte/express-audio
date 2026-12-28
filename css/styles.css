@@ -44,6 +44,7 @@ body {
     border: 1px solid hsl(253 20% 14%);
 
     padding-block: 1rem;
+    position: relative;
 }
 
 .footer {
@@ -55,7 +56,7 @@ body {
 
 /* Información del track seleccionado */
 .now-playing {
-    padding: 1rem;
+    padding: 0 1rem;
     text-align: center;
     min-height: 98.4px;
 }
@@ -107,16 +108,16 @@ body {
 /* Fin track progress */
 
 /* Playlist options */
-.playlists {
+/* .playlists {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
     gap: .5rem;
     padding: 1rem 0;
-}
+} */
 
-.playlist-btn {
+/* .playlist-btn {
     appearance: none;
     display: inline-flex;
     align-items: center;
@@ -131,7 +132,7 @@ body {
     color: var(--text-primary);
 
     font: inherit;
-    /* font-weight: 600; */
+    font-weight: 600;
     font-size: 1rem;
     line-height: 1.2;
 
@@ -139,7 +140,7 @@ body {
     user-select: none;
 
     transition: all .2s ease;
-}
+} */
 
 .playlist-btn:hover {
     background-color: var(--hover);
@@ -418,6 +419,53 @@ body {
 /* Fin de estilos del slider */
 
 /* Estilos de botones */
+.button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: .375rem;
+
+    font-size: .875rem;
+    line-height: 1.5;
+    padding: .375rem .75rem;
+    cursor: pointer;
+    user-select: none;
+
+    border: none;
+    background: none;
+
+    color: currentColor;
+    text-decoration: none;
+    transition: all .2s ease;
+    position: relative;
+}
+
+.button-icon {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    /* proporción 1:1 */
+    aspect-ratio: 1;
+    padding: 0;
+    text-decoration: none;
+
+    font-size: 1rem;
+    line-height: 1.5;
+
+    border: none;
+    cursor: pointer;
+    user-select: none;
+
+    background: none;
+    color: var(--text-primary);
+    transition: all .2s ease;
+
+    width: 32px;
+    height: 32px;
+    position: relative;
+}
+
 .btn {
     cursor: pointer;
     color: var(--text-primary);
@@ -456,6 +504,48 @@ body {
     height: auto;
     /* Hereda los estilos del padre */
     fill: currentColor;
+}
+
+.icon-medium {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+/* Menu btn */
+
+.menu-button-actions {
+    margin-inline: 1rem;
+}
+
+#menu {
+    display: none;
+    flex-direction: column;
+    border: 1px solid #3d444d;
+    position: absolute;
+    border-radius: .25rem;
+    /* background-color: #010409; */
+    background-color: var(--bg);
+
+    min-width: 200px;
+
+    overflow: hidden;
+    z-index: 999999;
+    position: absolute;
+    /* bottom: 1rem; */
+    /* right: 1rem; */
+    top: 1rem;
+}
+
+#menu button {
+    justify-content: left;
+    padding: .75rem 1rem;
+    gap: .75rem;
+    color: #f0f6fc;
+    font-size: 14px;
+}
+
+#menu button:hover {
+    /* background-color: #1e232a; */
 }
 
 #play-pause-btn {
