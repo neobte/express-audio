@@ -64,7 +64,7 @@ equalizerBars.classList.add('equalizer-bars');
 
 // Botón de descarga de audio
 const audioDownloadBtn = d.createElement("a");
-audioDownloadBtn.classList.add("btn", "download-audio");
+audioDownloadBtn.classList.add("btn", "download-audio", "btn-medium");
 audioDownloadBtn.title = "Descargar";
 audioDownloadBtn.target = "_blank";
 audioDownloadBtn.download = "";

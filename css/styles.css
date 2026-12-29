@@ -223,13 +223,12 @@ body {
 .playlist-track__number,
 .playlist-track__duration {
     font-size: .875rem;
-    text-align: center;
     color: var(--text-secondary);
     font-variant-numeric: tabular-nums;
 }
 
 .playlist-track__duration {
-    text-align: right;
+    justify-content: end;
 }
 
 .playlist-track__info {
@@ -485,6 +484,11 @@ body {
     border: none;
 
     transition: all .2s ease;
+}
+
+.btn-medium {
+    width: 32px;
+    height: 32px;
 }
 
 @media (hover:hover) and (pointer: fine) {
