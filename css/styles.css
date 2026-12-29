@@ -160,7 +160,7 @@ body {
     overflow-y: auto;
     overflow-x: hidden;
     scrollbar-width: thin;
-    margin-block: 1rem;
+    margin-block: .875rem;
 }
 
 .playlist-tracks-container::-webkit-scrollbar {
@@ -194,7 +194,7 @@ body {
 .playlist-track {
     display: grid;
     grid-template-columns: 4ch minmax(0, 1fr) 5ch;
-    padding: .625rem 1rem;
+    padding: .5rem 1rem;
     align-items: center;
     cursor: pointer;
     /* border-radius: .25rem; */
