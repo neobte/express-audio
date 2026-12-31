@@ -819,7 +819,11 @@
                 rest[k++] = tracks[index];
             }
 
-            shuffleArray(rest);
+            // if (len < 2) return;
+
+            if (trackCount > 1) {
+                shuffleArray(rest);
+            }
 
             tracks = [currentTrack, ...rest];
 

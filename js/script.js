@@ -743,8 +743,10 @@ function enableShuffle() {
         rest[k++] = playerState.playbackQueue[i];
     }
 
-    // Mezclamos el array
-    rest = shuffleArray(rest);
+    // Mezclamos el array, solo si tenemos 2 o más elementos
+    if (len > 1) {
+        shuffleArray(rest);
+    }
 
     // Construimos la nueva cola
     playerState.playbackQueue = [currentTrack, ...rest];

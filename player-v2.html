@@ -455,7 +455,7 @@
 
         /* Footer */
         footer {
-            font-size: .75rem;
+            font-size: .875rem;
             margin: .5rem 0;
         }
 
@@ -909,7 +909,9 @@
                 rest[k++] = tracks[index];
             }
 
-            shuffleArray(rest);
+            if (trackCount > 1) {
+                shuffleArray(rest);
+            }
 
             tracks = [currentTrack, ...rest];
 
