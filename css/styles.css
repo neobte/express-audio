@@ -156,7 +156,7 @@ body {
 
 /* Playlist */
 .playlist-tracks-container {
-    height: 280px;
+    height: 224px;
     overflow-y: auto;
     overflow-x: hidden;
     scrollbar-width: thin;
